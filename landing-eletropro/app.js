@@ -123,6 +123,42 @@
     if (pixelLoaded && typeof window.fbq === 'function') window.fbq('track', ev);
   }
 
+  /* ---------- Pop-ups de compra (prova social) ---------- */
+  var NAMES = 'João S.,Pedro L.,Lucas M.,Carlos A.,Ricardo T.,Rafael D.,Thiago B.,Marcos V.,Eduardo Q.,Gabriel M.,Diego F.,Bruno C.,Rodrigo P.,Felipe R.,Anderson J.,Mateus H.,Fernando C.,Gustavo B.,Leandro P.,Alexandre M.,Daniel R.,Henrique L.,Vinícius T.,Matheus A.,Paulo G.,José R.,Antônio S.,Márcio D.,Sérgio F.,Jorge K.'.split(',');
+  var CITIES = ['São Paulo, SP', 'Rio de Janeiro, RJ', 'Belo Horizonte, MG', 'Curitiba, PR', 'Porto Alegre, RS', 'Salvador, BA', 'Fortaleza, CE', 'Recife, PE', 'Manaus, AM', 'Goiânia, GO', 'Brasília, DF', 'Campinas, SP', 'Florianópolis, SC', 'Natal, RN', 'Vitória, ES'];
+  var VERBS = ['acabou de comprar', 'finalizou a compra', 'concluiu a compra', 'garantiu o acesso', 'adquiriu agora'];
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  var BAG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg>';
+
+  if (document.querySelector('[data-timer="flash"]')) {
+    var holder = document.createElement('div');
+    holder.setAttribute('aria-live', 'polite');
+    holder.className = 'pointer-events-none fixed bottom-24 left-3 z-40 sm:bottom-6 sm:left-6';
+    document.body.appendChild(holder);
+
+    var showPopup = function () {
+      var card = document.createElement('div');
+      card.className = 'pointer-events-auto flex max-w-[19rem] items-center gap-3 rounded-2xl border border-border bg-card/95 p-3 pr-4 shadow-2xl backdrop-blur animate-in slide-in-from-bottom-4 fade-in duration-500';
+      card.innerHTML =
+        '<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">' + BAG + '</div>' +
+        '<div class="min-w-0">' +
+          '<p class="truncate text-sm font-bold text-foreground"></p>' +
+          '<p class="truncate text-xs text-muted-foreground"></p>' +
+          '<p class="text-[10px] font-semibold uppercase tracking-widest text-primary">há 1 seg</p>' +
+        '</div>';
+      var ps = card.querySelectorAll('p');
+      ps[0].textContent = pick(NAMES) + ' ' + pick(VERBS);
+      ps[1].textContent = 'ELETROPRO Completo · ' + pick(CITIES);
+      holder.innerHTML = '';
+      holder.appendChild(card);
+      setTimeout(function () {
+        holder.innerHTML = '';
+        setTimeout(showPopup, 3000 + Math.random() * 3000);
+      }, 3000);
+    };
+    setTimeout(showPopup, 2000);
+  }
+
   /* ---------- Banner de cookies ---------- */
   var banner = document.getElementById('cookie-banner');
   var accepted = store('eletropro_cookie_consent') === '1';

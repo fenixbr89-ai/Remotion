@@ -5,7 +5,7 @@ Cópia estática fiel de https://eletricaresidencial.lovable.app/ — sem o selo
 ## Arquivos
 - `index.html` — página de vendas
 - `privacidade.html` — política de privacidade
-- `app.js` — contadores, FAQ, banner de cookies, Meta Pixel e repasse de UTMs ao checkout
+- `app.js` — contadores, pop-ups de compra, FAQ, banner de cookies, Meta Pixel e repasse de UTMs ao checkout
 - `assets/` — CSS original, imagens e favicon
 
 ## Como publicar
