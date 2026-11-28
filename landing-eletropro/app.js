@@ -3,7 +3,7 @@
   'use strict';
 
   var CONFIG = {
-    checkoutUrl: 'https://pay.cakto.com.br/i896c32_985489',
+    checkoutUrl: 'https://pay.cakto.com.br/i896c32_985489?affiliate=FJCqGMmE',
     pixelId: '1559200649192158',
     flashHours: 48 // contador do topo: 48h por visitante
   };
@@ -33,11 +33,11 @@
     flashEnd = Date.now() + CONFIG.flashHours * 3600e3;
     store(flashKey, String(flashEnd));
   }
-  // Bônus: até o próximo sábado 23:59:59
+  // Bônus: até domingo 23:59:59 (no domingo, termina à meia-noite do próprio dia)
   var now = new Date();
-  var daysToSat = (6 - now.getDay() + 7) % 7 || 7;
+  var daysToSun = (7 - now.getDay()) % 7;
   var bonusEnd = new Date(now);
-  bonusEnd.setDate(now.getDate() + daysToSat);
+  bonusEnd.setDate(now.getDate() + daysToSun);
   bonusEnd.setHours(23, 59, 59, 0);
 
   var flashEl = document.querySelector('[data-timer="flash"]');
