@@ -4,7 +4,7 @@
 
   var CONFIG = {
     checkoutUrl: 'https://pay.cakto.com.br/i896c32_985489?affiliate=FJCqGMmE',
-    pixelId: '1559200649192158',
+    pixelId: '970135119266232',
     flashHours: 48 // contador do topo: 48h por visitante
   };
 
@@ -103,7 +103,7 @@
     a.addEventListener('click', function () { track('InitiateCheckout'); });
   });
 
-  /* ---------- Meta Pixel (liga só após o aceite de cookies) ---------- */
+  /* ---------- Meta Pixel (liga assim que a página abre) ---------- */
   var pixelLoaded = false;
   function loadPixel() {
     if (pixelLoaded || !CONFIG.pixelId) return;
@@ -162,14 +162,12 @@
   /* ---------- Banner de cookies ---------- */
   var banner = document.getElementById('cookie-banner');
   var accepted = store('eletropro_cookie_consent') === '1';
-  if (accepted) {
-    loadPixel();
-  } else if (banner) {
+  loadPixel();
+  if (!accepted && banner) {
     banner.hidden = false;
     document.getElementById('cookie-accept').addEventListener('click', function () {
       store('eletropro_cookie_consent', '1');
       banner.hidden = true;
-      loadPixel();
     });
   }
 })();
