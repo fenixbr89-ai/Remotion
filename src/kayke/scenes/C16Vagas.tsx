@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { icon, Img, LightBg, PlayIcon, DepthLayer } from "../theme";
+import { icon, Img, LightBg, PlayIcon, DepthLayer, camPath } from "../theme";
 
 const VagaPill: React.FC<{ label: string; at: number; opacity: number }> = ({ label, at, opacity }) => {
   const frame = useCurrentFrame();
@@ -36,8 +36,7 @@ export const C16Vagas: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 14, durationInFrames], [1.24, 1, 1.22], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
-          translate: interpolate(frame, [0, durationInFrames], ["0px 40px", "0px -30px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          ...camPath(frame, durationInFrames, [[0, 540, 685, 1.5], [12, 540, 900, 1.3], [24, 840, 690, 1.6], [32, 540, 1440, 1.9], [48, 540, 960, 1.0], [90, 540, 960, 1.0]]),
         }}
       >
         <Interactive.Div name="Lista de vagas" style={{ position: "absolute", left: 190, top: 790, display: "flex", flexDirection: "column", gap: 60 }}>

@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { Counter, DarkBg, icon, Img, DepthLayer } from "../theme";
+import { Counter, DarkBg, icon, Img, DepthLayer, camPath } from "../theme";
 
 /** 04 — "R$0 ⚡ Totalmente GRÁTIS" */
 export const C04Gratis: React.FC = () => {
@@ -13,7 +13,7 @@ export const C04Gratis: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 14, durationInFrames], [1.26, 1, 1.24], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
+          ...camPath(frame, durationInFrames, [[0, 540, 860, 1.4], [12, 540, 860, 1.3], [18, 540, 1110, 1.7], [28, 540, 1310, 1.3], [46, 540, 1000, 1.0], [80, 540, 960, 1.0]]),
         }}
       >
         <Interactive.Div

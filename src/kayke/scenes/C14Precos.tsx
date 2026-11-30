@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { Counter, icon, Img, LightBg, Shadow, Words, DepthLayer } from "../theme";
+import { Counter, icon, Img, LightBg, Shadow, Words, DepthLayer, camPath } from "../theme";
 
 /** 14 — "Hoje, um vídeo motion sai em média de R$100 a R$300" */
 export const C14Precos: React.FC = () => {
@@ -13,7 +13,7 @@ export const C14Precos: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 14, durationInFrames], [1.24, 1, 1.22], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
+          ...camPath(frame, durationInFrames, [[0, 540, 770, 1.9], [8, 540, 838, 1.9], [14, 540, 965, 1.5], [26, 540, 1175, 1.5], [40, 800, 1450, 1.3], [58, 540, 960, 1.0], [96, 540, 960, 1.0]]),
         }}
       >
         <Interactive.Div

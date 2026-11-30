@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Img, Interactive, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { DepthLayer, YellowBg } from "../theme";
+import { DepthLayer, YellowBg, camPath } from "../theme";
 
 /** 21 — "kayke.hs · MOTION DESIGN" end card (Instagram CTA, as in the storyboard). */
 export const C21Logo: React.FC = () => {
@@ -13,7 +13,7 @@ export const C21Logo: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 16, durationInFrames], [1.1, 1, 1.06], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.bezier(0.65, 0, 0.35, 1)], output: "perceptual-scale" }),
+          ...camPath(frame, durationInFrames, [[0, 540, 740, 1.6], [14, 540, 1020, 1.6], [24, 540, 1115, 1.9], [44, 540, 960, 1.0], [105, 540, 960, 1.0]]),
           opacity: interpolate(frame, [durationInFrames - 20, durationInFrames - 2], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
         }}
       >

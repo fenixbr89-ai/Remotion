@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { DarkBg, icon, Img, PlayIcon, DepthLayer } from "../theme";
+import { DarkBg, icon, Img, PlayIcon, DepthLayer, camPath } from "../theme";
 
 export type CardSceneProps = {
   n: string;
@@ -28,7 +28,7 @@ export const CardScene: React.FC<CardSceneProps> = (p) => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 14, durationInFrames], [1.36, 1, 1.35], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
+          ...camPath(frame, durationInFrames, [[0, 190, 650, 2.0], [8, 555, 860, 1.6], [20, 555, 1060, 1.5], [36, 540, 960, 1.0], [durationInFrames, 540, 960, 1.0]]),
         }}
       >
         <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>

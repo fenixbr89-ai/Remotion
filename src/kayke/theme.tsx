@@ -194,3 +194,26 @@ export const DepthLayer: React.FC<{ seed?: number }> = ({ seed = 0 }) => {
     </AbsoluteFill>
   );
 };
+
+/** Camera stop: [frame, x, y, zoom] — the point (x, y) of the 1080×1920 scene is centred at that zoom. */
+export type CamStop = [number, number, number, number];
+
+/**
+ * Camera that travels word by word like the references: it frames each word/line
+ * as it appears (left/right, up/down) and pulls back at the end. Moves between
+ * stops use a smooth ease-in-out; a slow push keeps it from ever freezing.
+ */
+export const camPath = (frame: number, durationInFrames: number, stops: CamStop[]): React.CSSProperties => {
+  const f = stops.map((s) => s[0]);
+  const opts = {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.bezier(0.65, 0, 0.35, 1),
+  } as const;
+  const x = interpolate(frame, f, stops.map((s) => s[1]), opts);
+  const y = interpolate(frame, f, stops.map((s) => s[2]), opts);
+  const z =
+    interpolate(frame, f, stops.map((s) => s[3]), opts) *
+    interpolate(frame, [0, durationInFrames], [1, 1.04], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return { translate: `${-(x - 540) * z}px ${-(y - 960) * z}px`, scale: z };
+};

@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { LightBg, Words, DepthLayer } from "../theme";
+import { LightBg, Words, DepthLayer, camPath } from "../theme";
 import { C01ParaDeRolar } from "./C01ParaDeRolar";
 
 /** 11 — "Vídeo Motion igual esse que você tá vendo agora!" (phone playing scene 01) */
@@ -15,7 +15,7 @@ export const C11Celular: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 14, durationInFrames], [1.22, 1, 1.22], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
+          ...camPath(frame, durationInFrames, [[0, 540, 290, 1.7], [10, 540, 375, 1.9], [24, 540, 800, 1.1], [50, 540, 960, 0.95], [96, 540, 960, 0.95]]),
         }}
       >
 

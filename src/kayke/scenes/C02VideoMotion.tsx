@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { icon, Img, Shadow, Typing, Words, YellowBg, DepthLayer } from "../theme";
+import { icon, Img, Shadow, Typing, Words, YellowBg, DepthLayer, camPath } from "../theme";
 
 /** 02 — "Vou criar um Vídeo Motion" */
 export const C02VideoMotion: React.FC = () => {
@@ -13,7 +13,7 @@ export const C02VideoMotion: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 14, durationInFrames], [1.24, 1, 1.21], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
+          ...camPath(frame, durationInFrames, [[0, 540, 760, 1.3], [10, 540, 760, 1.25], [16, 540, 1170, 1.9], [22, 360, 1290, 1.4], [34, 720, 1290, 1.4], [48, 540, 1000, 1.0], [78, 540, 960, 1.0]]),
         }}
       >
         <Interactive.Div

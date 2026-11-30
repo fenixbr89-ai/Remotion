@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { C, DarkBg, icon, Img, Shadow, Typing, Words, DepthLayer } from "../theme";
+import { C, DarkBg, icon, Img, Shadow, Typing, Words, DepthLayer, camPath } from "../theme";
 
 /** 03 — "pra sua empresa 💼" */
 export const C03SuaEmpresa: React.FC = () => {
@@ -13,8 +13,7 @@ export const C03SuaEmpresa: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 14, durationInFrames], [1.26, 1, 1.22], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
-          translate: interpolate(frame, [0, durationInFrames], ["30px 0px", "-30px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          ...camPath(frame, durationInFrames, [[0, 250, 835, 2.0], [8, 330, 835, 2.0], [14, 330, 980, 1.3], [26, 620, 980, 1.3], [36, 800, 720, 1.4], [52, 540, 900, 1.0], [72, 540, 900, 1.0]]),
         }}
       >
         <Interactive.Div name="pra sua" style={{ position: "absolute", left: 150, top: 800, display: "flex", alignItems: "center", gap: 18 }}>

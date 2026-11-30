@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { icon, Img, Shadow, Words, YellowBg, DepthLayer } from "../theme";
+import { icon, Img, Shadow, Words, YellowBg, DepthLayer, camPath } from "../theme";
 
 /** 01 — "Para de ROLAR ✋" */
 export const C01ParaDeRolar: React.FC = () => {
@@ -13,7 +13,7 @@ export const C01ParaDeRolar: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 14, durationInFrames], [1.28, 1, 1.22], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
+          ...camPath(frame, durationInFrames, [[0, 470, 870, 2.0], [8, 600, 870, 2.0], [16, 540, 1025, 1.35], [34, 540, 1000, 1.3], [52, 540, 960, 1.0], [72, 540, 960, 1.0]]),
         }}
       >
         <Interactive.Div name="Para de" style={{ position: "absolute", left: 0, right: 0, top: 820 }}>

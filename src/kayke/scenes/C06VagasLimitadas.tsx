@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { C, DarkBg, icon, Img, Shadow, Typing, Words, DepthLayer } from "../theme";
+import { C, DarkBg, icon, Img, Shadow, Typing, Words, DepthLayer, camPath } from "../theme";
 
 /** 06 — "Vagas Limitadas ⚠️" */
 export const C06VagasLimitadas: React.FC = () => {
@@ -13,8 +13,7 @@ export const C06VagasLimitadas: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 14, durationInFrames], [1.30, 1, 1.24], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
-          translate: interpolate(frame, [0, durationInFrames], ["0px 30px", "0px -30px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          ...camPath(frame, durationInFrames, [[0, 540, 835, 1.6], [8, 540, 1065, 1.9], [14, 330, 1185, 1.4], [26, 750, 1185, 1.4], [42, 540, 960, 1.0], [72, 540, 960, 1.0]]),
         }}
       >
         <Interactive.Div

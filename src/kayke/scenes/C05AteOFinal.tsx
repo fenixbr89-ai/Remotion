@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { C, DarkBg, icon, Img, Shadow, Typing, Words, DepthLayer } from "../theme";
+import { C, DarkBg, icon, Img, Shadow, Typing, Words, DepthLayer, camPath } from "../theme";
 
 /** 05 — "Só vale pra quem assistir até o Final ⏰" */
 export const C05AteOFinal: React.FC = () => {
@@ -13,7 +13,7 @@ export const C05AteOFinal: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 14, durationInFrames], [1.26, 1, 1.23], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
+          ...camPath(frame, durationInFrames, [[0, 540, 1000, 1.9], [8, 540, 1070, 2.2], [16, 360, 1190, 1.4], [30, 720, 1190, 1.4], [42, 845, 715, 1.5], [60, 540, 1000, 1.0], [90, 540, 960, 1.0]]),
         }}
       >
         <Interactive.Div

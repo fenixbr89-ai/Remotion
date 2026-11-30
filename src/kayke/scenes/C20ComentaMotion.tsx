@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { icon, Img, Words, YellowBg, DepthLayer } from "../theme";
+import { icon, Img, Words, YellowBg, DepthLayer, camPath } from "../theme";
 
 const Comment: React.FC<{ text: string; at: number; rot: number }> = ({ text, at, rot }) => {
   const frame = useCurrentFrame();
@@ -36,7 +36,7 @@ export const C20ComentaMotion: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 14, durationInFrames], [1.26, 1, 1.22], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
+          ...camPath(frame, durationInFrames, [[0, 540, 845, 1.9], [8, 540, 980, 1.3], [20, 540, 1180, 1.6], [36, 540, 960, 0.95], [90, 540, 960, 0.95]]),
         }}
       >
         <Interactive.Div name="Comenta" style={{ position: "absolute", left: 0, right: 0, top: 810 }}>

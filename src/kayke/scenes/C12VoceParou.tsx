@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { LightBg, Words, DepthLayer } from "../theme";
+import { LightBg, Words, DepthLayer, camPath } from "../theme";
 
 /** 12 — "Você parou pra ver esse vídeo." */
 export const C12VoceParou: React.FC = () => {
@@ -13,7 +13,7 @@ export const C12VoceParou: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 14, durationInFrames], [1.27, 1, 1.26], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
+          ...camPath(frame, durationInFrames, [[0, 330, 940, 1.9], [12, 750, 940, 1.9], [20, 540, 1040, 2.1], [36, 540, 960, 1.0], [72, 540, 960, 1.0]]),
         }}
       >
         <Interactive.Div name="Frase" style={{ position: "absolute", left: 0, right: 0, top: 895, display: "flex", justifyContent: "center", alignItems: "center", gap: 20, fontSize: 76, fontWeight: 600, color: "#111111" }}>

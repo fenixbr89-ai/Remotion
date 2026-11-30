@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { icon, Img, LightBg, PlayIcon, Shadow, Typing, Words, DepthLayer } from "../theme";
+import { icon, Img, LightBg, PlayIcon, Shadow, Typing, Words, DepthLayer, camPath } from "../theme";
 
 /** 19 — "Corre, me segue @kayke.hs" + Seguir click + paper plane */
 export const C19MeSegue: React.FC = () => {
@@ -14,7 +14,7 @@ export const C19MeSegue: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          scale: interpolate(frame, [0, 14, durationInFrames], [1.24, 1, 1.22], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
+          ...camPath(frame, durationInFrames, [[0, 540, 780, 1.9], [8, 360, 890, 1.5], [20, 720, 890, 1.5], [28, 600, 1065, 1.6], [40, 815, 1390, 1.5], [56, 540, 960, 1.0], [90, 540, 960, 1.0]]),
         }}
       >
         <Interactive.Div name="Corre, me segue" style={{ position: "absolute", left: 0, right: 0, top: 740 }}>
