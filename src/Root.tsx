@@ -1,5 +1,6 @@
 import { Composition, Folder } from "remotion";
 import { HelloWorld } from "./HelloWorld";
+import { KaykeMotion, SCENES, TOTAL_FRAMES } from "./kayke/KaykeMotion";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -8,6 +9,27 @@ import { Title } from "./HelloWorld/Title";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="KaykeMotion"
+        component={KaykeMotion}
+        durationInFrames={TOTAL_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Folder name="KaykeMotion-Cenas">
+        {SCENES.map((s) => (
+          <Composition
+            key={s.id}
+            id={s.id}
+            component={s.component}
+            durationInFrames={s.durationInFrames}
+            fps={30}
+            width={1080}
+            height={1920}
+          />
+        ))}
+      </Folder>
       <Folder name="Elements">
         <Composition
           id="Logo"
