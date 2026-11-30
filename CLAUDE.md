@@ -29,4 +29,6 @@ Em TODO vídeo (novo ou ajuste), antes de escrever qualquer código:
   renderize com `--concurrency=2` (com 4 o navegador trava por memória) e em segundo plano (~15–20 min).
 - `lightLeak()` não funciona aqui (sai vazio); use o `FlashOverlay` em `src/kayke/FlashOverlay.tsx`.
 - `remotion.media` (SFX oficiais) é bloqueado pela rede; os SFX ficam em `public/sfx` (gerados com ffmpeg).
+- Dentro de `TransitionSeries.Sequence`, `useVideoConfig().durationInFrames` devolve a duração do vídeo inteiro;
+  envolva cada cena num `<Sequence durationInFrames={...} layout="none">` interno.
 - `interpolate()` não aceita strings como `"blur(16px)"`; para `filter` use `` `blur(${interpolate(...)}px)` ``.
