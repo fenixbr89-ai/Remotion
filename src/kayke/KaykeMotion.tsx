@@ -1,10 +1,7 @@
 import { Audio } from "@remotion/media";
 import { linearTiming, TransitionPresentation, TransitionSeries } from "@remotion/transitions";
-import { flip } from "@remotion/transitions/flip";
-import { iris } from "@remotion/transitions/iris";
 import React from "react";
 import { AbsoluteFill, Easing, Sequence, staticFile } from "remotion";
-import { FlashOverlay } from "./FlashOverlay";
 import { refTransition } from "./RefTransitions";
 import { C01ParaDeRolar } from "./scenes/C01ParaDeRolar";
 import { C02VideoMotion } from "./scenes/C02VideoMotion";
@@ -28,7 +25,7 @@ import { C19MeSegue } from "./scenes/C19MeSegue";
 import { C20ComentaMotion } from "./scenes/C20ComentaMotion";
 import { C21Logo } from "./scenes/C21Logo";
 
-const T = 14; // transition length in frames
+const T = 22; // transition length in frames
 const ease = Easing.bezier(0.65, 0, 0.35, 1);
 
 /** Scenes in order. `cut` = how this scene hands over to the next one. */
@@ -49,7 +46,7 @@ export const SCENES = [
   { id: "C14-Precos", component: C14Precos, durationInFrames: 72, cut: "transition" },
   { id: "C15-10Primeiros", component: C15DezPrimeiros, durationInFrames: 92, cut: "transition" },
   { id: "C16-Vagas", component: C16Vagas, durationInFrames: 66, cut: "transition" },
-  { id: "C17-So30", component: C17So30, durationInFrames: 62, cut: "overlay" },
+  { id: "C17-So30", component: C17So30, durationInFrames: 62, cut: "transition" },
   { id: "C18-Comentando", component: C18Comentando, durationInFrames: 56, cut: "transition" },
   { id: "C19-MeSegue", component: C19MeSegue, durationInFrames: 70, cut: "transition" },
   { id: "C20-ComentaMotion", component: C20ComentaMotion, durationInFrames: 64, cut: "transition" },
@@ -63,25 +60,25 @@ const D = "#0C0C0C";
 const L = "#F3F3F3";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const PRESENTATIONS: (TransitionPresentation<any> | null)[] = [
-  iris({ width: 1080, height: 1920 }), // 01 → 02
+  refTransition({ type: "zoomInto", bg: Y }), // 01 → 02
   refTransition({ type: "zoomInto", bg: Y }), // 02 → 03
   refTransition({ type: "whip", dir: "left", bg: D }), // 03 → 04
   refTransition({ type: "focus", bg: D }), // 04 → 05
   refTransition({ type: "zoomInto", bg: D }), // 05 → 06
   refTransition({ type: "whip", dir: "up", bg: D }), // 06 → 07
   refTransition({ type: "focus", bg: D }), // 07 → 08
-  flip({ direction: "from-right" }), // 08 → 09
-  flip({ direction: "from-right" }), // 09 → 10
-  iris({ width: 1080, height: 1920 }), // 10 → 11
+  refTransition({ type: "whip", dir: "left", bg: D }), // 08 → 09
+  refTransition({ type: "whip", dir: "left", bg: D }), // 09 → 10
+  refTransition({ type: "zoomInto", bg: D }), // 10 → 11
   refTransition({ type: "whip", dir: "left", bg: L }), // 11 → 12
   refTransition({ type: "focus", bg: L }), // 12 → 13
   refTransition({ type: "zoomInto", bg: L }), // 13 → 14
   refTransition({ type: "whip", dir: "up", bg: "#F6F3EC" }), // 14 → 15
   refTransition({ type: "focus", bg: L }), // 15 → 16
   refTransition({ type: "zoomInto", bg: L }), // 16 → 17
-  null, // 17 → 18: hard cut under a yellow flash overlay
-  iris({ width: 1080, height: 1920 }), // 18 → 19
-  iris({ width: 1080, height: 1920 }), // 19 → 20
+  refTransition({ type: "whip", dir: "up", bg: L }), // 17 → 18
+  refTransition({ type: "zoomInto", bg: Y }), // 18 → 19
+  refTransition({ type: "whip", dir: "left", bg: L }), // 19 → 20
   refTransition({ type: "focus", bg: Y }), // 20 → 21
 ];
 
@@ -135,12 +132,6 @@ export const KaykeMotion: React.FC = () => (
               presentation={presentation}
               timing={linearTiming({ durationInFrames: T, easing: ease })}
             />,
-          );
-        } else if (s.cut === "overlay") {
-          items.push(
-            <TransitionSeries.Overlay key={`${s.id}-o`} durationInFrames={16}>
-              <FlashOverlay />
-            </TransitionSeries.Overlay>,
           );
         }
         return items;

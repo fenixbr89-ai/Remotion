@@ -30,8 +30,9 @@ const RefTransition: React.FC<TransitionPresentationComponentProps<RefProps>> = 
     const amount = dir === "left" ? 1080 : 1920;
     style = {
       translate: dir === "left" ? `${d * amount}px 0px` : `0px ${d * amount}px`,
-      scale: 1 + Math.sin(p * Math.PI) * 0.1,
-      filter: `blur(${Math.sin(p * Math.PI) * 30}px)`,
+      scale: 1 + Math.sin(p * Math.PI) * 0.18,
+      rotate: `${Math.sin(p * Math.PI) * (dir === "left" ? -6 : 4)}deg`,
+      filter: `blur(${Math.sin(p * Math.PI) * 40}px)`,
     };
   } else if (type === "focus") {
     style = entering
