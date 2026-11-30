@@ -36,9 +36,7 @@ export const C20ComentaMotion: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          transform: `perspective(1800px) rotateX(${interpolate(frame, [0, 16, durationInFrames], [24, 8, -10], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg) rotateY(${interpolate(frame, [0, 16, durationInFrames], [-34, -12, 16], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg)`,
           scale: interpolate(frame, [0, 14, durationInFrames], [1.26, 1, 1.22], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
-          rotate: interpolate(frame, [0, 14, durationInFrames], ["-2deg", "0deg", "1deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] }),
         }}
       >
         <Interactive.Div name="Comenta" style={{ position: "absolute", left: 0, right: 0, top: 810 }}>
@@ -77,16 +75,16 @@ export const C20ComentaMotion: React.FC = () => {
           <Img name="Seta 3D" src={icon("arrow_dn2")} style={{ width: 132, filter: "invert(1) drop-shadow(0 14px 18px rgba(0,0,0,0.3))" }} />
         </Interactive.Div>
         <Interactive.Div name="Comentário 1" style={{ position: "absolute", left: 70, top: 450 }}>
-          <Comment text="motion" at={14} rot={-6} />
+          <Comment text="motion" at={14} rot={0} />
         </Interactive.Div>
         <Interactive.Div name="Comentário 2" style={{ position: "absolute", left: 600, top: 580 }}>
-          <Comment text="MOTION" at={18} rot={4} />
+          <Comment text="MOTION" at={18} rot={0} />
         </Interactive.Div>
         <Interactive.Div name="Comentário 3" style={{ position: "absolute", left: 100, top: 1400 }}>
-          <Comment text="motion!!" at={22} rot={4} />
+          <Comment text="motion!!" at={22} rot={0} />
         </Interactive.Div>
         <Interactive.Div name="Comentário 4" style={{ position: "absolute", left: 560, top: 1500 }}>
-          <Comment text="quero motion" at={26} rot={-5} />
+          <Comment text="quero motion" at={26} rot={0} />
         </Interactive.Div>
       </Interactive.Div>
       <DepthLayer seed={19} />

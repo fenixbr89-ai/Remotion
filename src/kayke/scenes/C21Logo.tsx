@@ -13,7 +13,6 @@ export const C21Logo: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          transform: `perspective(1800px) rotateX(${interpolate(frame, [0, 16, durationInFrames], [16, 6, -4], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.bezier(0.65, 0, 0.35, 1)] })}deg) rotateY(${interpolate(frame, [0, 16, durationInFrames], [-20, -8, 8], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.bezier(0.65, 0, 0.35, 1)] })}deg)`,
           scale: interpolate(frame, [0, 16, durationInFrames], [1.12, 1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.bezier(0.65, 0, 0.35, 1)], output: "perceptual-scale" }),
         }}
       >

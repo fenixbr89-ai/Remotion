@@ -13,9 +13,7 @@ export const C15DezPrimeiros: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          transform: `perspective(1800px) rotateX(${interpolate(frame, [0, 16, durationInFrames], [24, 8, -10], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg) rotateY(${interpolate(frame, [0, 16, durationInFrames], [-34, -12, 16], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg)`,
           scale: interpolate(frame, [0, 14, durationInFrames], [1.26, 1, 1.22], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
-          rotate: interpolate(frame, [0, 14, durationInFrames], ["2deg", "0deg", "-1deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] }),
         }}
       >
         <Interactive.Div
@@ -48,7 +46,7 @@ export const C15DezPrimeiros: React.FC = () => {
                 top: "52%",
                 height: 5,
                 backgroundColor: "#E0322B",
-                rotate: "-4deg",
+                rotate: "0deg",
                 borderRadius: 3,
                 transformOrigin: "left",
                 scale: interpolate(frame, [14, 24], ["0 1", "1 1"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),

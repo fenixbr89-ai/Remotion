@@ -28,9 +28,7 @@ export const CardScene: React.FC<CardSceneProps> = (p) => {
         style={{
           position: "absolute",
           inset: 0,
-          transform: `perspective(1800px) rotateX(${interpolate(frame, [0, 16, durationInFrames], [24, 8, -10], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg) rotateY(${interpolate(frame, [0, 16, durationInFrames], [-34, -12, 16], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg)`,
           scale: interpolate(frame, [0, 14, durationInFrames], [1.36, 1, 1.35], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
-          rotate: interpolate(frame, [0, 14, durationInFrames], ["-2deg", "0deg", "1deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] }),
         }}
       >
         <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
@@ -88,7 +86,6 @@ export const CardScene: React.FC<CardSceneProps> = (p) => {
             height: 550,
             translate: interpolate(frame, [0, 14], [p.first ? "0px 260px" : "0px 0px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
             opacity: interpolate(frame, [0, 6], [p.first ? 0 : 1, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-            transform: `perspective(1400px) rotateY(${interpolate(frame, [0, durationInFrames], [-12, 12], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}deg) rotateX(${interpolate(frame, [0, durationInFrames], [10, -4], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}deg)`,
           }}
         >
           <div
@@ -99,7 +96,6 @@ export const CardScene: React.FC<CardSceneProps> = (p) => {
               background: "linear-gradient(160deg, #2A241B, #1E1A14 55%, #15120E)",
               border: "2px solid rgba(212,245,90,0.35)",
               boxShadow: "0 50px 80px rgba(0,0,0,0.45)",
-              rotate: "-1.5deg",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",

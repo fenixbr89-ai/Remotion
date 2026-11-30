@@ -15,7 +15,6 @@ export const C11Celular: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          transform: `perspective(1800px) rotateX(${interpolate(frame, [0, 16, durationInFrames], [24, 8, -10], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg) rotateY(${interpolate(frame, [0, 16, durationInFrames], [-34, -12, 16], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg)`,
           scale: interpolate(frame, [0, 14, durationInFrames], [1.22, 1, 1.22], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
         }}
       >
@@ -55,8 +54,6 @@ export const C11Celular: React.FC = () => {
             overflow: "hidden",
             boxShadow: "0 60px 90px rgba(0,0,0,0.3)",
             translate: interpolate(frame, [4, 22], ["0px 1300px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }) }),
-            rotate: interpolate(frame, [4, 22, durationInFrames], ["-16deg", "-4deg", "2deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.spring({ damping: 26 }), Easing.linear] }),
-            transform: `perspective(1600px) rotateY(${interpolate(frame, [4, durationInFrames], [-18, 14], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}deg) rotateX(${interpolate(frame, [4, durationInFrames], [8, -4], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}deg)`,
           }}
         >
           <div style={{ position: "absolute", width: 1080, height: 1920, left: -311, top: -471, scale: 0.56 }}>
