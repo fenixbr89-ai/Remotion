@@ -33,7 +33,7 @@ export const C21Logo: React.FC = () => {
             translate: interpolate(frame, [18, durationInFrames], ["0px 0px", "0px -12px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.65, 0, 0.35, 1) }),
           }}
         >
-          <Img name="Foto do Kayke" src={staticFile("assets/kayke-foto.jpg")} style={{ width: 280, height: 280, objectFit: "cover", scale: interpolate(frame, [0, durationInFrames], [1.08, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />
+          <Img name="Foto do Kayke" src={staticFile("assets/kayke-foto.jpg")} style={{ width: 280, height: 280, objectFit: "cover", scale: interpolate(frame, [0, durationInFrames], [1.03, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />
         </Interactive.Div>
         <Interactive.Div
           name="kayke.hs"
