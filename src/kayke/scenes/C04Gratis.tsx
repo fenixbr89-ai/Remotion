@@ -69,7 +69,7 @@ export const C04Gratis: React.FC = () => {
             position: "absolute",
             left: 0,
             right: 0,
-            top: 1165,
+            top: 1205,
             textAlign: "center",
             fontSize: 210,
             fontWeight: 800,

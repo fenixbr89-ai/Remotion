@@ -65,7 +65,7 @@ export const C15DezPrimeiros: React.FC = () => {
             position: "absolute",
             left: 0,
             right: 0,
-            top: 1030,
+            top: 1062,
             textAlign: "center",
             fontSize: 150,
             fontWeight: 800,
