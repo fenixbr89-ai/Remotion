@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { icon, Img, Words, YellowBg } from "../theme";
+import { icon, Img, Words, YellowBg, DepthLayer } from "../theme";
 
 /** 18 — "Enquanto você pensa, alguém já tá comentando..." */
 export const C18Comentando: React.FC = () => {
@@ -13,6 +13,7 @@ export const C18Comentando: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
+          transform: `perspective(1800px) rotateX(${interpolate(frame, [0, 16, durationInFrames], [14, 4, -4], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg) rotateY(${interpolate(frame, [0, 16, durationInFrames], [-18, -6, 8], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg)`,
           scale: interpolate(frame, [0, 14, durationInFrames], [1.12, 1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
           rotate: interpolate(frame, [0, 14, durationInFrames], ["2deg", "0deg", "-1.5deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] }),
         }}
@@ -72,6 +73,7 @@ export const C18Comentando: React.FC = () => {
           <span style={{ opacity: interpolate(frame % 20, [14, 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>.</span>
         </Interactive.Div>
       </Interactive.Div>
+      <DepthLayer seed={17} />
     </AbsoluteFill>
   );
 };

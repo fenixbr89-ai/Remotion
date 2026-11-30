@@ -132,9 +132,10 @@ export const Words: React.FC<{
             key={i}
             style={{
               display: "inline-block",
-              opacity: p,
-              translate: `0px ${(1 - p) * 26}px`,
-              filter: `blur(${(1 - p) * 16}px)`,
+              opacity: interpolate(p, [0, 0.5], [0, 1], { extrapolateRight: "clamp" }),
+              scale: 1.25 - 0.25 * p,
+              translate: `0px ${(1 - p) * 18}px`,
+              filter: `blur(${(1 - p) * 20}px)`,
             }}
           >
             {w}
@@ -167,9 +168,9 @@ export const Typing: React.FC<{
             style={{
               display: "inline-block",
               opacity: interpolate(p, [0, 0.4], [0, 1], { extrapolateRight: "clamp" }),
-              scale: 1.8 - 0.8 * p,
-              translate: `${(1 - p) * 40}px 0px`,
-              filter: `blur(${(1 - p) * 14}px)`,
+              scale: `1 ${3.2 - 2.2 * p}`,
+              translate: `0px ${(1 - p) * -30}px`,
+              filter: `blur(${(1 - p) * 10}px)`,
             }}
           >
             {ch}
@@ -213,3 +214,38 @@ export const icon = (name: string) => staticFile(`assets/${name}.png`);
 export const Shadow = "drop-shadow(0 18px 24px rgba(0,0,0,0.28))";
 
 export { Img };
+
+/**
+ * Depth-of-field layer: soft out-of-focus glass shapes drifting in front of the
+ * camera, like the foreground elements in the reference videos.
+ */
+export const DepthLayer: React.FC<{ seed?: number }> = ({ seed = 0 }) => {
+  const frame = useCurrentFrame();
+  const items = [
+    { x: -140, y: 260, s: 260, vx: 2.2, vy: -0.6 },
+    { x: 860, y: 1480, s: 320, vx: -2.6, vy: -1.2 },
+    { x: 900, y: 120, s: 160, vx: -1.4, vy: 0.8 },
+  ];
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {items.map((it, i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: it.x + (frame + seed * 13) * it.vx,
+            top: it.y + (frame + seed * 7) * it.vy,
+            width: it.s,
+            height: it.s,
+            borderRadius: it.s * 0.28,
+            background: "linear-gradient(140deg, rgba(255,255,255,0.55), rgba(255,255,255,0.08))",
+            border: "2px solid rgba(255,255,255,0.35)",
+            filter: "blur(16px)",
+            rotate: `${(frame + seed * 20) * 0.6 + i * 40}deg`,
+            opacity: 0.55,
+          }}
+        />
+      ))}
+    </AbsoluteFill>
+  );
+};

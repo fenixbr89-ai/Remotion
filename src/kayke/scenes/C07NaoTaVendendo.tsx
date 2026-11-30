@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { DarkBg, icon, Img, Shadow, Words } from "../theme";
+import { DarkBg, icon, Img, Shadow, Words, DepthLayer } from "../theme";
 
 /** 07 — "Se a sua empresa não tá vendendo? 📉" */
 export const C07NaoTaVendendo: React.FC = () => {
@@ -13,6 +13,7 @@ export const C07NaoTaVendendo: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
+          transform: `perspective(1800px) rotateX(${interpolate(frame, [0, 16, durationInFrames], [14, 4, -4], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg) rotateY(${interpolate(frame, [0, 16, durationInFrames], [-18, -6, 8], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg)`,
           scale: interpolate(frame, [0, 14, durationInFrames], [1.12, 1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
           rotate: interpolate(frame, [0, 14, durationInFrames], ["-2deg", "0deg", "2deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] }),
         }}
@@ -68,6 +69,7 @@ export const C07NaoTaVendendo: React.FC = () => {
           <Img name="Seta 3D" src={icon("arrow_down")} style={{ width: 290, filter: Shadow }} />
         </Interactive.Div>
       </Interactive.Div>
+      <DepthLayer seed={6} />
     </AbsoluteFill>
   );
 };

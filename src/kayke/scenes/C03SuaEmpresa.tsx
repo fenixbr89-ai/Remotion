@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { C, DarkBg, icon, Img, Shadow, Typing, Words } from "../theme";
+import { C, DarkBg, icon, Img, Shadow, Typing, Words, DepthLayer } from "../theme";
 
 /** 03 — "pra sua empresa 💼" */
 export const C03SuaEmpresa: React.FC = () => {
@@ -13,6 +13,7 @@ export const C03SuaEmpresa: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
+          transform: `perspective(1800px) rotateX(${interpolate(frame, [0, 16, durationInFrames], [14, 4, -4], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg) rotateY(${interpolate(frame, [0, 16, durationInFrames], [-18, -6, 8], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg)`,
           scale: interpolate(frame, [0, 14, durationInFrames], [1.14, 1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
           translate: interpolate(frame, [0, durationInFrames], ["30px 0px", "-30px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
         }}
@@ -76,6 +77,7 @@ export const C03SuaEmpresa: React.FC = () => {
           </Interactive.Div>
         </Interactive.Div>
       </Interactive.Div>
+      <DepthLayer seed={2} />
     </AbsoluteFill>
   );
 };

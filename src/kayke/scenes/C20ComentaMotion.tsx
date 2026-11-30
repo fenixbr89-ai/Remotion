@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { icon, Img, Words, YellowBg } from "../theme";
+import { icon, Img, Words, YellowBg, DepthLayer } from "../theme";
 
 const Comment: React.FC<{ text: string; at: number; rot: number }> = ({ text, at, rot }) => {
   const frame = useCurrentFrame();
@@ -36,6 +36,7 @@ export const C20ComentaMotion: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
+          transform: `perspective(1800px) rotateX(${interpolate(frame, [0, 16, durationInFrames], [14, 4, -4], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg) rotateY(${interpolate(frame, [0, 16, durationInFrames], [-18, -6, 8], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg)`,
           scale: interpolate(frame, [0, 14, durationInFrames], [1.14, 1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
           rotate: interpolate(frame, [0, 14, durationInFrames], ["-2deg", "0deg", "1deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] }),
         }}
@@ -101,6 +102,7 @@ export const C20ComentaMotion: React.FC = () => {
           <Comment text="quero motion" at={26} rot={-5} />
         </Interactive.Div>
       </Interactive.Div>
+      <DepthLayer seed={19} />
     </AbsoluteFill>
   );
 };

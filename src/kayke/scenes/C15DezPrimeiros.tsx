@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { icon, Img, LightBg, Shadow, Words } from "../theme";
+import { icon, Img, LightBg, Shadow, Words, DepthLayer } from "../theme";
 
 /** 15 — "Os 10 primeiros GRÁTIS que me seguirem e comentarem MOTION" */
 export const C15DezPrimeiros: React.FC = () => {
@@ -13,6 +13,7 @@ export const C15DezPrimeiros: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
+          transform: `perspective(1800px) rotateX(${interpolate(frame, [0, 16, durationInFrames], [14, 4, -4], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg) rotateY(${interpolate(frame, [0, 16, durationInFrames], [-18, -6, 8], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg)`,
           scale: interpolate(frame, [0, 14, durationInFrames], [1.14, 1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
           rotate: interpolate(frame, [0, 14, durationInFrames], ["2deg", "0deg", "-1deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] }),
         }}
@@ -114,6 +115,7 @@ export const C15DezPrimeiros: React.FC = () => {
           no meu último vídeo
         </Interactive.Div>
       </Interactive.Div>
+      <DepthLayer seed={14} />
     </AbsoluteFill>
   );
 };

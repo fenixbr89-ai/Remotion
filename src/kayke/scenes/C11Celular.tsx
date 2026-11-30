@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { C, LightBg, Words } from "../theme";
+import { C, LightBg, Words, DepthLayer } from "../theme";
 import { C01ParaDeRolar } from "./C01ParaDeRolar";
 
 /** 11 — "Vídeo Motion igual esse que você tá vendo agora!" (phone playing scene 01) */
@@ -21,6 +21,7 @@ export const C11Celular: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
+          transform: `perspective(1800px) rotateX(${interpolate(frame, [0, 16, durationInFrames], [14, 4, -4], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg) rotateY(${interpolate(frame, [0, 16, durationInFrames], [-18, -6, 8], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg)`,
           scale: interpolate(frame, [0, 14, durationInFrames], [1.1, 1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
         }}
       >
@@ -85,6 +86,7 @@ export const C11Celular: React.FC = () => {
           <div style={{ position: "absolute", left: 160, top: 18, width: 140, height: 34, borderRadius: 20, backgroundColor: "#111" }} />
         </Interactive.Div>
       </Interactive.Div>
+      <DepthLayer seed={10} />
     </AbsoluteFill>
   );
 };

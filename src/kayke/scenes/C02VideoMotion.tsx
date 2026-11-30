@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { C, icon, Img, Shadow, Typing, Words, YellowBg } from "../theme";
+import { C, icon, Img, Shadow, Typing, Words, YellowBg, DepthLayer } from "../theme";
 
 /** 02 — "Vou criar um Vídeo Motion" */
 export const C02VideoMotion: React.FC = () => {
@@ -13,6 +13,7 @@ export const C02VideoMotion: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
+          transform: `perspective(1800px) rotateX(${interpolate(frame, [0, 16, durationInFrames], [14, 4, -4], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg) rotateY(${interpolate(frame, [0, 16, durationInFrames], [-18, -6, 8], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg)`,
           scale: interpolate(frame, [0, 14, durationInFrames], [1.12, 1, 1.07], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
           rotate: interpolate(frame, [0, 14, durationInFrames], ["2deg", "0deg", "-1.5deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] }),
         }}
@@ -91,6 +92,7 @@ export const C02VideoMotion: React.FC = () => {
           Vídeo Motion
         </Interactive.Div>
       </Interactive.Div>
+      <DepthLayer seed={1} />
     </AbsoluteFill>
   );
 };
