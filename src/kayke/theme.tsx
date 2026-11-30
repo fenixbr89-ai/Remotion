@@ -156,30 +156,92 @@ export const LightBg: React.FC<{ tint?: string; shapes?: boolean }> = ({
 /*                                  Helpers                                   */
 /* -------------------------------------------------------------------------- */
 
-/** Wraps a scene: zoom-blur exit in the last frames (whip-cut feel). */
+/**
+ * Wraps a scene in a living "camera": a punch-in when the scene starts,
+ * a continuous slow push-in, a gentle handheld drift and a slow roll.
+ */
 export const SceneWrap: React.FC<{
   children: React.ReactNode;
-  exit?: number;
-}> = ({ children, exit = 6 }) => {
+  push?: number;
+  roll?: number;
+}> = ({ children, push = 0.1, roll = 1 }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
-  const t =
-    exit > 0
-      ? interpolate(frame, [durationInFrames - exit, durationInFrames], [0, 1], {
-          ...clamp,
-          easing: easeIn,
-        })
-      : 0;
+  const punch = interpolate(frame, [0, 16], [0.14, 0], {
+    ...clamp,
+    easing: easeOut,
+  });
+  const dolly = interpolate(frame, [0, durationInFrames], [0, push], clamp);
+  const shakeX = Math.sin(frame * 0.21) * 6 + Math.sin(frame * 0.53 + 1) * 2.5;
+  const shakeY = Math.cos(frame * 0.17) * 6 + Math.sin(frame * 0.47 + 2) * 2.5;
+  const rot = roll * (Math.sin(frame / 22) * 1.2 + interpolate(frame, [0, 16], [-3, 0], { ...clamp, easing: easeOut }));
   return (
-    <AbsoluteFill
+    <AbsoluteFill style={{ fontFamily, overflow: "hidden" }}>
+      <AbsoluteFill
+        style={{
+          scale: 1.06 + punch + dolly,
+          rotate: `${rot}deg`,
+          translate: `${shakeX}px ${shakeY}px`,
+        }}
+      >
+        {children}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+/** Text typed letter by letter; the newest letters arrive blurred and big. */
+export const Typing: React.FC<{
+  text: string;
+  at: number;
+  speed?: number;
+  style?: React.CSSProperties;
+}> = ({ text, at, speed = 1.3, style }) => {
+  const frame = useCurrentFrame();
+  return (
+    <span style={{ display: "inline-flex", whiteSpace: "pre", ...style }}>
+      {text.split("").map((ch, i) => {
+        const p = prog(frame, at + i * speed, 8);
+        return (
+          <span
+            key={i}
+            style={{
+              display: "inline-block",
+              opacity: interpolate(p, [0, 0.4], [0, 1], clamp),
+              scale: 1.8 - 0.8 * p,
+              translate: `${(1 - p) * 40}px 0px`,
+              filter: p < 1 ? `blur(${(1 - p) * 14}px)` : undefined,
+            }}
+          >
+            {ch}
+          </span>
+        );
+      })}
+    </span>
+  );
+};
+
+/** Continuous floating motion: bob, sway and a 3D wobble. */
+export const Float: React.FC<{
+  children: React.ReactNode;
+  seed?: number;
+  amp?: number;
+  style?: React.CSSProperties;
+}> = ({ children, seed = 0, amp = 1, style }) => {
+  const frame = useCurrentFrame();
+  const t = frame + seed * 37;
+  return (
+    <div
       style={{
-        fontFamily,
-        scale: 1 + t * 0.18,
-        filter: t > 0 ? `blur(${t * 18}px)` : undefined,
+        translate: `${Math.sin(t / 19) * 8 * amp}px ${Math.sin(t / 13) * 16 * amp}px`,
+        rotate: `${Math.sin(t / 17) * 7 * amp}deg`,
+        transform: `perspective(900px) rotateY(${Math.sin(t / 15) * 24 * amp}deg) rotateX(${Math.cos(t / 21) * 10 * amp}deg)`,
+        scale: 1 + Math.sin(t / 11) * 0.03 * amp,
+        ...style,
       }}
     >
       {children}
-    </AbsoluteFill>
+    </div>
   );
 };
 
@@ -273,21 +335,33 @@ export const Words: React.FC<{
   );
 };
 
+/** 3D icon. Floats continuously unless `still` is set. */
 export const Asset: React.FC<{
   name: string;
   width: number;
   style?: React.CSSProperties;
-}> = ({ name, width, style }) => (
-  <Img
-    src={staticFile(`assets/${name}.png`)}
-    style={{
-      width,
-      display: "block",
-      filter: "drop-shadow(0 18px 24px rgba(0,0,0,0.25))",
-      ...style,
-    }}
-  />
-);
+  still?: boolean;
+  amp?: number;
+}> = ({ name, width, style, still, amp = 1 }) => {
+  const img = (
+    <Img
+      src={staticFile(`assets/${name}.png`)}
+      style={{
+        width,
+        display: "block",
+        filter: "drop-shadow(0 18px 24px rgba(0,0,0,0.25))",
+        ...style,
+      }}
+    />
+  );
+  if (still) return img;
+  const seed = name.split("").reduce((a, c) => a + c.charCodeAt(0), 0) % 50;
+  return (
+    <Float seed={seed} amp={amp}>
+      {img}
+    </Float>
+  );
+};
 
 /** Blurred "echo" of a word, like the reflection under ROLAR. */
 export const Ghost: React.FC<{

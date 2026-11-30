@@ -1,5 +1,5 @@
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, useCurrentFrame } from "remotion";
 import {
   Asset,
   C,
@@ -11,6 +11,7 @@ import {
   prog,
   SceneWrap,
   springy,
+  Typing,
   Words,
   YellowBg,
 } from "./theme";
@@ -352,9 +353,7 @@ export const Scene19: React.FC = () => {
         <Words text="Corre, me segue" at={0} stagger={3} style={{ fontSize: 70, fontWeight: 600, color: C.ink }} />
       </Center>
       <Center y={830}>
-        <Pop at={6} from={1.5} style={{ position: "relative" }}>
-          <span style={{ fontSize: 112, fontWeight: 800, color: C.yellow, letterSpacing: -2 }}>@kayke.hs</span>
-        </Pop>
+        <Typing text="@kayke.hs" at={6} style={{ fontSize: 112, fontWeight: 800, color: C.yellow, letterSpacing: -2 }} />
       </Center>
       <Pop at={12} from={0.5} style={{ left: 290, top: 1000 }}>
         <div
@@ -451,14 +450,13 @@ export const Scene20: React.FC = () => {
 /* 21 — kayke.hs MOTION DESIGN ---------------------------------------------- */
 export const Scene21: React.FC = () => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  const fadeOut = interpolate(frame, [durationInFrames - 18, durationInFrames], [1, 0], {
+  const fadeOut = interpolate(frame, [58, 76], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
   const tw = prog(frame, 10, 14);
   return (
-    <SceneWrap exit={0}>
+    <SceneWrap push={0.06}>
       <YellowBg />
       <div style={{ position: "absolute", inset: 0, opacity: fadeOut }}>
         <Pop at={0} from={0.1} style={{ left: 465, top: 755 }}>
@@ -471,7 +469,7 @@ export const Scene21: React.FC = () => {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              rotate: `${interpolate(frame, [0, 14], [-90, 0], { extrapolateRight: "clamp", easing: springy })}deg`,
+              transform: `perspective(900px) rotateY(${interpolate(frame, [0, 18], [360, 0], { extrapolateRight: "clamp", easing: springy }) + Math.sin(frame / 12) * 15}deg)`,
             }}
           >
             <PlayIcon size={80} />

@@ -10,6 +10,7 @@ import {
   prog,
   SceneWrap,
   springy,
+  Typing,
   Words,
   YellowBg,
 } from "./theme";
@@ -81,7 +82,7 @@ export const Scene01: React.FC = () => (
 /* 02 — Vou criar um Vídeo Motion ------------------------------------------ */
 export const Scene02: React.FC = () => {
   const frame = useCurrentFrame();
-  const r = interpolate(frame, [0, 14], [0, 820], {
+  const r = interpolate(frame, [0, 14], [560, 820], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: springy,
@@ -113,11 +114,19 @@ export const Scene02: React.FC = () => {
           scale: 0.9 + 0.1 * prog(frame, 8, 20),
         }}
       />
-      <Pop at={6} dur={14} from={0.2} dy={-120} style={{ left: 300, top: 520 }}>
-        <div style={{ rotate: `${Math.sin(frame / 8) * 6}deg` }}>
-          <Asset name="play3d" width={480} />
-        </div>
-      </Pop>
+      <div
+        style={{
+          position: "absolute",
+          left: 300,
+          top: 520,
+          opacity: prog(frame, 0, 6),
+          transform: `perspective(1200px) rotateY(${interpolate(frame, [0, 22], [540, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: springy })}deg)`,
+          scale: interpolate(frame, [0, 22], [2.6, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: springy }),
+          filter: frame < 14 ? `blur(${(14 - frame) * 1.2}px)` : undefined,
+        }}
+      >
+        <Asset name="play3d" width={480} amp={1.2} />
+      </div>
       <Center y={1150}>
         <Words text="Vou criar um" at={10} style={{ fontSize: 58, fontWeight: 600, color: C.ink }} />
       </Center>
@@ -171,11 +180,9 @@ export const Scene03: React.FC = () => {
           opacity: prog(frame, 6, 8),
         }}
       />
-      <Pop at={4} from={1.5} dx={-200} style={{ left: 150, top: 880 }}>
-        <span style={{ fontSize: 178, fontWeight: 800, color: C.yellow, letterSpacing: -3 }}>
-          empresa
-        </span>
-      </Pop>
+      <div style={{ position: "absolute", left: 150, top: 880, translate: `${(1 - prog(frame, 2, 18)) * 500}px 0px` }}>
+        <Typing text="empresa" at={2} speed={1.6} style={{ fontSize: 178, fontWeight: 800, color: C.yellow, letterSpacing: -3 }} />
+      </div>
       <Pop at={9} from={0.3} dy={-260} style={{ left: 620, top: 590 }}>
         <div style={{ rotate: `${Math.sin(frame / 6) * 5}deg` }}>
           <Asset name="briefcase" width={340} />
@@ -270,11 +277,7 @@ export const Scene05: React.FC = () => {
         />
       </Center>
       <Center y={1130}>
-        <Pop at={13} from={1.4} style={{ position: "relative" }}>
-          <span style={{ fontSize: 118, fontWeight: 700, color: C.yellow, letterSpacing: -2 }}>
-            até o Final
-          </span>
-        </Pop>
+        <Typing text="até o Final" at={12} style={{ fontSize: 118, fontWeight: 700, color: C.yellow, letterSpacing: -2 }} />
       </Center>
     </SceneWrap>
   );
@@ -296,11 +299,7 @@ export const Scene06: React.FC = () => {
         <Words text="Vagas" at={5} style={{ fontSize: 88, fontWeight: 700, color: "white" }} />
       </Center>
       <Center y={1110}>
-        <Pop at={9} from={1.5} blur={18} style={{ position: "relative" }}>
-          <span style={{ fontSize: 150, fontWeight: 800, color: C.yellow, letterSpacing: -3 }}>
-            Limitadas
-          </span>
-        </Pop>
+        <Typing text="Limitadas" at={8} style={{ fontSize: 150, fontWeight: 800, color: C.yellow, letterSpacing: -3 }} />
       </Center>
     </SceneWrap>
   );

@@ -11,6 +11,7 @@ import {
   prog,
   SceneWrap,
   springy,
+  Typing,
   Words,
 } from "./theme";
 
@@ -107,7 +108,7 @@ const CardScene: React.FC<CardProps> = ({
             border: "2px solid rgba(242,196,12,0.35)",
             boxShadow: "0 50px 80px rgba(0,0,0,0.45)",
             rotate: "-1.5deg",
-            transform: `rotateY(${flip}deg) rotateX(4deg)`,
+            transform: `rotateY(${flip + Math.sin(frame / 14) * 9}deg) rotateX(${4 + Math.cos(frame / 18) * 6}deg)`,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -256,6 +257,7 @@ export const Scene11: React.FC = () => {
           height: 1010,
           translate: `0px ${up * 1300}px`,
           rotate: `${-4 + up * -12 + Math.sin(frame / 14) * 1.5}deg`,
+          transform: `perspective(1600px) rotateY(${Math.sin(frame / 16) * 14}deg) rotateX(${Math.cos(frame / 20) * 6}deg)`,
           borderRadius: 70,
           border: "16px solid #111",
           backgroundColor: "#111",
@@ -350,11 +352,7 @@ export const Scene13: React.FC = () => {
         </div>
       </Pop>
       <Center y={1020}>
-        <Pop at={12} from={1.5} blur={18} style={{ position: "relative" }}>
-          <span style={{ fontSize: 118, fontWeight: 700, color: C.ink, letterSpacing: -2 }}>
-            Sua Empresa
-          </span>
-        </Pop>
+        <Typing text="Sua Empresa" at={11} style={{ fontSize: 118, fontWeight: 700, color: C.ink, letterSpacing: -2 }} />
       </Center>
       <Center y={1170}>
         <span
@@ -389,7 +387,7 @@ export const Scene14: React.FC = () => {
       <LightBg tint="#F6F3EC" shapes={false} />
       <Pop at={4} from={0.3} dx={-200} style={{ left: 50, top: 200 }}>
         <div style={{ rotate: `${-10 + Math.sin(frame / 9) * 6}deg` }}>
-          <Asset name="dollar" width={190} />
+          <Asset name="dollar" width={190} amp={1.4} />
         </div>
       </Pop>
       <Pop at={6} from={0.3} style={{ left: 720, top: 180 }}>
@@ -399,7 +397,7 @@ export const Scene14: React.FC = () => {
       </Pop>
       <Pop at={8} from={0.3} dx={200} dy={200} style={{ left: 640, top: 1240 }}>
         <div style={{ rotate: `${12 + Math.sin(frame / 8) * 5}deg` }}>
-          <Asset name="dollar" width={300} />
+          <Asset name="dollar" width={300} amp={1.6} />
         </div>
       </Pop>
       <Center y={740}>
