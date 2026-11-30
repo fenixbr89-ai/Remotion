@@ -1,13 +1,10 @@
 import { Audio } from "@remotion/media";
 import { linearTiming, TransitionPresentation, TransitionSeries } from "@remotion/transitions";
-import { blurSlide } from "@remotion/transitions/blur-slide";
-import { crossZoom } from "@remotion/transitions/cross-zoom";
 import { flip } from "@remotion/transitions/flip";
 import { iris } from "@remotion/transitions/iris";
-import { linearBlur } from "@remotion/transitions/linear-blur";
 import { pushCut } from "@remotion/transitions/push-cut";
-import { zoomBlur } from "@remotion/transitions/zoom-blur";
-import { zoomInOut } from "@remotion/transitions/zoom-in-out";
+import { slide } from "@remotion/transitions/slide";
+import { wipe } from "@remotion/transitions/wipe";
 import React from "react";
 import { AbsoluteFill, Easing, Sequence, staticFile } from "remotion";
 import { FlashOverlay } from "./FlashOverlay";
@@ -65,25 +62,25 @@ export const SCENES = [
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const PRESENTATIONS: (TransitionPresentation<any> | null)[] = [
   iris({ width: 1080, height: 1920 }),
-  zoomBlur({}),
-  crossZoom({}),
-  blurSlide({ direction: "from-right" }),
-  zoomBlur({ rotation: 20 }),
-  blurSlide({ direction: "from-bottom" }),
+  pushCut({}),
+  pushCut({ flashColor: "#FFFFFF" }),
+  slide({ direction: "from-right" }),
+  pushCut({}),
+  slide({ direction: "from-bottom" }),
   pushCut({ flashColor: "#F2C40C" }),
   flip({ direction: "from-right" }),
   flip({ direction: "from-right" }),
   iris({ width: 1080, height: 1920 }),
-  blurSlide({ direction: "from-right" }),
-  zoomBlur({}),
-  crossZoom({}),
-  zoomInOut({}),
-  blurSlide({ direction: "from-bottom" }),
-  linearBlur({}),
+  slide({ direction: "from-right" }),
+  pushCut({}),
+  pushCut({ flashColor: "#FFFFFF" }),
+  pushCut({}),
+  slide({ direction: "from-bottom" }),
+  wipe({ direction: "from-left" }),
   null, // 17 → 18: hard cut under a yellow flash overlay
   iris({ width: 1080, height: 1920 }),
   iris({ width: 1080, height: 1920 }),
-  zoomBlur({}),
+  pushCut({}),
 ];
 
 /** Frame where each scene starts on the main timeline. */
