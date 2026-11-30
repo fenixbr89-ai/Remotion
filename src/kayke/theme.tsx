@@ -306,24 +306,18 @@ export const PlayIcon: React.FC<{ size: number; color?: string }> = ({
   </svg>
 );
 
-/** Simple hand-pointer cursor (white with dark outline). */
+/** 3D hand-pointer cursor (tip near the top-left of the image). */
 export const Pointer: React.FC<{ size: number; style?: React.CSSProperties }> = ({
   size,
   style,
 }) => (
-  <svg
-    width={size}
-    height={size * 1.2}
-    viewBox="0 0 40 48"
-    style={{ filter: "drop-shadow(0 8px 10px rgba(0,0,0,0.25))", ...style }}
-  >
-    <path
-      d="M14 4 a3.5 3.5 0 0 1 7 0 V20 a3.5 3.5 0 0 1 7 0 v2 a3.5 3.5 0 0 1 7 0 v10 c0 8 -5 14 -13 14 h-3 c-6 0 -9 -3 -12 -8 L2 30 a3.5 3.5 0 0 1 6 -4 l6 6 Z"
-      fill="white"
-      stroke="#111"
-      strokeWidth={2.4}
-      strokeLinejoin="round"
-    />
-    <path d="M21 20 v8 M28 22 v6" stroke="#111" strokeWidth={2} strokeLinecap="round" />
-  </svg>
+  <Img
+    src={staticFile("assets/pointer.png")}
+    style={{
+      width: size,
+      display: "block",
+      filter: "drop-shadow(0 10px 14px rgba(0,0,0,0.3))",
+      ...style,
+    }}
+  />
 );

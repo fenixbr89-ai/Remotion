@@ -53,9 +53,25 @@ export const Scene15: React.FC = () => {
     <SceneWrap>
       <LightBg />
       <Ring cy={990} r={390} color={C.yellow} width={5} />
-      <Pop at={2} from={0.2} dy={-120} style={{ left: 400, top: 530 }}>
-        <div style={{ rotate: `${Math.sin(frame / 8) * 5}deg` }}>
-          <Asset name="shield10" width={280} />
+      <Pop at={2} from={0.2} dy={-120} style={{ left: 425, top: 505 }}>
+        <div style={{ position: "relative", rotate: `${Math.sin(frame / 8) * 5}deg` }}>
+          <Asset name="shield" width={230} />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              paddingBottom: 30,
+              fontSize: 100,
+              fontWeight: 800,
+              color: C.yellow,
+              letterSpacing: -4,
+            }}
+          >
+            10
+          </div>
         </div>
       </Pop>
       <Center y={905}>
@@ -185,8 +201,8 @@ export const Scene16: React.FC = () => {
           }}
         />
       ) : null}
-      <div style={{ position: "absolute", left: 820 + pointer * 200, top: 620 + pointer * 400, opacity: prog(frame, 8, 6) }}>
-        <Pointer size={130} style={{ rotate: "-10deg" }} />
+      <div style={{ position: "absolute", left: 840 + pointer * 200, top: 612 + pointer * 400, opacity: prog(frame, 8, 6) }}>
+        <Pointer size={150} />
       </div>
       <Center y={1400}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 64, fontWeight: 700, color: C.ink, opacity: prog(frame, 28, 8) }}>
@@ -274,7 +290,7 @@ export const Scene18: React.FC = () => {
       </div>
       <Pop at={4} from={0.2} dy={80} style={{ left: 435, top: 660 }}>
         <div style={{ rotate: `${Math.sin(frame / 5) * 6}deg` }}>
-          <Asset name="chat" width={200} />
+          <Asset name="chat" width={210} style={{ filter: "drop-shadow(0 18px 22px rgba(0,0,0,0.35))" }} />
         </div>
       </Pop>
       <Center y={900}>
@@ -365,8 +381,8 @@ export const Scene19: React.FC = () => {
           </div>
         </div>
       </Pop>
-      <div style={{ position: "absolute", left: 700 + pointer * 250, top: 1050 + pointer * 350, opacity: prog(frame, 12, 6) }}>
-        <Pointer size={120} style={{ rotate: "-12deg" }} />
+      <div style={{ position: "absolute", left: 706 + pointer * 250, top: 1028 + pointer * 350, opacity: prog(frame, 12, 6) }}>
+        <Pointer size={140} />
       </div>
       <div
         style={{

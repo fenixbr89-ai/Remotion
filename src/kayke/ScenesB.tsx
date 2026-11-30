@@ -389,17 +389,17 @@ export const Scene14: React.FC = () => {
       <LightBg tint="#F6F3EC" shapes={false} />
       <Pop at={4} from={0.3} dx={-200} style={{ left: 50, top: 200 }}>
         <div style={{ rotate: `${-10 + Math.sin(frame / 9) * 6}deg` }}>
-          <Asset name="dollar_small" width={200} />
+          <Asset name="dollar" width={190} />
         </div>
       </Pop>
       <Pop at={6} from={0.3} style={{ left: 720, top: 180 }}>
         <div style={{ filter: "blur(4px)", opacity: 0.35, rotate: `${Math.sin(frame / 10) * 8}deg` }}>
-          <Asset name="dollar_small" width={160} />
+          <Asset name="dollar" width={150} />
         </div>
       </Pop>
       <Pop at={8} from={0.3} dx={200} dy={200} style={{ left: 640, top: 1240 }}>
         <div style={{ rotate: `${12 + Math.sin(frame / 8) * 5}deg` }}>
-          <Asset name="dollar_big" width={320} />
+          <Asset name="dollar" width={300} />
         </div>
       </Pop>
       <Center y={740}>

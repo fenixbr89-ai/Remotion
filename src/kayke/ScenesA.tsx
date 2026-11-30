@@ -54,7 +54,7 @@ export const Scene01Content: React.FC = () => {
               transformOrigin: "50% 90%",
             }}
           >
-            <Asset name="hand_stop" width={150} />
+            <Asset name="hand_stop" width={140} style={{ filter: "drop-shadow(0 14px 18px rgba(0,0,0,0.4))" }} />
           </div>
         </div>
       </Center>
@@ -206,9 +206,7 @@ export const Scene04: React.FC = () => {
       <Center y={1080}>
         <Pop at={14} dx={-80} style={{ position: "relative" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <svg width={48} height={64} viewBox="0 0 24 34">
-              <path d="M14 0 L2 20 H11 L8 34 L22 12 H13 Z" fill={C.yellow} />
-            </svg>
+            <Asset name="bolt" width={52} style={{ filter: "none" }} />
             <span style={{ fontSize: 66, fontWeight: 600, color: "white" }}>Totalmente</span>
           </div>
         </Pop>
