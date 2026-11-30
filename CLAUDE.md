@@ -16,6 +16,10 @@ Em TODO vídeo (novo ou ajuste), antes de escrever qualquer código:
 
 ## Estilo esperado pelo usuário
 
+- **Seguir sempre a skill `estilo-videos-criativos`** (`.claude/skills/estilo-videos-criativos/SKILL.md`):
+  imagens/keyframes para aprovação antes de renderizar, sem slam/tremida, sem anéis/linhas decorativas,
+  transições suaves e conectadas, ritmo calmo, sem áudio (ele narra), uma versão sem marca d'água.
+
 - Nada de vídeo estático: câmera viva (push-in, drift, roll), transições dinâmicas entre todas as cenas,
   ícones 3D sempre flutuando/balançando, texto entrando com motion blur.
 - Quando houver vídeo de referência, analisar quadro a quadro (ex.: 10 fps) e copiar efeitos, transições e ritmo.
