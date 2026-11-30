@@ -23,4 +23,10 @@ Em TODO vídeo (novo ou ajuste), antes de escrever qualquer código:
 ## Ambiente
 
 - Renderizar com o Chromium local: `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`
-- Fontes ficam em `public/fonts` (o Google Fonts não carrega durante o render).
+- Fontes ficam em `public/fonts` (o Google Fonts não carrega durante o render). Aplique `fontFamily: "Poppins"`
+  no `AbsoluteFill` raiz de cada cena, senão o texto cai em fonte serifada.
+- Transições com shader (`zoomBlur`, `crossZoom`, `blurSlide`, `linearBlur`, `zoomInOut`) funcionam, mas são pesadas:
+  renderize com `--concurrency=2` (com 4 o navegador trava por memória) e em segundo plano (~15–20 min).
+- `lightLeak()` não funciona aqui (sai vazio); use o `FlashOverlay` em `src/kayke/FlashOverlay.tsx`.
+- `remotion.media` (SFX oficiais) é bloqueado pela rede; os SFX ficam em `public/sfx` (gerados com ffmpeg).
+- `interpolate()` não aceita strings como `"blur(16px)"`; para `filter` use `` `blur(${interpolate(...)}px)` ``.

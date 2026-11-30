@@ -1,85 +1,153 @@
-import { linearTiming, TransitionSeries } from "@remotion/transitions";
+import { Audio } from "@remotion/media";
+import { linearTiming, TransitionPresentation, TransitionSeries } from "@remotion/transitions";
+import { blurSlide } from "@remotion/transitions/blur-slide";
+import { crossZoom } from "@remotion/transitions/cross-zoom";
+import { flip } from "@remotion/transitions/flip";
+import { iris } from "@remotion/transitions/iris";
+import { linearBlur } from "@remotion/transitions/linear-blur";
+import { pushCut } from "@remotion/transitions/push-cut";
+import { zoomBlur } from "@remotion/transitions/zoom-blur";
+import { zoomInOut } from "@remotion/transitions/zoom-in-out";
 import React from "react";
-import { Easing } from "remotion";
-import { Scene01, Scene02, Scene03, Scene04, Scene05, Scene06, Scene07 } from "./ScenesA";
-import { Scene08, Scene09, Scene10, Scene11, Scene12, Scene13, Scene14 } from "./ScenesB";
-import { Scene15, Scene16, Scene17, Scene18, Scene19, Scene20, Scene21 } from "./ScenesC";
-import { fx, FxProps } from "./transitions";
+import { AbsoluteFill, Easing, Sequence, staticFile } from "remotion";
+import { FlashOverlay } from "./FlashOverlay";
+import { C01ParaDeRolar } from "./scenes/C01ParaDeRolar";
+import { C02VideoMotion } from "./scenes/C02VideoMotion";
+import { C03SuaEmpresa } from "./scenes/C03SuaEmpresa";
+import { C04Gratis } from "./scenes/C04Gratis";
+import { C05AteOFinal } from "./scenes/C05AteOFinal";
+import { C06VagasLimitadas } from "./scenes/C06VagasLimitadas";
+import { C07NaoTaVendendo } from "./scenes/C07NaoTaVendendo";
+import { C08ImagemParada } from "./scenes/C08ImagemParada";
+import { C09PassamDireto } from "./scenes/C09PassamDireto";
+import { C10Movimento } from "./scenes/C10Movimento";
+import { C11Celular } from "./scenes/C11Celular";
+import { C12VoceParou } from "./scenes/C12VoceParou";
+import { C13SuaEmpresaAqui } from "./scenes/C13SuaEmpresaAqui";
+import { C14Precos } from "./scenes/C14Precos";
+import { C15DezPrimeiros } from "./scenes/C15DezPrimeiros";
+import { C16Vagas } from "./scenes/C16Vagas";
+import { C17So30 } from "./scenes/C17So30";
+import { C18Comentando } from "./scenes/C18Comentando";
+import { C19MeSegue } from "./scenes/C19MeSegue";
+import { C20ComentaMotion } from "./scenes/C20ComentaMotion";
+import { C21Logo } from "./scenes/C21Logo";
 
-type SceneDef = {
-  id: string;
-  component: React.FC;
-  durationInFrames: number;
-  /** Transition into the NEXT scene. */
-  next?: FxProps & { frames?: number };
-};
+const T = 14; // transition length in frames
+const ease = Easing.bezier(0.65, 0, 0.35, 1);
 
-/** Scene list — edit `durationInFrames` / `next` here to retime the video (30 fps). */
-export const SCENES: SceneDef[] = [
-  { id: "C01-ParaDeRolar", component: Scene01, durationInFrames: 48, next: { type: "circle", x: 880, y: 1050 } },
-  { id: "C02-VideoMotion", component: Scene02, durationInFrames: 52, next: { type: "zoomThrough" } },
-  { id: "C03-SuaEmpresa", component: Scene03, durationInFrames: 46, next: { type: "shrink" } },
-  { id: "C04-Gratis", component: Scene04, durationInFrames: 54, next: { type: "whipLeft" } },
-  { id: "C05-AteOFinal", component: Scene05, durationInFrames: 58, next: { type: "shrink" } },
-  { id: "C06-VagasLimitadas", component: Scene06, durationInFrames: 46, next: { type: "whipUp" } },
-  { id: "C07-NaoTaVendendo", component: Scene07, durationInFrames: 52, next: { type: "zoomIn" } },
-  { id: "C08-ImagemParada", component: Scene08, durationInFrames: 52, next: { type: "zoomIn" } },
-  { id: "C09-PassamDireto", component: Scene09, durationInFrames: 52, next: { type: "flip" } },
-  { id: "C10-Movimento", component: Scene10, durationInFrames: 52, next: { type: "circle", x: 860, y: 720 } },
-  { id: "C11-Celular", component: Scene11, durationInFrames: 70, next: { type: "whipLeft" } },
-  { id: "C12-VoceParou", component: Scene12, durationInFrames: 52, next: { type: "shrink" } },
-  { id: "C13-SuaEmpresaAqui", component: Scene13, durationInFrames: 60, next: { type: "zoomThrough" } },
-  { id: "C14-Precos", component: Scene14, durationInFrames: 72, next: { type: "zoomIn" } },
-  { id: "C15-10Primeiros", component: Scene15, durationInFrames: 92, next: { type: "shrink" } },
-  { id: "C16-Vagas", component: Scene16, durationInFrames: 66, next: { type: "whipUp" } },
-  { id: "C17-So30", component: Scene17, durationInFrames: 68, next: { type: "flash", frames: 14 } },
-  { id: "C18-Comentando", component: Scene18, durationInFrames: 62, next: { type: "circle", x: 540, y: 770 } },
-  { id: "C19-MeSegue", component: Scene19, durationInFrames: 70, next: { type: "circle", x: 726, y: 1064, color: "#F2C40C" } },
-  { id: "C20-ComentaMotion", component: Scene20, durationInFrames: 64, next: { type: "shrink" } },
-  { id: "C21-Logo", component: Scene21, durationInFrames: 78 },
+/** Scenes in order. `cut` = how this scene hands over to the next one. */
+export const SCENES = [
+  { id: "C01-ParaDeRolar", component: C01ParaDeRolar, durationInFrames: 48, cut: "transition" },
+  { id: "C02-VideoMotion", component: C02VideoMotion, durationInFrames: 52, cut: "transition" },
+  { id: "C03-SuaEmpresa", component: C03SuaEmpresa, durationInFrames: 46, cut: "transition" },
+  { id: "C04-Gratis", component: C04Gratis, durationInFrames: 54, cut: "transition" },
+  { id: "C05-AteOFinal", component: C05AteOFinal, durationInFrames: 58, cut: "transition" },
+  { id: "C06-VagasLimitadas", component: C06VagasLimitadas, durationInFrames: 46, cut: "transition" },
+  { id: "C07-NaoTaVendendo", component: C07NaoTaVendendo, durationInFrames: 52, cut: "transition" },
+  { id: "C08-ImagemParada", component: C08ImagemParada, durationInFrames: 52, cut: "transition" },
+  { id: "C09-PassamDireto", component: C09PassamDireto, durationInFrames: 52, cut: "transition" },
+  { id: "C10-Movimento", component: C10Movimento, durationInFrames: 52, cut: "transition" },
+  { id: "C11-Celular", component: C11Celular, durationInFrames: 70, cut: "transition" },
+  { id: "C12-VoceParou", component: C12VoceParou, durationInFrames: 52, cut: "transition" },
+  { id: "C13-SuaEmpresaAqui", component: C13SuaEmpresaAqui, durationInFrames: 60, cut: "transition" },
+  { id: "C14-Precos", component: C14Precos, durationInFrames: 72, cut: "transition" },
+  { id: "C15-10Primeiros", component: C15DezPrimeiros, durationInFrames: 92, cut: "transition" },
+  { id: "C16-Vagas", component: C16Vagas, durationInFrames: 66, cut: "transition" },
+  { id: "C17-So30", component: C17So30, durationInFrames: 62, cut: "overlay" },
+  { id: "C18-Comentando", component: C18Comentando, durationInFrames: 56, cut: "transition" },
+  { id: "C19-MeSegue", component: C19MeSegue, durationInFrames: 70, cut: "transition" },
+  { id: "C20-ComentaMotion", component: C20ComentaMotion, durationInFrames: 64, cut: "transition" },
+  { id: "C21-Logo", component: C21Logo, durationInFrames: 78, cut: "end" },
+] as const;
+
+/** Transition used after scene i (index = scene index). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const PRESENTATIONS: (TransitionPresentation<any> | null)[] = [
+  iris({ width: 1080, height: 1920 }),
+  zoomBlur({}),
+  crossZoom({}),
+  blurSlide({ direction: "from-right" }),
+  zoomBlur({ rotation: 20 }),
+  blurSlide({ direction: "from-bottom" }),
+  pushCut({ flashColor: "#F2C40C" }),
+  flip({ direction: "from-right" }),
+  flip({ direction: "from-right" }),
+  iris({ width: 1080, height: 1920 }),
+  blurSlide({ direction: "from-right" }),
+  zoomBlur({}),
+  crossZoom({}),
+  zoomInOut({}),
+  blurSlide({ direction: "from-bottom" }),
+  linearBlur({}),
+  null, // 17 → 18: hard cut under a yellow flash overlay
+  iris({ width: 1080, height: 1920 }),
+  iris({ width: 1080, height: 1920 }),
+  zoomBlur({}),
 ];
 
-const Y = "#F2C40C";
-const D = "#0C0C0C";
-const L = "#F3F3F3";
-/** Background colour of each scene (shown behind it during transitions). */
-const BG: Record<string, string> = {
-  "C01-ParaDeRolar": Y, "C02-VideoMotion": Y, "C03-SuaEmpresa": D, "C04-Gratis": D,
-  "C05-AteOFinal": D, "C06-VagasLimitadas": D, "C07-NaoTaVendendo": D, "C08-ImagemParada": D,
-  "C09-PassamDireto": D, "C10-Movimento": D, "C11-Celular": L, "C12-VoceParou": L,
-  "C13-SuaEmpresaAqui": L, "C14-Precos": "#F6F3EC", "C15-10Primeiros": L, "C16-Vagas": L,
-  "C17-So30": L, "C18-Comentando": Y, "C19-MeSegue": L, "C20-ComentaMotion": Y, "C21-Logo": Y,
-};
+/** Frame where each scene starts on the main timeline. */
+const starts: number[] = [];
+SCENES.reduce((acc, s, i) => {
+  starts[i] = acc;
+  return acc + s.durationInFrames - (s.cut === "transition" ? T : 0);
+}, 0);
 
-const DEFAULT_T = 12;
-const timing = (frames: number) =>
-  linearTiming({ durationInFrames: frames, easing: Easing.bezier(0.65, 0, 0.35, 1) });
+export const TOTAL_FRAMES = SCENES.reduce((a, s) => a + s.durationInFrames - (s.cut === "transition" ? T : 0), 0);
 
-export const TOTAL_FRAMES = SCENES.reduce(
-  (a, s) => a + s.durationInFrames - (s.next ? s.next.frames ?? DEFAULT_T : 0),
-  0,
-);
+/** Sound design: [file, frame, volume]. */
+const SFX: [string, number, number][] = [
+  ["impact", starts[0] + 6, 0.8],
+  ...SCENES.slice(0, -1).map((s, i): [string, number, number] => [
+    i % 2 === 0 ? "whoosh" : "swish",
+    starts[i] + s.durationInFrames - T - 4,
+    0.55,
+  ]),
+  ["pop", starts[1] + 4, 0.6],
+  ["impact", starts[3] + 18, 0.7],
+  ["ding", starts[5] + 12, 0.35],
+  ["pop", starts[7] + 6, 0.5],
+  ["pop", starts[12] + 8, 0.5],
+  ["ding", starts[14] + 22, 0.35],
+  ["click", starts[15] + 26, 0.9],
+  ["click", starts[18] + 30, 0.9],
+  ["pop", starts[19] + 14, 0.5],
+  ["pop", starts[19] + 22, 0.5],
+  ["ding", starts[20] + 12, 0.4],
+];
 
 export const KaykeMotion: React.FC = () => (
-  <TransitionSeries>
-    {SCENES.flatMap((s) => {
-      const items = [
-        <TransitionSeries.Sequence key={s.id} name={s.id} durationInFrames={s.durationInFrames}>
-          <s.component />
-        </TransitionSeries.Sequence>,
-      ];
-      if (s.next) {
-        const { frames = DEFAULT_T, ...props } = s.next;
-        props.bg = props.bg ?? BG[s.id];
-        items.push(
-          <TransitionSeries.Transition
-            key={`${s.id}-t`}
-            presentation={fx(props)}
-            timing={timing(frames)}
-          />,
-        );
-      }
-      return items;
-    })}
-  </TransitionSeries>
+  <AbsoluteFill style={{ backgroundColor: "#0C0C0C" }}>
+    <TransitionSeries>
+      {SCENES.flatMap((s, i) => {
+        const items: React.ReactNode[] = [
+          <TransitionSeries.Sequence key={s.id} name={s.id} durationInFrames={s.durationInFrames}>
+            <s.component />
+          </TransitionSeries.Sequence>,
+        ];
+        const presentation = PRESENTATIONS[i];
+        if (s.cut === "transition" && presentation) {
+          items.push(
+            <TransitionSeries.Transition
+              key={`${s.id}-t`}
+              presentation={presentation}
+              timing={linearTiming({ durationInFrames: T, easing: ease })}
+            />,
+          );
+        } else if (s.cut === "overlay") {
+          items.push(
+            <TransitionSeries.Overlay key={`${s.id}-o`} durationInFrames={16}>
+              <FlashOverlay />
+            </TransitionSeries.Overlay>,
+          );
+        }
+        return items;
+      })}
+    </TransitionSeries>
+    {SFX.map(([file, from, volume], i) => (
+      <Sequence key={i} name={`SFX ${file}`} from={Math.max(0, from)} layout="none">
+        <Audio src={staticFile(`sfx/${file}.wav`)} volume={volume} />
+      </Sequence>
+    ))}
+  </AbsoluteFill>
 );
