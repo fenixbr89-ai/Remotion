@@ -122,7 +122,10 @@ export const KaykeMotion: React.FC = () => (
       {SCENES.flatMap((s, i) => {
         const items: React.ReactNode[] = [
           <TransitionSeries.Sequence key={s.id} name={s.id} durationInFrames={s.durationInFrames}>
-            <s.component />
+            {/* Inner Sequence so useVideoConfig().durationInFrames is the scene's own length */}
+            <Sequence durationInFrames={s.durationInFrames} layout="none">
+              <s.component />
+            </Sequence>
           </TransitionSeries.Sequence>,
         ];
         const presentation = PRESENTATIONS[i];
