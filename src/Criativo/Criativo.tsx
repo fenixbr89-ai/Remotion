@@ -42,7 +42,7 @@ export const SCENES: { name: string; from: number; dur: number; C: React.FC }[] 
   { name: "Empresa Milionária", from: 112, dur: 45, C: SceneEmpresa },
   { name: "Não basta aparecer", from: 155, dur: 32, C: SceneNaoBasta },
   { name: "É preciso", from: 186, dur: 22, C: ScenePreciso },
-  { name: "Cards 1-2-3", from: 205, dur: 140, C: SceneCards },
+  { name: "Cards 1-2-3", from: 205, dur: 142, C: SceneCards },
   { name: "Logo", from: 336, dur: 40, C: SceneLogoReveal },
   { name: "É especialista em", from: 372, dur: 42, C: SceneEspecialista },
   { name: "Celulares", from: 411, dur: 64, C: ScenePhones },

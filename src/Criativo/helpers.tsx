@@ -161,7 +161,7 @@ export const Center: React.FC<{
 
 /* ---------------- Backgrounds ---------------- */
 
-export const DarkBg: React.FC = () => {
+export const DarkBg: React.FC<{ vignette?: boolean }> = ({ vignette = true }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.dark, overflow: "hidden" }}>
@@ -174,22 +174,27 @@ export const DarkBg: React.FC = () => {
             width: 1500 + i * 500,
             height: 1500 + i * 500,
             borderRadius: "50%",
-            border: `${70 - i * 15}px solid rgba(255,255,255,0.025)`,
+            background:
+              "radial-gradient(circle, transparent 62%, rgba(255,255,255,0.028) 67%, transparent 72%)",
             left: -900 + i * 300 + f * 0.6,
             top: -500 + i * 250 - f * 0.4,
-            filter: "blur(18px)",
           }}
         />
       ))}
-      <AbsoluteFill
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.45) 100%)",
-        }}
-      />
+      {vignette ? <DarkVignette /> : null}
     </AbsoluteFill>
   );
 };
+
+/** Screen-space vignette for dark scenes (kept out of parallax layers). */
+export const DarkVignette: React.FC = () => (
+  <AbsoluteFill
+    style={{
+      background:
+        "radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.45) 100%)",
+    }}
+  />
+);
 
 export const LightBg: React.FC = () => {
   const f = useCurrentFrame();
