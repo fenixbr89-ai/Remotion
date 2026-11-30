@@ -1,5 +1,5 @@
-import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { DepthLayer, PlayIcon, YellowBg } from "../theme";
+import { AbsoluteFill, Easing, Img, Interactive, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { DepthLayer, YellowBg } from "../theme";
 
 /** 21 — "kayke.hs · MOTION DESIGN" end card (Instagram CTA, as in the storyboard). */
 export const C21Logo: React.FC = () => {
@@ -18,25 +18,22 @@ export const C21Logo: React.FC = () => {
         }}
       >
         <Interactive.Div
-          name="Ícone"
+          name="Foto"
           style={{
             position: "absolute",
-            left: 465,
-            top: 755,
-            width: 150,
-            height: 150,
-            borderRadius: 38,
-            background: "linear-gradient(160deg, #E6FF8A, #D4F55A 55%, #A9CC2E)",
-            boxShadow: "0 24px 50px rgba(212,245,90,0.35)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            scale: interpolate(frame, [0, 18], [0.7, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }), output: "perceptual-scale" }),
-            opacity: interpolate(frame, [0, 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+            left: 400,
+            top: 600,
+            width: 280,
+            height: 280,
+            borderRadius: "50%",
+            overflow: "hidden",
+            boxShadow: "0 30px 60px rgba(0,0,0,0.5)",
+            scale: interpolate(frame, [0, 18], [0.8, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }), output: "perceptual-scale" }),
+            opacity: interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
             translate: interpolate(frame, [18, durationInFrames], ["0px 0px", "0px -12px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.65, 0, 0.35, 1) }),
           }}
         >
-          <PlayIcon size={80} color="#0A0A0A" />
+          <Img name="Foto do Kayke" src={staticFile("assets/kayke-foto.jpg")} style={{ width: 280, height: 280, objectFit: "cover", scale: interpolate(frame, [0, durationInFrames], [1.08, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />
         </Interactive.Div>
         <Interactive.Div
           name="kayke.hs"
