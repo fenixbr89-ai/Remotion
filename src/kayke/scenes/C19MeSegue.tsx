@@ -1,7 +1,7 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { icon, Img, LightBg, PlayIcon, Shadow, Typing, Words, DepthLayer } from "../theme";
 
-/** 19 — "corre, me segue" + Seguir click + paper plane */
+/** 19 — "Corre, me segue @kayke.hs" + Seguir click + paper plane */
 export const C19MeSegue: React.FC = () => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
@@ -18,10 +18,12 @@ export const C19MeSegue: React.FC = () => {
         }}
       >
         <Interactive.Div name="Corre, me segue" style={{ position: "absolute", left: 0, right: 0, top: 740 }}>
-          <Words text="corre," at={0} style={{ fontSize: 60, fontWeight: 500, color: "#111111" }} />
+          <Words text="Corre, me segue" at={0} style={{ fontSize: 70, fontWeight: 600, color: "#111111" }} />
         </Interactive.Div>
-        <Interactive.Div name="me segue" style={{ position: "absolute", left: 0, right: 0, top: 825, display: "flex", justifyContent: "center" }}>
-          <Typing text="me segue" at={6} style={{ fontSize: 120, fontWeight: 800, color: "#111111", letterSpacing: -2 }} />
+        <Interactive.Div name="@kayke.hs" style={{ position: "absolute", left: 0, right: 0, top: 825, display: "flex", justifyContent: "center" }}>
+          <span style={{ backgroundColor: "#D4F55A", borderRadius: 14, padding: "0 20px" }}>
+            <Typing text="@kayke.hs" at={6} style={{ fontSize: 112, fontWeight: 800, color: "#111111", letterSpacing: -2 }} />
+          </span>
         </Interactive.Div>
         <Interactive.Div
           name="Botão Seguir"

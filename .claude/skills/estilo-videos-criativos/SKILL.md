@@ -14,6 +14,7 @@ Use sempre que criar ou editar vídeos de anúncio/criativo para este usuário.
 - Formato vertical 1080x1920, 30fps.
 - Handle/assinatura do usuário: **Kayke.hs**.
 - O usuário é uma pessoa (autônomo), não uma empresa: **não tem logo**. Nos anúncios dele **não usar a foto dele nem o @ do Instagram em lugar nenhum, nem no CTA final**. O CTA termina só com a chamada, o botão "Chamar no WhatsApp" e o número. Tom em primeira pessoa ("eu crio", "me chama"). Não colocar "kayke.hs" no canto das cenas.
+- **Exceção:** quando ele mandar um roteiro/storyboard pronto, o roteiro não muda. Se o roteiro tiver CTA do Instagram (@kayke.hs, "me segue", "comenta"), manter; não trocar por WhatsApp nem pedir número.
 - Cor de destaque da marca pessoal dele: **verde-limão #D4F55A** em fundo preto (não o verde #22c55e). Texto/ícones sobre o limão em preto.
 
 ## Fluxo de trabalho
