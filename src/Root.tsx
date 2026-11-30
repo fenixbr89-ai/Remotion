@@ -3,12 +3,21 @@ import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 import { Criativo, CRIATIVO_DURATION } from "./Criativo/Criativo";
+import { Roteiro, ROTEIRO_DURATION } from "./Roteiro/Roteiro";
 
 // Each <Composition> is an entry in the sidebar!
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="Roteiro"
+        component={Roteiro}
+        durationInFrames={ROTEIRO_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="Criativo"
         component={Criativo}

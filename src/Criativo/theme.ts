@@ -66,3 +66,6 @@ export const alpha = (hex: string, a: number) => {
 // Coloque seu vídeo em /public (ex: public/reels.mp4) e escreva o nome aqui.
 // Vazio = usa o placeholder animado.
 export const REELS_VIDEO = "";
+
+// ===== SEU PERFIL (usado no vídeo "Roteiro") =====
+export const HANDLE = "@seuperfil";
