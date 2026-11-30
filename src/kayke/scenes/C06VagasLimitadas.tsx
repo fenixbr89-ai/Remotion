@@ -24,8 +24,8 @@ export const C06VagasLimitadas: React.FC = () => {
             position: "absolute",
             left: 390,
             top: 690,
-            scale: interpolate(frame, [0, 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 9 }), output: "perceptual-scale" }),
-            rotate: interpolate(frame, [12, 15, 18, 21, 24, 27, 30], ["0deg", "-12deg", "12deg", "-9deg", "9deg", "-4deg", "0deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+            scale: interpolate(frame, [0, 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }), output: "perceptual-scale" }),
+            rotate: interpolate(frame, [12, 15, 18, 21, 24, 27, 30], ["0deg", "-3deg", "3deg", "-2deg", "2deg", "-1deg", "0deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}
         >
           <Img name="Alerta 3D" src={icon("warning")} style={{ width: 300, filter: Shadow }} />

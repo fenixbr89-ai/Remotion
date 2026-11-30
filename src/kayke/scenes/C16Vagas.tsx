@@ -55,13 +55,13 @@ export const C16Vagas: React.FC = () => {
             width: 780,
             height: 150,
             borderRadius: 26,
-            backgroundColor: "#F2C40C",
-            boxShadow: "0 24px 40px rgba(242,196,12,0.35)",
+            backgroundColor: "#D4F55A",
+            boxShadow: "0 24px 40px rgba(212,245,90,0.35)",
             display: "flex",
             alignItems: "center",
             gap: 28,
             paddingLeft: 34,
-            scale: interpolate(frame, [0, 12, 26, 29, 34], [0.5, 1, 1, 0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.spring({ damping: 12 }), Easing.linear, Easing.bezier(0.16, 1, 0.3, 1), Easing.spring({ damping: 10 })], output: "perceptual-scale" }),
+            scale: interpolate(frame, [0, 12, 26, 29, 34], [0.5, 1, 1, 0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.spring({ damping: 26 }), Easing.linear, Easing.bezier(0.16, 1, 0.3, 1), Easing.spring({ damping: 26 })], output: "perceptual-scale" }),
             opacity: interpolate(frame, [0, 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}
         >
@@ -108,7 +108,7 @@ export const C16Vagas: React.FC = () => {
           <span style={{ position: "relative", padding: "0 10px", marginRight: -14 }}>
             <Interactive.Div
               name="Marca-texto 10"
-              style={{ position: "absolute", inset: 0, backgroundColor: "#F2C40C", borderRadius: 6, transformOrigin: "left", scale: interpolate(frame, [32, 42], ["0 1", "1 1"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }) }}
+              style={{ position: "absolute", inset: 0, backgroundColor: "#D4F55A", borderRadius: 6, transformOrigin: "left", scale: interpolate(frame, [32, 42], ["0 1", "1 1"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }) }}
             />
             <span style={{ position: "relative" }}>10</span>
           </span>

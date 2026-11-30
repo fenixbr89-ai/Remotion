@@ -18,37 +18,14 @@ export const C05AteOFinal: React.FC = () => {
           rotate: interpolate(frame, [0, 14, durationInFrames], ["3deg", "0deg", "-1.5deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] }),
         }}
       >
-        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-          <circle cx={540} cy={1060} r={490} stroke="#F2C40C" strokeOpacity={0.18} strokeWidth={3} fill="none" />
-          <circle
-            cx={540}
-            cy={1060}
-            r={350}
-            stroke="#F2C40C"
-            strokeWidth={6}
-            fill="none"
-            strokeDasharray={2199}
-            strokeDashoffset={interpolate(frame, [0, 20], [2199, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) })}
-            transform="rotate(-60 540 1060)"
-          />
-          <path
-            d="M440 1300 q25 -20 50 0 t50 0 t50 0 t50 0"
-            stroke="white"
-            strokeWidth={5}
-            fill="none"
-            strokeLinecap="round"
-            strokeDasharray={260}
-            strokeDashoffset={interpolate(frame, [22, 34], [260, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) })}
-          />
-        </svg>
         <Interactive.Div
           name="Relógio"
           style={{
             position: "absolute",
             left: 720,
             top: 590,
-            scale: interpolate(frame, [8, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 10 }), output: "perceptual-scale" }),
-            rotate: interpolate(frame, [20, 24, 28, 32, 36, 40, 44], ["0deg", "-10deg", "10deg", "-8deg", "8deg", "-4deg", "0deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+            scale: interpolate(frame, [8, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }), output: "perceptual-scale" }),
+            rotate: interpolate(frame, [20, 24, 28, 32, 36, 40, 44], ["0deg", "-3deg", "3deg", "-2deg", "2deg", "-1deg", "0deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
             translate: interpolate(frame, [0, durationInFrames], ["0px 10px", "0px -14px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}
         >

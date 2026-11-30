@@ -14,7 +14,7 @@ const Comment: React.FC<{ text: string; at: number; rot: number }> = ({ text, at
         backgroundColor: "white",
         boxShadow: "0 14px 26px rgba(0,0,0,0.15)",
         rotate: `${rot}deg`,
-        scale: interpolate(frame, [at, at + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 10 }) }),
+        scale: interpolate(frame, [at, at + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }) }),
         translate: `0px ${interpolate(frame, [at, at + 60], [20, -30], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px`,
       }}
     >
@@ -41,21 +41,8 @@ export const C20ComentaMotion: React.FC = () => {
           rotate: interpolate(frame, [0, 14, durationInFrames], ["-2deg", "0deg", "1deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] }),
         }}
       >
-        <Interactive.Div
-          name="Anel branco"
-          style={{
-            position: "absolute",
-            left: 150,
-            top: 570,
-            width: 780,
-            height: 780,
-            borderRadius: "50%",
-            border: "4px solid rgba(255,255,255,0.75)",
-            scale: interpolate(frame, [0, 16], [0.5, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 12 }), output: "perceptual-scale" }),
-          }}
-        />
         <Interactive.Div name="Comenta" style={{ position: "absolute", left: 0, right: 0, top: 810 }}>
-          <Words text="Comenta" at={2} style={{ fontSize: 66, fontWeight: 700, color: "#111111" }} />
+          <Words text="Comenta" at={2} style={{ fontSize: 66, fontWeight: 700, color: "white" }} />
         </Interactive.Div>
         <Interactive.Div
           name="MOTION"
@@ -70,7 +57,7 @@ export const C20ComentaMotion: React.FC = () => {
             color: "white",
             letterSpacing: -3,
             lineHeight: 1.1,
-            scale: interpolate(frame, [6, 18], [1.9, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 12 }), output: "perceptual-scale" }),
+            scale: interpolate(frame, [6, 18], [1.06, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }), output: "perceptual-scale" }),
             opacity: interpolate(frame, [6, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
             filter: `blur(${interpolate(frame, [6, 14], [22, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)`,
           }}
@@ -83,11 +70,11 @@ export const C20ComentaMotion: React.FC = () => {
             position: "absolute",
             left: 474,
             top: 1100,
-            scale: interpolate(frame, [12, 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 10 }), output: "perceptual-scale" }),
-            translate: interpolate(frame, [22, 28, 34, 40, 46, 52, 58], ["0px 0px", "0px 30px", "0px 0px", "0px 30px", "0px 0px", "0px 30px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.45, 0, 0.55, 1) }),
+            scale: interpolate(frame, [12, 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }), output: "perceptual-scale" }),
+            translate: interpolate(frame, [22, 28, 34, 40, 46, 52, 58], ["0px 0px", "0px 10px", "0px 0px", "0px 10px", "0px 0px", "0px 10px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.45, 0, 0.55, 1) }),
           }}
         >
-          <Img name="Seta 3D" src={icon("arrow_dn2")} style={{ width: 132, filter: "drop-shadow(0 14px 18px rgba(0,0,0,0.3))" }} />
+          <Img name="Seta 3D" src={icon("arrow_dn2")} style={{ width: 132, filter: "invert(1) drop-shadow(0 14px 18px rgba(0,0,0,0.3))" }} />
         </Interactive.Div>
         <Interactive.Div name="Comentário 1" style={{ position: "absolute", left: 70, top: 450 }}>
           <Comment text="motion" at={14} rot={-6} />

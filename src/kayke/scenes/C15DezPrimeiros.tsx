@@ -18,31 +18,18 @@ export const C15DezPrimeiros: React.FC = () => {
           rotate: interpolate(frame, [0, 14, durationInFrames], ["2deg", "0deg", "-1deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] }),
         }}
       >
-        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-          <circle
-            cx={540}
-            cy={990}
-            r={390}
-            stroke="#F2C40C"
-            strokeWidth={5}
-            fill="none"
-            strokeDasharray={2451}
-            strokeDashoffset={interpolate(frame, [0, 22], [2451, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) })}
-            transform="rotate(-90 540 990)"
-          />
-        </svg>
         <Interactive.Div
           name="Escudo"
           style={{
             position: "absolute",
             left: 425,
             top: 505,
-            translate: interpolate(frame, [2, 16, durationInFrames], ["0px -260px", "0px 0px", "0px -16px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.spring({ damping: 11 }), Easing.linear] }),
+            translate: interpolate(frame, [2, 16, durationInFrames], ["0px -260px", "0px 0px", "0px -16px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.spring({ damping: 26 }), Easing.linear] }),
             transform: `perspective(900px) rotateY(${interpolate(frame, [2, 18, durationInFrames], [-180, 0, 18], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear] })}deg)`,
           }}
         >
           <Img name="Escudo 3D" src={icon("shield")} style={{ width: 230, filter: Shadow }} />
-          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", paddingBottom: 30, fontSize: 100, fontWeight: 800, color: "#F2C40C", letterSpacing: -4 }}>
+          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", paddingBottom: 30, fontSize: 100, fontWeight: 800, color: "#D4F55A", letterSpacing: -4 }}>
             10
           </div>
         </Interactive.Div>
@@ -82,14 +69,14 @@ export const C15DezPrimeiros: React.FC = () => {
             textAlign: "center",
             fontSize: 150,
             fontWeight: 800,
-            color: "#F2C40C",
+            color: "#111111",
             letterSpacing: -2,
-            scale: interpolate(frame, [22, 34], [1.8, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 12 }), output: "perceptual-scale" }),
+            scale: interpolate(frame, [22, 34], [1.06, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }), output: "perceptual-scale" }),
             opacity: interpolate(frame, [22, 26], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
             filter: `blur(${interpolate(frame, [22, 30], [22, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)`,
           }}
         >
-          GRÁTIS
+          <span style={{ backgroundColor: "#D4F55A", borderRadius: 16, padding: "0 24px" }}>GRÁTIS</span>
         </Interactive.Div>
         <Interactive.Div name="que me seguirem" style={{ position: "absolute", left: 0, right: 0, top: 1420 }}>
           <Words text="que me seguirem e comentarem" at={34} stagger={2} style={{ fontSize: 44, fontWeight: 600, color: "#111111" }} />
@@ -104,7 +91,7 @@ export const C15DezPrimeiros: React.FC = () => {
               style={{
                 position: "absolute",
                 inset: 0,
-                backgroundColor: "#F2C40C",
+                backgroundColor: "#D4F55A",
                 borderRadius: 6,
                 transformOrigin: "left",
                 scale: interpolate(frame, [42, 52], ["0 1", "1 1"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),

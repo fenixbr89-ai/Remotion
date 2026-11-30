@@ -74,8 +74,8 @@ export const C14Precos: React.FC = () => {
             textAlign: "center",
             fontSize: 130,
             fontWeight: 800,
-            color: "#F2C40C",
-            scale: interpolate(frame, [12, 24], [1.5, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 12 }), output: "perceptual-scale" }),
+            color: "#111111",
+            scale: interpolate(frame, [12, 24], [1.06, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }), output: "perceptual-scale" }),
             opacity: interpolate(frame, [12, 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}
         >
@@ -97,8 +97,8 @@ export const C14Precos: React.FC = () => {
             textAlign: "center",
             fontSize: 130,
             fontWeight: 800,
-            color: "#F2C40C",
-            scale: interpolate(frame, [24, 36], [1.5, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 12 }), output: "perceptual-scale" }),
+            color: "#111111",
+            scale: interpolate(frame, [24, 36], [1.06, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }), output: "perceptual-scale" }),
             opacity: interpolate(frame, [24, 28], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}
         >

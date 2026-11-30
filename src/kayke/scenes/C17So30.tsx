@@ -29,10 +29,10 @@ export const C17So30: React.FC = () => {
             fontSize: 640,
             fontWeight: 700,
             color: "transparent",
-            WebkitTextStroke: "6px #F2C40C",
+            WebkitTextStroke: "5px #111111",
             letterSpacing: -20,
             lineHeight: 1,
-            scale: interpolate(frame, [0, 16, durationInFrames], [2.2, 1, 1.12], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
+            scale: interpolate(frame, [0, 16, durationInFrames], [1.1, 1, 1.12], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear], output: "perceptual-scale" }),
             opacity: interpolate(frame, [0, 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
             filter: `blur(${interpolate(frame, [0, 12], [24, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)`,
           }}
@@ -48,16 +48,16 @@ export const C17So30: React.FC = () => {
             width: 680,
             height: 150,
             borderRadius: 24,
-            backgroundColor: "#F2C40C",
+            backgroundColor: "#D4F55A",
             boxShadow: "0 24px 40px rgba(0,0,0,0.12)",
             display: "flex",
             alignItems: "center",
             gap: 26,
             paddingLeft: 34,
             lineHeight: 1,
-            scale: interpolate(frame, [12, 24], [0.4, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 11 }), output: "perceptual-scale" }),
+            scale: interpolate(frame, [12, 24], [0.4, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }), output: "perceptual-scale" }),
             opacity: interpolate(frame, [12, 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-            rotate: interpolate(frame, [12, 24, durationInFrames], ["-8deg", "0deg", "-2deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.spring({ damping: 11 }), Easing.linear] }),
+            rotate: interpolate(frame, [12, 24, durationInFrames], ["-8deg", "0deg", "-2deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.spring({ damping: 26 }), Easing.linear] }),
           }}
         >
           <div style={{ width: 74, height: 74, borderRadius: 16, backgroundColor: "#111111", display: "flex", alignItems: "center", justifyContent: "center" }}>

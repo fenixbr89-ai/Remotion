@@ -27,8 +27,8 @@ export const C13SuaEmpresaAqui: React.FC = () => {
             position: "absolute",
             left: 445,
             top: 780,
-            scale: interpolate(frame, [8, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 9 }), output: "perceptual-scale" }),
-            rotate: interpolate(frame, [8, 20, durationInFrames], ["25deg", "0deg", "-6deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.spring({ damping: 9 }), Easing.linear] }),
+            scale: interpolate(frame, [8, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }), output: "perceptual-scale" }),
+            rotate: interpolate(frame, [8, 20, durationInFrames], ["25deg", "0deg", "-6deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.spring({ damping: 26 }), Easing.linear] }),
             translate: interpolate(frame, [20, durationInFrames], ["0px 0px", "0px -18px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}
         >
@@ -47,7 +47,7 @@ export const C13SuaEmpresaAqui: React.FC = () => {
             textAlign: "center",
             fontSize: 32,
             fontWeight: 700,
-            color: "#F2C40C",
+            color: "#111111",
             letterSpacing: interpolate(frame, [22, 38], [44, 18], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
             opacity: interpolate(frame, [22, 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}

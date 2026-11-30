@@ -26,7 +26,7 @@ export const C12VoceParou: React.FC = () => {
               style={{
                 position: "absolute",
                 inset: 0,
-                backgroundColor: "#F2C40C",
+                backgroundColor: "#D4F55A",
                 borderRadius: 8,
                 transformOrigin: "left",
                 scale: interpolate(frame, [8, 18], ["0 1", "1 1"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),

@@ -36,7 +36,7 @@ export const CardScene: React.FC<CardSceneProps> = (p) => {
         <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
           <polygon
             points="-200,1620 1280,145 1280,2200 -200,2200"
-            fill="#F2C40C"
+            fill="#D4F55A"
             transform={`translate(${p.first ? interpolate(frame, [0, 14], [900, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }) : 0} ${p.first ? interpolate(frame, [0, 14], [900, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }) : 0})`}
           />
         </svg>
@@ -72,7 +72,7 @@ export const CardScene: React.FC<CardSceneProps> = (p) => {
             fontSize: 84,
             fontWeight: 700,
             color: "white",
-            scale: interpolate(frame, [2, 12], [1.8, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 12 }), output: "perceptual-scale" }),
+            scale: interpolate(frame, [2, 12], [1.06, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }), output: "perceptual-scale" }),
             opacity: interpolate(frame, [2, 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}
         >
@@ -97,7 +97,7 @@ export const CardScene: React.FC<CardSceneProps> = (p) => {
               height: "100%",
               borderRadius: 40,
               background: "linear-gradient(160deg, #2A241B, #1E1A14 55%, #15120E)",
-              border: "2px solid rgba(242,196,12,0.35)",
+              border: "2px solid rgba(212,245,90,0.35)",
               boxShadow: "0 50px 80px rgba(0,0,0,0.45)",
               rotate: "-1.5deg",
               display: "flex",
@@ -112,8 +112,8 @@ export const CardScene: React.FC<CardSceneProps> = (p) => {
             <Interactive.Div
               name="Ícone do card"
               style={{
-                scale: interpolate(frame, [6, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 9 }), output: "perceptual-scale" }),
-                rotate: interpolate(frame, [6, 18, durationInFrames], ["-30deg", "0deg", "8deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.spring({ damping: 9 }), Easing.linear] }),
+                scale: interpolate(frame, [6, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }), output: "perceptual-scale" }),
+                rotate: interpolate(frame, [6, 18, durationInFrames], ["-30deg", "0deg", "8deg"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.spring({ damping: 26 }), Easing.linear] }),
               }}
             >
               <Img name="Ícone 3D" src={icon(p.icon)} style={{ width: 140, filter: "drop-shadow(0 12px 16px rgba(0,0,0,0.4))" }} />
@@ -126,7 +126,7 @@ export const CardScene: React.FC<CardSceneProps> = (p) => {
                   fontSize: p.mainSize,
                   fontWeight: 800,
                   color: p.mainColor,
-                  scale: interpolate(frame, [9 + i * 3, 19 + i * 3], [1.4, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 12 }) }),
+                  scale: interpolate(frame, [9 + i * 3, 19 + i * 3], [1.4, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.spring({ damping: 26 }) }),
                   opacity: interpolate(frame, [9 + i * 3, 13 + i * 3], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
                   filter: `blur(${interpolate(frame, [9 + i * 3, 16 + i * 3], [14, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)`,
                 }}
@@ -151,11 +151,10 @@ export const CardScene: React.FC<CardSceneProps> = (p) => {
             height: 118,
             borderRadius: "50%",
             backgroundColor: "#151515",
-            border: "4px solid white",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            scale: interpolate(frame, [8, 18, 30, 34, 38], [0, 1, 1, 1.12, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.spring({ damping: 10 }), Easing.linear, Easing.bezier(0.16, 1, 0.3, 1), Easing.bezier(0.16, 1, 0.3, 1)], output: "perceptual-scale" }),
+            scale: interpolate(frame, [8, 18, 30, 34, 38], [0, 1, 1, 1.12, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: [Easing.spring({ damping: 26 }), Easing.linear, Easing.bezier(0.16, 1, 0.3, 1), Easing.bezier(0.16, 1, 0.3, 1)], output: "perceptual-scale" }),
           }}
         >
           <PlayIcon size={48} />

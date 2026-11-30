@@ -20,8 +20,8 @@ for (const weight of ["400", "500", "600", "700", "800"]) {
 }
 
 export const C = {
-  yellow: "#F2C40C",
-  yellowDeep: "#E3B400",
+  yellow: "#D4F55A",
+  yellowDeep: "#B9DA3C",
   dark: "#0C0C0C",
   card: "#1E1A14",
   light: "#F3F3F3",
@@ -32,78 +32,23 @@ export const C = {
 /*                                 Backgrounds                                */
 /* -------------------------------------------------------------------------- */
 
-export const YellowBg: React.FC = () => {
-  const frame = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{ backgroundColor: C.yellow, overflow: "hidden", fontFamily }}>
-      <svg width={1200} height={2040} style={{ position: "absolute", left: -60, top: -60, opacity: 0.35 }}>
-        <defs>
-          <pattern
-            id="bolts"
-            width={120}
-            height={120}
-            patternUnits="userSpaceOnUse"
-            patternTransform={`translate(${-frame * 0.6} ${frame * 0.6})`}
-          >
-            <path transform="translate(20 20) scale(0.9)" d="M14 0 L2 20 H11 L8 34 L22 12 H13 Z" fill={C.yellowDeep} />
-            <path transform="translate(80 80) scale(0.9)" d="M14 0 L2 20 H11 L8 34 L22 12 H13 Z" fill={C.yellowDeep} />
-          </pattern>
-        </defs>
-        <rect width={1200} height={2040} fill="url(#bolts)" />
-      </svg>
-    </AbsoluteFill>
-  );
-};
-
-/** Big soft rounded squares drifting slowly behind the content (parallax layer). */
-const Shapes: React.FC<{ color: string; opacity: number }> = ({ color, opacity }) => {
-  const frame = useCurrentFrame();
-  const shapes = [
-    { x: 520, y: 120, s: 420, r: 22 },
-    { x: 560, y: 1230, s: 380, r: 18 },
-    { x: -180, y: 980, s: 340, r: 28 },
-    { x: 760, y: 1520, s: 300, r: 24 },
-  ];
-  return (
-    <>
-      {shapes.map((sh, i) => (
-        <div
-          key={i}
-          style={{
-            position: "absolute",
-            left: sh.x,
-            top: sh.y - frame * (0.6 + i * 0.2),
-            width: sh.s,
-            height: sh.s,
-            borderRadius: 60,
-            backgroundColor: color,
-            opacity,
-            rotate: `${sh.r + frame * 0.08}deg`,
-          }}
-        />
-      ))}
-    </>
-  );
-};
-
-export const DarkBg: React.FC<{ grid?: boolean; shapes?: boolean }> = ({ grid = false, shapes = true }) => (
-  <AbsoluteFill style={{ backgroundColor: C.dark, overflow: "hidden", fontFamily }}>
-    {grid ? (
-      <AbsoluteFill
-        style={{
-          backgroundImage:
-            "linear-gradient(#1a1a1a 2px, transparent 2px), linear-gradient(90deg, #1a1a1a 2px, transparent 2px)",
-          backgroundSize: "90px 90px",
-        }}
-      />
-    ) : null}
-    {shapes ? <Shapes color="#131313" opacity={0.8} /> : null}
+/** Black with a soft lime glow behind the content (brand: lime on black, no patterns). */
+export const YellowBg: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#0A0A0A", fontFamily }}>
+    <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 46%, rgba(212,245,90,0.28) 0%, rgba(212,245,90,0.08) 35%, rgba(0,0,0,0) 65%)" }} />
   </AbsoluteFill>
 );
 
-export const LightBg: React.FC<{ tint?: string; shapes?: boolean }> = ({ tint = C.light, shapes = true }) => (
+export const DarkBg: React.FC<{ grid?: boolean; shapes?: boolean }> = ({ grid = false, shapes = true }) => (
+  <AbsoluteFill style={{ backgroundColor: C.dark, overflow: "hidden", fontFamily }}>
+    {grid || shapes ? (
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 50%, rgba(212,245,90,0.16) 0%, rgba(212,245,90,0.04) 40%, rgba(0,0,0,0) 70%)" }} />
+    ) : null}
+  </AbsoluteFill>
+);
+
+export const LightBg: React.FC<{ tint?: string; shapes?: boolean }> = ({ tint = C.light }) => (
   <AbsoluteFill style={{ backgroundColor: tint, overflow: "hidden", fontFamily }}>
-    {shapes ? <Shapes color="#EAEAEA" opacity={0.6} /> : null}
   </AbsoluteFill>
 );
 
@@ -209,7 +154,7 @@ export const PlayIcon: React.FC<{ size: number; color?: string }> = ({ size, col
   </svg>
 );
 
-export const icon = (name: string) => staticFile(`assets/${name}.png`);
+export const icon = (name: string) => staticFile(`assets-lime/${name}.png`);
 
 export const Shadow = "drop-shadow(0 18px 24px rgba(0,0,0,0.28))";
 
@@ -242,7 +187,7 @@ export const DepthLayer: React.FC<{ seed?: number }> = ({ seed = 0 }) => {
             border: "2px solid rgba(255,255,255,0.35)",
             filter: "blur(16px)",
             rotate: `${(frame + seed * 20) * 0.6 + i * 40}deg`,
-            opacity: 0.55,
+            opacity: 0.22,
           }}
         />
       ))}
