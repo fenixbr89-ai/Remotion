@@ -99,10 +99,17 @@ const BigLine: React.FC<{ id: string; text: string; f: number; beats: number[]; 
   beats,
   colors,
 }) => {
-  const size = BIG_SIZE;
   return (
     <div style={{ textAlign: "center" }}>
-      {parseBig(text).map((line, li) => (
+      {parseBig(text).map((line, li) => {
+        // long lines shrink so they always fit inside the 1080 frame
+        const est = line.reduce(
+          (a, w) =>
+            a + w.t.split("").reduce((b, ch) => b + (ch !== ch.toLowerCase() ? 0.72 : w.i ? 0.47 : 0.58), 0) * (w.i ? 1.1 : 1),
+          0.25 * (line.length - 1),
+        );
+        const size = Math.min(BIG_SIZE, 940 / Math.max(est, 1));
+        return (
         <div key={li} style={{ whiteSpace: "nowrap", lineHeight: 1.02 }}>
           {line.map((w, wi) => {
             const t0 = (beats[w.g] ?? beats[beats.length - 1]) + w.k * 3;
@@ -139,7 +146,8 @@ const BigLine: React.FC<{ id: string; text: string; f: number; beats: number[]; 
             );
           })}
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 };

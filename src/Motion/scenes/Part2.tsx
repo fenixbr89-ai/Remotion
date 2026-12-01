@@ -247,7 +247,7 @@ export const S10SegueComenta: React.FC = () => {
     { n: "01", sup: "você", main: "me segue", at: 26 },
     {
       n: "02",
-      sup: "no meu último vídeo de motion",
+      sup: "no meu último vídeo",
       main: (
         <>
           comenta{" "}
@@ -507,6 +507,10 @@ export const S13Agora: React.FC = () => {
           <Pill bg={C.lime} color={C.black} size={28}>
             MOTION 🔥
           </Pill>
+        </div>
+        {/* where the comment goes: the latest video */}
+        <div style={{ position: "absolute", left: 46, top: 190, color: "#8a8a8a", fontSize: 24, fontWeight: 500 }}>
+          comentar no último vídeo
         </div>
         {/* comment input */}
         <div
