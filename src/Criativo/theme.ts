@@ -35,26 +35,69 @@ if (typeof document !== "undefined") {
 export const FONT = "Sora, sans-serif";
 
 // ===== SUAS CORES =====
-// Troque aqui para mudar a paleta do vídeo inteiro.
-export const COLORS = {
-  accent: "#2F6BFF", // cor de destaque (no original era o amarelo)
-  accentDark: "#1C47C9", // sombra/lateral do cifrão 3D
-  accentLight: "#7FA4FF", // brilho do cifrão 3D
-  dark: "#0B1020", // fundo escuro
-  darkCard: "#141A2E", // cards escuros
-  light: "#F2F5FA", // fundo claro
-  white: "#FFFFFF",
-  gray: "#C9CFDA",
+// Cada vídeo usa uma paleta. Troque os valores aqui para mudar as cores.
+export type Palette = {
+  accent: string; // cor de destaque
+  accentDark: string; // sombra/lateral do cifrão 3D
+  accentLight: string; // brilho do cifrão 3D
+  dark: string; // fundo escuro
+  darkCard: string; // cards escuros
+  light: string; // fundo claro
+  white: string;
+  gray: string;
+  onAccent: string; // texto sobre o fundo de destaque
+  onAccentHi: string; // palavra em destaque sobre o fundo de destaque
+  /** true = palavras de destaque sobre fundo claro viram texto escuro com marca-texto */
+  highlightOnLight: boolean;
 };
+
+export const PALETTES = {
+  // vídeo "Criativo"
+  azul: {
+    accent: "#2F6BFF",
+    accentDark: "#1C47C9",
+    accentLight: "#7FA4FF",
+    dark: "#0B1020",
+    darkCard: "#141A2E",
+    light: "#F2F5FA",
+    white: "#FFFFFF",
+    gray: "#C9CFDA",
+    onAccent: "#0B1020",
+    onAccentHi: "#FFFFFF",
+    highlightOnLight: false,
+  },
+  // vídeo "Roteiro" (combina com os ícones 3D)
+  amarelo: {
+    accent: "#F5C400",
+    accentDark: "#B38E00",
+    accentLight: "#FFE27A",
+    dark: "#121212",
+    darkCard: "#1C1C1C",
+    light: "#ECECEA",
+    white: "#FFFFFF",
+    gray: "#BDBDBD",
+    onAccent: "#121212",
+    onAccentHi: "#121212",
+    highlightOnLight: true,
+  },
+} satisfies Record<string, Palette>;
+
+let current: Palette = PALETTES.azul;
+
+/** Called by each composition before its scenes render. */
+export const setPalette = (name: keyof typeof PALETTES) => {
+  current = PALETTES[name];
+};
+
+export const COLORS: Palette = new Proxy({} as Palette, {
+  get: (_t, key: string) => current[key as keyof Palette],
+});
 
 // ===== SUA MARCA =====
 export const BRAND = {
   name: "Sua Agência",
   tagline: "COMUNICAÇÃO VISUAL",
 };
-
-// Cor do texto sobre o fundo de destaque (no original: texto escuro sobre amarelo)
-export const ON_ACCENT = COLORS.dark;
 
 export const alpha = (hex: string, a: number) => {
   const h = hex.replace("#", "");

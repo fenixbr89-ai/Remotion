@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, staticFile, useCurrentFrame } from "remotion";
 import { iv, LINEAR, Pop } from "../Criativo/helpers";
 import { alpha, COLORS, FONT } from "../Criativo/theme";
 
@@ -20,6 +20,8 @@ export const Words: React.FC<{
   stretch?: number;
   lineHeight?: number;
   align?: "center" | "flex-start";
+  /** words sit on a light background (accent words get a highlighter instead of colored text) */
+  onLight?: boolean;
 }> = ({
   words,
   at = 0,
@@ -34,6 +36,7 @@ export const Words: React.FC<{
   stretch = 0.4,
   lineHeight = 1.05,
   align = "center",
+  onLight = false,
 }) => (
   <div
     style={{
@@ -50,14 +53,23 @@ export const Words: React.FC<{
   >
     {words.map((w, i) => {
       const o = typeof w === "string" ? { t: w } : w;
+      const marker = onLight && (o.a || o.big) && COLORS.highlightOnLight && !o.c;
       return (
         <Pop key={i} at={at + i * step} dur={7} dx={dx} dy={dy} blur={10} stretch={stretch}>
           <span
             style={{
               fontSize: o.big ? size * 1.7 : size,
               fontWeight: o.a || o.big ? 800 : weight,
-              color: o.c ?? (o.a ? accent : color),
+              color: marker ? COLORS.dark : o.c ?? (o.a ? accent : color),
               letterSpacing: o.big ? -3 : -1,
+              ...(marker
+                ? {
+                    background: COLORS.accent,
+                    padding: "0 0.14em",
+                    borderRadius: size * 0.14,
+                    boxShadow: `0 10px 30px ${alpha(COLORS.accent, 0.35)}`,
+                  }
+                : {}),
             }}
           >
             {o.t}
@@ -215,7 +227,7 @@ export const MovingPost: React.FC<{ w: number; h: number; f: number }> = ({ w, h
           width: w * (0.5 - i * 0.12),
           height: w * (0.5 - i * 0.12),
           borderRadius: "50%",
-          border: `${8 - i * 2}px solid ${alpha(COLORS.white, 0.5)}`,
+          border: `${8 - i * 2}px solid ${alpha(COLORS.onAccentHi, 0.5)}`,
           left: w * 0.5 + Math.cos(f / 8 + i * 2) * w * 0.22 - w * (0.25 - i * 0.06),
           top: h * 0.5 + Math.sin(f / 7 + i * 2) * h * 0.22 - w * (0.25 - i * 0.06),
         }}
@@ -231,7 +243,7 @@ export const MovingPost: React.FC<{ w: number; h: number; f: number }> = ({ w, h
         fontFamily: FONT,
         fontWeight: 800,
         fontSize: w * 0.15,
-        color: COLORS.white,
+        color: COLORS.onAccentHi,
         scale: `${1 + Math.sin(f / 4) * 0.06}`,
       }}
     >
@@ -249,7 +261,7 @@ export const FollowButton: React.FC<{ on: number; scale?: number }> = ({ on, sca
       borderRadius: 24 * scale,
       background: on > 0.5 ? COLORS.darkCard : COLORS.accent,
       border: `3px solid ${on > 0.5 ? alpha(COLORS.gray, 0.5) : COLORS.accent}`,
-      color: COLORS.white,
+      color: on > 0.5 ? COLORS.white : COLORS.onAccentHi,
       display: "flex",
       alignItems: "center",
       gap: 16 * scale,
@@ -391,7 +403,7 @@ export const Slots: React.FC<{ total: number; filled: number; size?: number }> =
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: COLORS.white,
+            color: on > 0 ? COLORS.onAccentHi : COLORS.white,
             fontFamily: FONT,
             fontWeight: 800,
             fontSize: size * 0.42,
@@ -422,3 +434,42 @@ export const ProgressBar: React.FC<{ p: number; w?: number }> = ({ p, w = 760 })
     />
   </div>
 );
+
+/* ---------- 3D icons (public/icons/*.png, background removed) ---------- */
+export type IconName =
+  | "alerta" | "aviao" | "balao" | "barras" | "clique" | "dollar" | "escudo" | "imagem"
+  | "mais" | "maleta" | "play" | "queda" | "raio" | "relogio" | "seta" | "swipe";
+
+/**
+ * A 3D icon that lands with an overshoot, then floats and wobbles slightly,
+ * with a soft contact shadow so it sits in the scene.
+ */
+export const Icon3D: React.FC<{
+  name: IconName;
+  size: number; // width in px
+  at?: number;
+  float?: number; // px of vertical bob
+  rot?: number; // base rotation
+  wobble?: number; // degrees of rotation wobble
+  spinY?: number; // degrees per frame around Y (turntable)
+  from?: number; // starting scale
+  style?: React.CSSProperties;
+}> = ({ name, size, at = 0, float = 14, rot = 0, wobble = 4, spinY = 0, from = 0.2, style }) => {
+  const f = useCurrentFrame();
+  const t = f - at;
+  const p = iv(t, [0, 12], [0, 1], Easing.out(Easing.back(1.8)));
+  const pin = iv(t, [0, 5], [0, 1], LINEAR);
+  return (
+    <div
+      style={{
+        width: size,
+        opacity: pin,
+        transform: `translateY(${Math.sin(f / 16) * float}px) rotate(${rot + Math.sin(f / 22) * wobble}deg) rotateY(${t * spinY}deg) scale(${from + (1 - from) * p})`,
+        filter: `drop-shadow(0 ${size * 0.08}px ${size * 0.09}px rgba(0,0,0,0.35)) blur(${(1 - pin) * 10}px)`,
+        ...style,
+      }}
+    >
+      <Img src={staticFile(`icons/${name}.png`)} style={{ width: "100%", height: "auto", display: "block" }} />
+    </div>
+  );
+};

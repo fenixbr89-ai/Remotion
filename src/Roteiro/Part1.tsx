@@ -12,21 +12,8 @@ import {
   Pop,
   TypeOn,
 } from "../Criativo/helpers";
-import { HandCursor, PlayIcon } from "../Criativo/icons";
-import { alpha, COLORS, FONT, ON_ACCENT } from "../Criativo/theme";
-import { Feed, Phone, ProgressBar, Stamp, Words } from "./ui";
-
-const Dot = (c: string = COLORS.accent, d = 56) => (
-  <div
-    style={{
-      width: d,
-      height: d,
-      borderRadius: d / 2,
-      background: `radial-gradient(circle at 35% 30%, ${COLORS.accentLight}, ${c} 60%, ${COLORS.accentDark})`,
-      boxShadow: `0 0 26px ${alpha(COLORS.accent, 0.6)}`,
-    }}
-  />
-);
+import { alpha, COLORS, FONT } from "../Criativo/theme";
+import { Feed, Icon3D, Phone, ProgressBar, Stamp, Words } from "./ui";
 
 /* 1 ─ "Eu vou fazer um vídeo desse pra você."
  * Camera: rolled entry (ref 1 opening) settling, then hand flies toward the lens. */
@@ -41,19 +28,23 @@ export const S01Hook: React.FC = () => {
       }}
     >
       <Layer depth={0.35} bleed={80}>
-        <AccentBg />
+        <DarkBg vignette={false} />
+      </Layer>
+      <DarkVignette />
+      {/* play icon floats behind the words */}
+      <Layer depth={0.85}>
+        <Center>
+          <div style={{ translate: "0px -470px" }}>
+            <Icon3D name="play" size={330} at={10} rot={-8} />
+          </div>
+        </Center>
       </Layer>
       <Layer>
         <Center>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, translate: "0px -60px" }}>
-            <Words words={["Eu", "vou", "fazer"]} at={0} step={4} size={88} color={ON_ACCENT} />
-            <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-              <Words words={["um", { t: "vídeo", c: COLORS.white }, "desse"]} at={12} step={4} size={88} color={ON_ACCENT} />
-              <Pop at={18} dur={8} scaleFrom={0.3} blur={8}>
-                <PlayIcon size={96} color={COLORS.white} />
-              </Pop>
-            </div>
-            <Words words={["pra", { t: "você", c: COLORS.white, big: true }]} at={26} step={5} size={88} color={ON_ACCENT} />
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, translate: "0px 40px" }}>
+            <Words words={["Eu", "vou", "fazer"]} at={0} step={4} size={88} />
+            <Words words={["um", { t: "vídeo", a: true }, "desse"]} at={12} step={4} size={88} />
+            <Words words={["pra", { t: "você", a: true, big: true }]} at={26} step={5} size={88} />
           </div>
         </Center>
       </Layer>
@@ -62,20 +53,19 @@ export const S01Hook: React.FC = () => {
         <Center>
           <div
             style={{
-              translate: `${iv(f, [30, 44], [260, 230])}px ${iv(f, [30, 44], [520, 300])}px`,
-              scale: `${iv(f, [30, 46, 70], [0.4, 1.5, 1.7])}`,
-              opacity: iv(f, [30, 34], [0, 1], LINEAR),
-              rotate: "-25deg",
+              translate: `${iv(f, [30, 44], [300, 250])}px ${iv(f, [30, 44], [700, 470])}px`,
+              scale: `${iv(f, [30, 46, 70], [0.5, 1.15, 1.3])}`,
+              rotate: "-18deg",
             }}
           >
-            <HandCursor size={150} />
+            <Icon3D name="clique" size={300} at={30} float={8} />
           </div>
         </Center>
       </Layer>
       <Bokeh
         items={[
-          { x: -150, y: 80, d: 360, color: alpha(COLORS.white, 0.28) },
-          { x: 820, y: 1480, d: 440, color: alpha(COLORS.dark, 0.2) },
+          { x: -150, y: 80, d: 360, color: alpha(COLORS.accent, 0.35) },
+          { x: 820, y: 1480, d: 440, color: alpha(COLORS.accent, 0.25) },
         ]}
       />
     </Rig>
@@ -93,28 +83,28 @@ export const S02DeGraca: React.FC = () => (
     }}
   >
     <Layer depth={0.3} bleed={80}>
-      <LightBg />
+      <AccentBg />
     </Layer>
     <Layer depth={0.9}>
-      <Orbit count={7} rx={470} ry={170} speed={4} appear={2} render={() => Dot()} />
+      <Orbit count={5} rx={480} ry={200} speed={4} appear={2} render={() => <Icon3D name="dollar" size={120} float={0} wobble={0} from={1} />} />
     </Layer>
     <Layer>
       <Center>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", fontFamily: FONT }}>
           <Pop at={0} dur={6} dy={-30} blur={8}>
-            <span style={{ fontSize: 80, fontWeight: 700, color: COLORS.dark }}>De</span>
+            <span style={{ fontSize: 80, fontWeight: 700, color: COLORS.onAccent }}>De</span>
           </Pop>
           <TypeOn
             text="GRAÇA"
             at={2}
             speed={1.3}
             blur={16}
-            style={{ fontSize: 240, fontWeight: 800, color: COLORS.accent, letterSpacing: -8, lineHeight: 0.9 }}
+            style={{ fontSize: 240, fontWeight: 800, color: COLORS.onAccent, letterSpacing: -8, lineHeight: 0.9 }}
           />
         </div>
       </Center>
     </Layer>
-    <Bokeh items={[{ x: 760, y: 160, d: 300, color: COLORS.accent, o: 0.5 }, { x: -140, y: 1450, d: 380, color: COLORS.accent, o: 0.4 }]} />
+    <Bokeh items={[{ x: 760, y: 160, d: 300, color: alpha(COLORS.white, 0.4) }, { x: -140, y: 1450, d: 380, color: alpha(COLORS.dark, 0.2) }]} />
   </Rig>
 );
 
@@ -158,13 +148,7 @@ export const S03Atencao: React.FC = () => {
       <Layer>
         <Center>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 26 }}>
-            <Pop at={0} dur={8} scaleFrom={1.8} blur={12}>
-              <svg width={170} height={150} viewBox="0 0 100 88">
-                <path d="M50 4 L96 84 L4 84 Z" fill={COLORS.accent} stroke={COLORS.accent} strokeWidth={6} strokeLinejoin="round" />
-                <rect x={45} y={30} width={10} height={30} rx={4} fill={COLORS.dark} />
-                <circle cx={50} cy={71} r={6} fill={COLORS.dark} />
-              </svg>
-            </Pop>
+            <Icon3D name="alerta" size={260} at={0} rot={-4} wobble={6} />
             <Words words={["Mas", { t: "atenção:", a: true }]} at={3} step={4} size={96} />
             <Words words={["só", "pra", "quem", "assistir"]} at={14} step={3} size={64} />
             <Words words={[{ t: "até", a: true }, { t: "o", a: true }, { t: "final", a: true }]} at={26} step={3} size={84} />
@@ -180,6 +164,16 @@ export const S03Atencao: React.FC = () => {
 
 /* 4 ─ "Sua empresa não tá vendendo"
  * Camera: zoom-through entry (2.2×), then accelerating whip LEFT. */
+const FallingArrow: React.FC = () => (
+  <Layer depth={1.35}>
+    <Center>
+      <div style={{ translate: "250px 420px" }}>
+        <Icon3D name="queda" size={380} at={14} rot={4} from={0.4} />
+      </div>
+    </Center>
+  </Layer>
+);
+
 export const S04NaoVendendo: React.FC = () => {
   const f = useCurrentFrame();
   const draw = iv(f, [8, 30], [0, 1], Easing.inOut(Easing.cubic));
@@ -197,8 +191,11 @@ export const S04NaoVendendo: React.FC = () => {
       <Layer>
         <Center>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
-            <Words words={["Sua", "empresa"]} at={0} step={3} size={92} color={COLORS.dark} />
-            <Words words={[{ t: "não", a: true }, { t: "tá", a: true }, { t: "vendendo", a: true }]} at={7} step={3} size={92} />
+            <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+              <Icon3D name="maleta" size={170} at={0} rot={-6} />
+              <Words words={["Sua", "empresa"]} at={0} step={3} size={92} color={COLORS.dark} />
+            </div>
+            <Words words={[{ t: "não", a: true }, { t: "tá", a: true }, { t: "vendendo", a: true }]} at={7} step={3} size={92} onLight />
             <div
               style={{
                 width: 760,
@@ -233,6 +230,7 @@ export const S04NaoVendendo: React.FC = () => {
           </div>
         </Center>
       </Layer>
+      <FallingArrow />
     </Rig>
   );
 };
@@ -261,28 +259,11 @@ export const S05Estatica: React.FC = () => {
           </Phone>
         </AbsoluteFill>
       </Layer>
-      {/* "frozen" badge floating in front of the phone */}
+      {/* static-image icon floating in front of the phone */}
       <Layer depth={1.3}>
         <Center>
-          <div style={{ translate: "250px 160px" }}>
-            <Pop at={20} dur={8} scaleFrom={0.3} blur={8}>
-              <div
-                style={{
-                  width: 150,
-                  height: 150,
-                  borderRadius: 40,
-                  background: COLORS.dark,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 16,
-                  boxShadow: "0 20px 50px rgba(0,0,0,0.35)",
-                }}
-              >
-                <div style={{ width: 22, height: 70, borderRadius: 6, background: COLORS.white }} />
-                <div style={{ width: 22, height: 70, borderRadius: 6, background: COLORS.white }} />
-              </div>
-            </Pop>
+          <div style={{ translate: "260px 200px" }}>
+            <Icon3D name="imagem" size={300} at={18} rot={10} />
           </div>
         </Center>
       </Layer>
@@ -290,7 +271,7 @@ export const S05Estatica: React.FC = () => {
         <AbsoluteFill style={{ alignItems: "center", top: 210 }}>
           <Words words={["porque", "você", "só", "tá", "postando"]} at={0} step={3} size={60} color={COLORS.dark} />
           <div style={{ marginTop: 10 }}>
-            <Words words={[{ t: "imagem", a: true }, { t: "estática", a: true }]} at={14} step={4} size={104} />
+            <Words words={[{ t: "imagem", a: true }, { t: "estática", a: true }]} at={14} step={4} size={104} onLight />
           </div>
         </AbsoluteFill>
       </Layer>
@@ -377,12 +358,12 @@ export const S07PassaDedo: React.FC = () => {
           <div
             style={{
               position: "absolute",
-              left: 600,
-              top: 1300 + handY - hp * 420,
+              left: 560,
+              top: 1200 + handY - hp * 420,
               opacity: iv(f, [4, 8, 46, 50], [0, 1, 1, 0], LINEAR),
             }}
           >
-            <HandCursor size={170} pressed={hp > 0.1 && hp < 0.9 ? 1 : 0} />
+            <Icon3D name="swipe" size={260} at={4} float={0} wobble={2} rot={-10 + hp * 12} from={0.6} />
           </div>
         </AbsoluteFill>
       </Layer>
@@ -390,7 +371,7 @@ export const S07PassaDedo: React.FC = () => {
         <AbsoluteFill style={{ alignItems: "center", top: 220 }}>
           <Words words={["A", "pessoa", "passa", "o", "dedo"]} at={0} step={3} size={70} color={COLORS.dark} />
           <div style={{ marginTop: 6 }}>
-            <Words words={[{ t: "e", a: true }, { t: "nem", a: true }, { t: "vê.", a: true }]} at={22} step={4} size={110} />
+            <Words words={[{ t: "e", a: true }, { t: "nem", a: true }, { t: "vê.", a: true }]} at={22} step={4} size={110} onLight />
           </div>
         </AbsoluteFill>
       </Layer>
@@ -408,7 +389,7 @@ export const S08Movimento: React.FC = () => {
         position: "absolute",
         fontSize: 300,
         fontWeight: 800,
-        color: COLORS.white,
+        color: COLORS.onAccentHi,
         whiteSpace: "nowrap",
         letterSpacing: -10,
         opacity: o,
@@ -435,7 +416,7 @@ export const S08Movimento: React.FC = () => {
       <Layer depth={0.08}>
         <Center>
           <div style={{ translate: "0px -330px" }}>
-            <Words words={["O", "que", "vende", "hoje", "é"]} at={0} step={3} size={72} color={ON_ACCENT} />
+            <Words words={["O", "que", "vende", "hoje", "é"]} at={0} step={3} size={72} color={COLORS.onAccent} />
           </div>
         </Center>
       </Layer>
@@ -452,7 +433,7 @@ export const S08Movimento: React.FC = () => {
               marginTop: 140,
               fontSize: 300,
               fontWeight: 800,
-              color: COLORS.white,
+              color: COLORS.onAccentHi,
               whiteSpace: "nowrap",
               letterSpacing: -10,
               transform: "scaleY(-1)",
@@ -463,6 +444,17 @@ export const S08Movimento: React.FC = () => {
             }}
           >
             MOVIMENTO
+          </div>
+        </Center>
+      </Layer>
+      {/* lightning bolts close to the lens, flying past during the travelling */}
+      <Layer depth={1.6}>
+        <Center>
+          <div style={{ translate: "-380px -560px" }}>
+            <Icon3D name="raio" size={230} at={4} rot={-14} />
+          </div>
+          <div style={{ translate: "1500px 520px" }}>
+            <Icon3D name="raio" size={300} at={12} rot={12} />
           </div>
         </Center>
       </Layer>

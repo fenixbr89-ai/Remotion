@@ -19,7 +19,7 @@ import {
   MoneyBag,
   PaperPlane,
 } from "../icons";
-import { alpha, BRAND, COLORS, FONT, ON_ACCENT } from "../theme";
+import { alpha, BRAND, COLORS, FONT } from "../theme";
 
 /* 14 ─ "Sua Empresa na frente da concorrência" + big outlined 1  (19.47s – 22.1s) */
 const HighlightCard: React.FC<{ typed: number }> = ({ typed }) => (
@@ -51,7 +51,7 @@ const HighlightCard: React.FC<{ typed: number }> = ({ typed }) => (
     >
       <BrandMark size={62} color={COLORS.white} />
     </div>
-    <div style={{ color: ON_ACCENT, overflow: "hidden", whiteSpace: "nowrap" }}>
+    <div style={{ color: COLORS.onAccent, overflow: "hidden", whiteSpace: "nowrap" }}>
       <div style={{ fontSize: 50, fontWeight: 800, lineHeight: 1 }}>
         {"Sua Empresa".slice(0, Math.ceil(11 * typed))}
       </div>
@@ -369,7 +369,7 @@ export const SceneComece: React.FC = () => {
                     style={{
                       fontSize: 60,
                       fontWeight: 700,
-                      color: f - w.at < 6 ? alpha(COLORS.white, 0.85) : ON_ACCENT,
+                      color: f - w.at < 6 ? alpha(COLORS.white, 0.85) : COLORS.onAccent,
                     }}
                   >
                     {w.w}
@@ -388,7 +388,7 @@ export const SceneComece: React.FC = () => {
                 opacity: iv(f, [3, 6], [0, 1], LINEAR),
               }}
             >
-              <MoneyBag size={100} color={ON_ACCENT} />
+              <MoneyBag size={100} color={COLORS.onAccent} />
             </div>
           </Center>
         </Layer>
@@ -417,13 +417,13 @@ export const SceneComCriativos: React.FC = () => {
         <Center>
           <div style={{ display: "flex", gap: 16, fontSize: 64, fontWeight: 700 }}>
             <Pop at={0} dur={6} dx={-160} blur={10} stretch={0.5}>
-              <span style={{ color: ON_ACCENT }}>Com</span>
+              <span style={{ color: COLORS.onAccent }}>Com</span>
             </Pop>
             <Pop at={2} dur={9} dx={-20} blur={6}>
-              <span style={{ color: f < 9 ? alpha(COLORS.white, 0.7) : ON_ACCENT }}>criativos</span>
+              <span style={{ color: f < 9 ? alpha(COLORS.white, 0.7) : COLORS.onAccent }}>criativos</span>
             </Pop>
             <Pop at={9} dur={8} dx={-20} blur={6}>
-              <span style={{ color: f < 15 ? alpha(COLORS.white, 0.7) : ON_ACCENT }}>de</span>
+              <span style={{ color: f < 15 ? alpha(COLORS.white, 0.7) : COLORS.onAccent }}>de</span>
             </Pop>
           </div>
         </Center>
@@ -436,7 +436,7 @@ export const SceneComCriativos: React.FC = () => {
  * Camera: zoom-through entry (1.9×), then holds still and fades. */
 export const SceneAltaConversao: React.FC = () => {
   const f = useCurrentFrame();
-  const flicker = f < 7 ? COLORS.white : f < 10 ? alpha(COLORS.white, 0.6) : ON_ACCENT;
+  const flicker = f < 7 ? COLORS.white : f < 10 ? alpha(COLORS.white, 0.6) : COLORS.onAccent;
   return (
     <Rig
       tracks={{
@@ -466,8 +466,8 @@ export const SceneAltaConversao: React.FC = () => {
           <Center>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 0.9 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ fontSize: 112, fontWeight: 800, color: ON_ACCENT }}>Alta</span>
-                <GrowthArrow size={84} color={ON_ACCENT} />
+                <span style={{ fontSize: 112, fontWeight: 800, color: COLORS.onAccent }}>Alta</span>
+                <GrowthArrow size={84} color={COLORS.onAccent} />
               </div>
               <span style={{ fontSize: 112, fontWeight: 800, color: flicker }}>conversão</span>
             </div>
@@ -517,14 +517,14 @@ export const SceneOutro: React.FC = () => {
                     at={42}
                     speed={1}
                     blur={10}
-                    style={{ fontSize: 110, fontWeight: 800, color: ON_ACCENT, letterSpacing: -2 }}
+                    style={{ fontSize: 110, fontWeight: 800, color: COLORS.onAccent, letterSpacing: -2 }}
                   />
                 </div>
                 <div
                   style={{
                     fontSize: 24,
                     fontWeight: 600,
-                    color: ON_ACCENT,
+                    color: COLORS.onAccent,
                     letterSpacing: iv(f, [52, 70], [22, 9], EASE),
                     opacity: iv(f, [52, 60], [0, 1], LINEAR),
                     filter: `blur(${iv(f, [52, 60], [6, 0], LINEAR)}px)`,
@@ -539,11 +539,11 @@ export const SceneOutro: React.FC = () => {
           <Layer depth={1.15}>
             <Center>
               <div style={{ position: "relative", translate: "0px -95px" }}>
-                <div style={{ position: "absolute", left: 40, top: 20, width: 6, height: 60, background: ON_ACCENT, opacity: lines, scale: `1 ${lines}` }} />
-                <div style={{ position: "absolute", left: 80, top: 50, width: 6, height: 60, background: ON_ACCENT, opacity: lines, scale: `1 ${lines}` }} />
+                <div style={{ position: "absolute", left: 40, top: 20, width: 6, height: 60, background: COLORS.onAccent, opacity: lines, scale: `1 ${lines}` }} />
+                <div style={{ position: "absolute", left: 80, top: 50, width: 6, height: 60, background: COLORS.onAccent, opacity: lines, scale: `1 ${lines}` }} />
                 <BrandMark
                   size={150}
-                  color={ON_ACCENT}
+                  color={COLORS.onAccent}
                   pieceB={iv(f, [8, 16], [0, 1], EASE)}
                   pieceA={iv(f, [12, 24], [0, 1], EASE)}
                 />

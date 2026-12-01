@@ -23,7 +23,7 @@ import {
   PlayIcon,
   StepArrow,
 } from "../icons";
-import { alpha, COLORS, ON_ACCENT } from "../theme";
+import { alpha, COLORS } from "../theme";
 
 /*
  * Camera values below were measured from the reference with optical flow
@@ -53,7 +53,7 @@ export const SceneSeVoce: React.FC = () => (
             gap: 22,
             fontSize: 96,
             fontWeight: 800,
-            color: ON_ACCENT,
+            color: COLORS.onAccent,
           }}
         >
           <Pop at={0} dur={7} dx={-260} dy={120} blur={18} scaleFrom={1.3}>

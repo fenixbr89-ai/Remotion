@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Sequence } from "remotion";
-import { COLORS } from "./theme";
+import { COLORS, setPalette } from "./theme";
 import {
   SceneCriativo,
   SceneEmpresa,
@@ -57,7 +57,9 @@ export const SCENES: { name: string; from: number; dur: number; C: React.FC }[] 
   { name: "Logo final", from: 809, dur: 141, C: SceneOutro },
 ];
 
-export const Criativo: React.FC = () => (
+export const Criativo: React.FC = () => {
+  setPalette("azul");
+  return (
   <AbsoluteFill style={{ backgroundColor: COLORS.dark }}>
     {SCENES.map(({ name, from, dur, C }) => (
       <Sequence key={name} name={name} from={from} durationInFrames={dur}>
@@ -65,4 +67,5 @@ export const Criativo: React.FC = () => (
       </Sequence>
     ))}
   </AbsoluteFill>
-);
+  );
+};

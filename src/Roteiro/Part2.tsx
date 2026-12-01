@@ -1,7 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Easing, Sequence, useCurrentFrame } from "remotion";
 import { Bokeh, IN, IO, Layer, LIN, OUT, Orbit, Rig } from "../Criativo/camera";
-import { Dollar3D } from "../Criativo/Coin3D";
 import {
   AccentBg,
   Center,
@@ -14,9 +13,9 @@ import {
   Pop,
   TypeOn,
 } from "../Criativo/helpers";
-import { BrandMark, HandCursor, PlayIcon, UserIcon } from "../Criativo/icons";
-import { alpha, COLORS, FONT, HANDLE, ON_ACCENT } from "../Criativo/theme";
-import { CommentBubble, FollowButton, MovingPost, Phone, PriceTag, Slots, Stamp, StaticPost, Words } from "./ui";
+import { BrandMark, UserIcon } from "../Criativo/icons";
+import { alpha, COLORS, FONT, HANDLE } from "../Criativo/theme";
+import { CommentBubble, FollowButton, Icon3D, MovingPost, Phone, PriceTag, Slots, Stamp, StaticPost, Words } from "./ui";
 
 const Dark: React.FC = () => (
   <>
@@ -135,13 +134,17 @@ export const S10LevaCliente: React.FC = () => {
               }}
             >
               <div style={{ width: 150, height: 150, borderRadius: 75, background: COLORS.accent, border: `6px solid ${COLORS.white}`, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 0 40px ${alpha(COLORS.accent, 0.7)}` }}>
-                <UserIcon size={86} color={COLORS.white} />
+                <UserIcon size={86} color={COLORS.onAccentHi} />
               </div>
             </div>
             <div style={{ position: "absolute", translate: "250px -640px" }}>
               <Pop at={30} dur={8} dy={30} scaleFrom={0.4} blur={8}>
                 <span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 56, color: COLORS.accent }}>+1 cliente</span>
               </Pop>
+            </div>
+            {/* competitor's numbers going up */}
+            <div style={{ position: "absolute", translate: "420px 260px" }}>
+              <Icon3D name="barras" size={220} at={28} rot={8} />
             </div>
           </Center>
         </Layer>
@@ -174,18 +177,16 @@ export const S11IssoMotion: React.FC = () => (
           ry={180}
           speed={3}
           appear={4}
-          render={() => (
-            <div style={{ width: 92, height: 92, borderRadius: 26, background: COLORS.white, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 12px 30px rgba(0,0,0,0.2)" }}>
-              <PlayIcon size={56} color={COLORS.accent} />
-            </div>
+          render={(i) => (
+            <Icon3D name={i % 2 ? "raio" : "play"} size={130} float={0} wobble={0} from={1} />
           )}
         />
       </Layer>
       <Layer>
         <Center>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <Words words={["Isso", "é", "um"]} at={2} step={3} size={80} color={ON_ACCENT} />
-            <TypeOn text="MOTION" at={9} speed={1.4} blur={14} style={{ fontSize: 230, fontWeight: 800, color: COLORS.white, letterSpacing: -8, lineHeight: 0.95 }} />
+            <Words words={["Isso", "é", "um"]} at={2} step={3} size={80} color={COLORS.onAccent} />
+            <TypeOn text="MOTION" at={9} speed={1.4} blur={14} style={{ fontSize: 230, fontWeight: 800, color: COLORS.onAccentHi, letterSpacing: -8, lineHeight: 0.95 }} />
           </div>
         </Center>
       </Layer>
@@ -209,11 +210,11 @@ export const S12Preco: React.FC = () => {
     >
       <Dark />
       <Layer depth={0.75}>
-        <div style={{ position: "absolute", left: 60, top: 230 }}>
-          <Dollar3D size={200} rotY={f * 5} rotZ={-10} glow={0.6} />
+        <div style={{ position: "absolute", left: 40, top: 200 }}>
+          <Icon3D name="dollar" size={230} at={4} rot={-14} />
         </div>
-        <div style={{ position: "absolute", left: 790, top: 1320 }}>
-          <Dollar3D size={240} rotY={-f * 4 + 40} rotZ={12} glow={0.6} />
+        <div style={{ position: "absolute", left: 760, top: 1300 }}>
+          <Icon3D name="dollar" size={280} at={10} rot={12} />
         </div>
       </Layer>
       <Layer>
@@ -277,7 +278,7 @@ export const S14SegueComenta: React.FC = () => {
       <Rig
         tracks={{
           s: [[0, 2], [16, 1, OUT], [26, 1, LIN], [31, 1.14, OUT], [46, 1, IO], [106, 1, LIN], [116, 0.5, IN]],
-          y: [[48, 0], [66, -1000, IO]],
+          y: [[48, 0], [66, -1360, IO]],
           r: [[0, -5], [16, 0, OUT], [31, 1.5, OUT], [40, 0, OUT]],
         }}
         dof={3}
@@ -296,18 +297,27 @@ export const S14SegueComenta: React.FC = () => {
                 </div>
               </div>
               <div style={{ fontSize: 58, fontWeight: 800, color: COLORS.dark }}>{HANDLE}</div>
-              <div style={{ scale: `${1 - iv(f, [28, 30, 34], [0, 0.08, 0], LINEAR)}` }}>
-                <FollowButton on={clicked} />
+              <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+                <Icon3D name="mais" size={200} at={6} rot={-6} />
+                <div style={{ scale: `${1 - iv(f, [28, 30, 34], [0, 0.08, 0], LINEAR)}` }}>
+                  <FollowButton on={clicked} />
+                </div>
               </div>
             </div>
           </Center>
           {/* last video, further down the page */}
           <Center>
-            <div style={{ translate: "0px 820px", display: "flex", flexDirection: "column", alignItems: "center", gap: 30 }}>
-              <div style={{ fontFamily: FONT, fontSize: 36, fontWeight: 700, color: "#667" }}>último vídeo de motion</div>
+            <div style={{ translate: "0px 1240px", display: "flex", flexDirection: "column", alignItems: "center", gap: 30 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+                <div style={{ fontFamily: FONT, fontSize: 40, fontWeight: 700, color: "#556" }}>último vídeo de motion</div>
+                <Icon3D name="seta" size={90} at={56} float={10} wobble={0} />
+              </div>
               <div style={{ position: "relative" }}>
                 <div style={{ borderRadius: 30, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,0.25)" }}>
                   <MovingPost w={620} h={620} f={f} />
+                </div>
+                <div style={{ position: "absolute", right: -90, top: -110 }}>
+                  <Icon3D name="balao" size={230} at={62} rot={8} />
                 </div>
                 <div style={{ position: "absolute", left: -60, bottom: -90 }}>
                   <Pop at={66} dur={8} dy={60} scaleFrom={0.6} blur={8}>
@@ -328,7 +338,9 @@ export const S14SegueComenta: React.FC = () => {
               opacity: iv(f, [12, 16, 40, 46], [0, 1, 1, 0], LINEAR),
             }}
           >
-            <HandCursor size={120} pressed={iv(f, [28, 30, 34], [0, 1, 0], LINEAR)} />
+            <div style={{ scale: `${1 - iv(f, [28, 30, 34], [0, 0.12, 0], LINEAR)}` }}>
+              <Icon3D name="clique" size={190} at={12} float={4} wobble={2} rot={-10} />
+            </div>
           </div>
         </Layer>
         {/* burst on click */}
@@ -357,10 +369,10 @@ export const S14SegueComenta: React.FC = () => {
       </Rig>
       <Caption top={170} plate={false}>
         <Sequence durationInFrames={52} layout="none">
-          <Words words={["É", "só", "me", { t: "seguir", a: true }]} at={2} step={4} size={78} color={COLORS.dark} />
+          <Words words={["É", "só", "me", { t: "seguir", a: true }]} at={2} step={4} size={78} color={COLORS.dark} onLight />
         </Sequence>
         <Sequence from={52} layout="none">
-          <Words words={["e", "comentar", { t: "“MOTION”", a: true }]} at={2} step={5} size={78} color={COLORS.dark} />
+          <Words words={["e", "comentar", { t: "“MOTION”", a: true }]} at={2} step={5} size={78} color={COLORS.dark} onLight />
           <Words words={["no", "meu", "último", "vídeo", "de", "motion"]} at={18} step={3} size={46} color="#556" />
         </Sequence>
       </Caption>
@@ -392,6 +404,9 @@ export const S15DezVagas: React.FC = () => {
             </div>
             <div style={{ marginTop: 40 }}>
               <Slots total={10} filled={iv(f, [24, 62], [0, 7.4], LINEAR)} size={84} />
+            </div>
+            <div style={{ marginTop: 30 }}>
+              <Icon3D name="relogio" size={230} at={30} wobble={8} />
             </div>
           </div>
         </Center>
@@ -432,7 +447,6 @@ const Esgotado: React.FC = () => {
 };
 
 const Trinta: React.FC = () => {
-  const f = useCurrentFrame();
   return (
     <Rig
       tracks={{
@@ -445,20 +459,23 @@ const Trinta: React.FC = () => {
         <AccentBg />
       </Layer>
       <Layer depth={0.8}>
-        <div style={{ position: "absolute", left: 40, top: 220 }}>
-          <Dollar3D size={180} rotY={f * 6} rotZ={-10} glow={0.4} />
+        <div style={{ position: "absolute", left: 40, top: 180 }}>
+          <Icon3D name="escudo" size={230} at={4} rot={-10} />
+        </div>
+        <div style={{ position: "absolute", left: 790, top: 1320 }}>
+          <Icon3D name="dollar" size={230} at={32} rot={12} />
         </div>
       </Layer>
       <Layer>
         <Center>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
             <Pop at={0} dur={8} dx={80} blur={10} scaleFrom={1.3}>
-              <span style={{ fontFamily: FONT, fontSize: 130, fontWeight: 800, color: COLORS.white, letterSpacing: -4 }}>relaxa:</span>
+              <span style={{ fontFamily: FONT, fontSize: 130, fontWeight: 800, color: COLORS.onAccentHi, letterSpacing: -4 }}>relaxa:</span>
             </Pop>
-            <Words words={["qualquer", "motion"]} at={10} step={3} size={76} color={ON_ACCENT} />
-            <Words words={["vai", "sair", "por", "só"]} at={16} step={3} size={76} color={ON_ACCENT} />
+            <Words words={["qualquer", "motion"]} at={10} step={3} size={76} color={COLORS.onAccent} />
+            <Words words={["vai", "sair", "por", "só"]} at={16} step={3} size={76} color={COLORS.onAccent} />
             <Pop at={30} dur={8} scaleFrom={2.2} blur={16}>
-              <PriceTag value="30" scale={1.5} color={COLORS.white} />
+              <PriceTag value="30" scale={1.5} color={COLORS.onAccentHi} />
             </Pop>
           </div>
         </Center>
@@ -526,6 +543,15 @@ export const S17Corre: React.FC = () => {
               </div>
             </Pop>
           </AbsoluteFill>
+        </Layer>
+        {/* urgency + send icons near the lens */}
+        <Layer depth={1.3}>
+          <div style={{ position: "absolute", left: 700, top: 170 }}>
+            <Icon3D name="relogio" size={250} at={4} rot={10} wobble={10} />
+          </div>
+          <div style={{ position: "absolute", left: 60, top: 1180 }}>
+            <Icon3D name="aviao" size={300} at={40} rot={-12} />
+          </div>
         </Layer>
         <Bokeh items={[{ x: -170, y: 200, d: 380, color: COLORS.accent, o: 0.35 }, { x: 830, y: 1500, d: 420, color: COLORS.accent, o: 0.3 }]} />
       </Rig>

@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Sequence } from "remotion";
-import { COLORS } from "../Criativo/theme";
+import { COLORS, setPalette } from "../Criativo/theme";
 import {
   S01Hook,
   S02DeGraca,
@@ -51,6 +51,7 @@ export const ROTEIRO: { name: string; dur: number; C: React.FC }[] = [
 export const ROTEIRO_DURATION = ROTEIRO.reduce((a, s) => a + s.dur, 0);
 
 export const Roteiro: React.FC = () => {
+  setPalette("amarelo");
   let from = 0;
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.dark }}>
