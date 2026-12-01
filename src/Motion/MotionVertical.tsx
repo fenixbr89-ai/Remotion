@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Sequence, interpolate, interpolateColors, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Sequence, interpolate, interpolateColors } from "remotion";
 import { SceneShell, TR_LEN, Transition } from "./camera";
 import { Cap, CaptionColors, CaptionTrack } from "./captions";
 import { C, Tone, tone } from "./theme";
@@ -165,33 +165,6 @@ const colorsAt = (frame: number): CaptionColors => {
   return { big: cur.big, italic: cur.italic, phrase: cur.phrase };
 };
 
-/**
- * Thin progress bar at the top for the whole video (Zeigarnik effect / goal
- * gradient): it makes "assistir até o final" visible and closes on the CTA.
- * Straight, full width, colour follows the background.
- */
-const WatchBar: React.FC = () => {
-  const frame = useCurrentFrame();
-  const c = colorsAt(frame);
-  const p = Math.min(frame / (TOTAL - 1), 1);
-  return (
-    <div
-      style={{
-        position: "absolute",
-        top: 110,
-        left: 70,
-        right: 70,
-        height: 8,
-        borderRadius: 4,
-        background: "rgba(128,128,128,0.22)",
-        overflow: "hidden",
-      }}
-    >
-      <div style={{ width: `${(p * 100).toFixed(3)}%`, height: "100%", borderRadius: 4, background: c.italic }} />
-    </div>
-  );
-};
-
 export const MotionVertical: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: C.black }}>
@@ -208,7 +181,6 @@ export const MotionVertical: React.FC = () => {
         );
       })}
       <CaptionTrack caps={CAPS} colorsAt={colorsAt} />
-      <WatchBar />
     </AbsoluteFill>
   );
 };
