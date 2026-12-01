@@ -438,6 +438,14 @@ const Esgotado: React.FC = () => {
             </div>
           </Center>
         </Layer>
+        {/* "stop" hand slams in toward the lens right before the stamp */}
+        <Layer depth={1.3}>
+          <Center>
+            <div style={{ translate: "0px -470px" }}>
+              <Icon3D name="mao" size={330} at={8} rot={-10} wobble={3} from={1.8} />
+            </div>
+          </Center>
+        </Layer>
       </Rig>
       <Caption>
         <Words words={["Se", "as", "vagas", "já", "tiverem", "acabado,"]} at={0} step={3} size={70} />

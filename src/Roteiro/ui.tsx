@@ -438,7 +438,7 @@ export const ProgressBar: React.FC<{ p: number; w?: number }> = ({ p, w = 760 })
 /* ---------- 3D icons (public/icons/*.png, background removed) ---------- */
 export type IconName =
   | "alerta" | "aviao" | "balao" | "barras" | "clique" | "dollar" | "escudo" | "imagem"
-  | "mais" | "maleta" | "play" | "queda" | "raio" | "relogio" | "seta" | "swipe";
+  | "mais" | "maleta" | "mao" | "play" | "queda" | "raio" | "relogio" | "seta" | "swipe";
 
 /**
  * A 3D icon that lands with an overshoot, then floats and wobbles slightly,
