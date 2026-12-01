@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Easing, Sequence, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Bokeh, IN, IO, Layer, LIN, OUT, Orbit, Rig } from "../Criativo/camera";
 import {
   AccentBg,
@@ -13,7 +13,7 @@ import {
   Pop,
   TypeOn,
 } from "../Criativo/helpers";
-import { BrandMark, UserIcon } from "../Criativo/icons";
+import { UserIcon } from "../Criativo/icons";
 import { alpha, COLORS, FONT, HANDLE } from "../Criativo/theme";
 import { CommentBubble, FollowButton, Icon3D, MovingPost, Phone, PriceTag, Slots, Stamp, StaticPost, Words } from "./ui";
 
@@ -42,7 +42,7 @@ const Caption: React.FC<{ children: React.ReactNode; top?: number; plate?: boole
       />
     ) : null}
     <AbsoluteFill style={{ alignItems: "center", top, fontFamily: FONT }}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 1000 }}>{children}</div>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 1000, gap: 18 }}>{children}</div>
     </AbsoluteFill>
   </>
 );
@@ -256,7 +256,7 @@ export const S13Gratis: React.FC = () => {
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 34 }}>
             <PriceTag value="300" strike={iv(f, [4, 12], [0, 1])} scale={0.8} color={alpha(COLORS.white, 0.45)} />
             <Words words={["Mas", "eu", "vou", "fazer", "o", { t: "seu", a: true }]} at={8} step={2} size={70} />
-            <Stamp text="DE GRAÇA" at={24} size={130} rot={-7} />
+            <Stamp text="DE GRAÇA" at={24} size={130} rot={0} />
           </div>
         </Center>
       </Layer>
@@ -292,9 +292,7 @@ export const S14SegueComenta: React.FC = () => {
           <Center>
             <div style={{ translate: "0px -60px", display: "flex", flexDirection: "column", alignItems: "center", gap: 30, fontFamily: FONT }}>
               <div style={{ width: 230, height: 230, borderRadius: "50%", padding: 8, background: `linear-gradient(135deg, ${COLORS.accentLight}, ${COLORS.accent}, ${COLORS.accentDark})` }}>
-                <div style={{ width: "100%", height: "100%", borderRadius: "50%", background: COLORS.dark, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <BrandMark size={120} color={COLORS.white} />
-                </div>
+                <Img src={staticFile("perfil.jpg")} style={{ width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover", border: `6px solid ${COLORS.light}` }} />
               </div>
               <div style={{ fontSize: 58, fontWeight: 800, color: COLORS.dark }}>{HANDLE}</div>
               <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
@@ -327,21 +325,6 @@ export const S14SegueComenta: React.FC = () => {
               </div>
             </div>
           </Center>
-        </Layer>
-        {/* cursor */}
-        <Layer depth={1.2}>
-          <div
-            style={{
-              position: "absolute",
-              left: iv(f, [12, 28], [860, 600], Easing.inOut(Easing.cubic)),
-              top: iv(f, [12, 28], [1500, 1130], Easing.inOut(Easing.cubic)),
-              opacity: iv(f, [12, 16, 40, 46], [0, 1, 1, 0], LINEAR),
-            }}
-          >
-            <div style={{ scale: `${1 - iv(f, [28, 30, 34], [0, 0.12, 0], LINEAR)}` }}>
-              <Icon3D name="clique" size={190} at={12} float={4} wobble={2} rot={-10} />
-            </div>
-          </div>
         </Layer>
         {/* burst on click */}
         <Layer depth={1.1}>
@@ -434,15 +417,7 @@ const Esgotado: React.FC = () => {
           <Center>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 60 }}>
               <Slots total={10} filled={iv(f, [0, 10], [7.4, 10], LINEAR)} size={84} />
-              <Stamp text="VAGAS ESGOTADAS" at={12} size={84} color="#FF3B4E" rot={-8} />
-            </div>
-          </Center>
-        </Layer>
-        {/* "stop" hand slams in toward the lens right before the stamp */}
-        <Layer depth={1.3}>
-          <Center>
-            <div style={{ translate: "0px -470px" }}>
-              <Icon3D name="mao" size={330} at={8} rot={-10} wobble={3} from={1.8} />
+              <Stamp text="VAGAS ESGOTADAS" at={12} size={84} color={COLORS.white} rot={0} />
             </div>
           </Center>
         </Layer>
@@ -546,7 +521,7 @@ export const S17Corre: React.FC = () => {
           <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 230 }}>
             <Pop at={46} dur={10} dy={40} blur={8}>
               <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: FONT, fontSize: 56, fontWeight: 800, color: COLORS.white }}>
-                <BrandMark size={70} color={COLORS.accent} />
+                <Img src={staticFile("perfil.jpg")} style={{ width: 96, height: 96, borderRadius: "50%", objectFit: "cover", border: `4px solid ${COLORS.accent}` }} />
                 {HANDLE}
               </div>
             </Pop>
@@ -556,9 +531,6 @@ export const S17Corre: React.FC = () => {
         <Layer depth={1.3}>
           <div style={{ position: "absolute", left: 700, top: 170 }}>
             <Icon3D name="relogio" size={250} at={4} rot={10} wobble={10} />
-          </div>
-          <div style={{ position: "absolute", left: 60, top: 1180 }}>
-            <Icon3D name="aviao" size={300} at={40} rot={-12} />
           </div>
         </Layer>
         <Bokeh items={[{ x: -170, y: 200, d: 380, color: COLORS.accent, o: 0.35 }, { x: 830, y: 1500, d: 420, color: COLORS.accent, o: 0.3 }]} />

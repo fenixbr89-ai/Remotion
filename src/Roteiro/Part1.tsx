@@ -18,7 +18,6 @@ import { Feed, Icon3D, Phone, ProgressBar, Stamp, Words } from "./ui";
 /* 1 ─ "Eu vou fazer um vídeo desse pra você."
  * Camera: rolled entry (ref 1 opening) settling, then hand flies toward the lens. */
 export const S01Hook: React.FC = () => {
-  const f = useCurrentFrame();
   return (
     <Rig
       tracks={{
@@ -45,20 +44,6 @@ export const S01Hook: React.FC = () => {
             <Words words={["Eu", "vou", "fazer"]} at={0} step={4} size={88} />
             <Words words={["um", { t: "vídeo", a: true }, "desse"]} at={12} step={4} size={88} />
             <Words words={["pra", { t: "você", a: true, big: true }]} at={26} step={5} size={88} />
-          </div>
-        </Center>
-      </Layer>
-      {/* the pointing hand comes toward the lens (big parallax) */}
-      <Layer depth={1.4}>
-        <Center>
-          <div
-            style={{
-              translate: `${iv(f, [30, 44], [300, 250])}px ${iv(f, [30, 44], [700, 470])}px`,
-              scale: `${iv(f, [30, 46, 70], [0.5, 1.15, 1.3])}`,
-              rotate: "-18deg",
-            }}
-          >
-            <Icon3D name="clique" size={300} at={30} float={8} />
           </div>
         </Center>
       </Layer>
@@ -164,16 +149,6 @@ export const S03Atencao: React.FC = () => {
 
 /* 4 ─ "Sua empresa não tá vendendo"
  * Camera: zoom-through entry (2.2×), then accelerating whip LEFT. */
-const FallingArrow: React.FC = () => (
-  <Layer depth={1.35}>
-    <Center>
-      <div style={{ translate: "250px 420px" }}>
-        <Icon3D name="queda" size={380} at={14} rot={4} from={0.4} />
-      </div>
-    </Center>
-  </Layer>
-);
-
 export const S04NaoVendendo: React.FC = () => {
   const f = useCurrentFrame();
   const draw = iv(f, [8, 30], [0, 1], Easing.inOut(Easing.cubic));
@@ -191,10 +166,7 @@ export const S04NaoVendendo: React.FC = () => {
       <Layer>
         <Center>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-              <Icon3D name="maleta" size={170} at={0} rot={-6} />
-              <Words words={["Sua", "empresa"]} at={0} step={3} size={92} color={COLORS.dark} />
-            </div>
+            <Words words={["Sua", "empresa"]} at={0} step={3} size={92} color={COLORS.dark} />
             <Words words={[{ t: "não", a: true }, { t: "tá", a: true }, { t: "vendendo", a: true }]} at={7} step={3} size={92} onLight />
             <div
               style={{
@@ -230,7 +202,6 @@ export const S04NaoVendendo: React.FC = () => {
           </div>
         </Center>
       </Layer>
-      <FallingArrow />
     </Rig>
   );
 };
@@ -270,7 +241,7 @@ export const S05Estatica: React.FC = () => {
       <Layer>
         <AbsoluteFill style={{ alignItems: "center", top: 210 }}>
           <Words words={["porque", "você", "só", "tá", "postando"]} at={0} step={3} size={60} color={COLORS.dark} />
-          <div style={{ marginTop: 10 }}>
+          <div style={{ marginTop: 26 }}>
             <Words words={[{ t: "imagem", a: true }, { t: "estática", a: true }]} at={14} step={4} size={104} onLight />
           </div>
         </AbsoluteFill>
@@ -303,19 +274,19 @@ export const S06NaoVende: React.FC = () => {
               <div
                 style={{
                   position: "absolute",
-                  left: -20,
-                  right: -20,
-                  top: "52%",
-                  height: 14,
-                  borderRadius: 7,
+                  left: -14,
+                  right: -14,
+                  top: "50%",
+                  marginTop: -6,
+                  height: 12,
+                  borderRadius: 6,
                   background: "#FF3B4E",
-                  rotate: "-4deg",
                   scale: `${iv(f, [12, 20], [0, 1])} 1`,
                   transformOrigin: "left center",
                 }}
               />
             </div>
-            <Stamp text="NÃO VENDE MAIS" at={20} size={86} />
+            <Stamp text="NÃO VENDE MAIS" at={20} size={86} rot={0} />
           </div>
         </Center>
       </Layer>
@@ -370,7 +341,7 @@ export const S07PassaDedo: React.FC = () => {
       <Layer>
         <AbsoluteFill style={{ alignItems: "center", top: 220 }}>
           <Words words={["A", "pessoa", "passa", "o", "dedo"]} at={0} step={3} size={70} color={COLORS.dark} />
-          <div style={{ marginTop: 6 }}>
+          <div style={{ marginTop: 26 }}>
             <Words words={[{ t: "e", a: true }, { t: "nem", a: true }, { t: "vê.", a: true }]} at={22} step={4} size={110} onLight />
           </div>
         </AbsoluteFill>

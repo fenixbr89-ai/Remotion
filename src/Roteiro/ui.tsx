@@ -45,7 +45,7 @@ export const Words: React.FC<{
       justifyContent: align,
       alignItems: "baseline",
       columnGap: size * 0.26,
-      rowGap: 0,
+      rowGap: size * 0.24,
       maxWidth,
       lineHeight,
       fontFamily: FONT,
@@ -352,7 +352,7 @@ export const Stamp: React.FC<{ text: string; at: number; color?: string; rot?: n
   text,
   at,
   color = COLORS.accent,
-  rot = -10,
+  rot = 0,
   size = 90,
 }) => {
   const f = useCurrentFrame();

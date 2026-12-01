@@ -111,4 +111,4 @@ export const alpha = (hex: string, a: number) => {
 export const REELS_VIDEO = "";
 
 // ===== SEU PERFIL (usado no vídeo "Roteiro") =====
-export const HANDLE = "@seuperfil";
+export const HANDLE = "@kayke.hs";
