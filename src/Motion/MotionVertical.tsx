@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Sequence, interpolate, interpolateColors } from "remotion";
 import { SceneShell, TR_LEN, Transition } from "./camera";
-import { CaptionColors, CaptionTrack, Chunk } from "./captions";
+import { Cap, CaptionColors, CaptionTrack } from "./captions";
 import { C, Tone, tone } from "./theme";
 import { S0Hook } from "./scenes/Hook";
 import { S1PraVoce, S3AteOFinal, S4ImagemEstatica, S5NemVe } from "./scenes/Part1";
@@ -23,11 +23,14 @@ type SceneDef = {
   tone: Tone;
   next: Transition;
   push?: number;
-  /** caption chunks, frames relative to the scene start; *word* = italic serif */
-  lines: [number, string][];
+  /**
+   * captions, frames relative to the scene start: [at, grey phrase, big line, beats]
+   * *word* = italic serif highlight; " | " holds the next words until the next beat
+   */
+  caps: [number, string, string, number[]][];
 };
 
-// Script v2: hook first, every line continues the previous one.
+// Script v2: hook first; each caption continues the sentence of the previous one.
 export const SCENES: SceneDef[] = [
   {
     id: "hook",
@@ -36,10 +39,7 @@ export const SCENES: SceneDef[] = [
     tone: "dark",
     next: "whip",
     push: 0.06,
-    lines: [
-      [-2, "você ia passar *direto,*"],
-      [28, "mas *parou.*"],
-    ],
+    caps: [[0, "você ia passar direto,", "mas *parou.*", [26]]],
   },
   {
     id: "movimento",
@@ -47,10 +47,7 @@ export const SCENES: SceneDef[] = [
     C: S6Movimento,
     tone: "lime",
     next: "circle",
-    lines: [
-      [2, "por causa do"],
-      [29, "*movimento.*"],
-    ],
+    caps: [[2, "por causa do", "*movimento.*", [27]]],
   },
   {
     id: "pra-voce",
@@ -59,12 +56,7 @@ export const SCENES: SceneDef[] = [
     tone: "dark",
     next: "zoom",
     push: 0.05,
-    lines: [
-      [4, "e eu vou fazer"],
-      [30, "um vídeo desse"],
-      [58, "pra *você*"],
-      [88, "de *graça.*"],
-    ],
+    caps: [[4, "e eu vou fazer um vídeo desse", "pra *você* | de *graça.*", [54, 84]]],
   },
   {
     id: "ate-o-final",
@@ -72,11 +64,7 @@ export const SCENES: SceneDef[] = [
     C: S3AteOFinal,
     tone: "dark",
     next: "zoom",
-    lines: [
-      [2, "mas *atenção:*"],
-      [26, "só pra quem assistir"],
-      [56, "até o *final.*"],
-    ],
+    caps: [[2, "mas atenção: só pra quem assistir", "até o *final.*", [54]]],
   },
   {
     id: "imagem-estatica",
@@ -84,11 +72,7 @@ export const SCENES: SceneDef[] = [
     C: S4ImagemEstatica,
     tone: "light",
     next: "whip",
-    lines: [
-      [4, "sua empresa não vende"],
-      [32, "porque posta"],
-      [56, "imagem *estática.*"],
-    ],
+    caps: [[4, "sua empresa não vende porque posta", "imagem *estática.*", [54]]],
   },
   {
     id: "nem-ve",
@@ -96,10 +80,7 @@ export const SCENES: SceneDef[] = [
     C: S5NemVe,
     tone: "light",
     next: "zoom",
-    lines: [
-      [2, "a pessoa passa o dedo..."],
-      [44, "e nem *vê.*"],
-    ],
+    caps: [[2, "a pessoa passa o dedo...", "e nem *vê.*", [42]]],
   },
   {
     id: "cliente",
@@ -107,11 +88,7 @@ export const SCENES: SceneDef[] = [
     C: S7Cliente,
     tone: "dark",
     next: "zoom",
-    lines: [
-      [4, "enquanto você posta *foto,*"],
-      [40, "o concorrente posta *vídeo*"],
-      [80, "e leva o *cliente.*"],
-    ],
+    caps: [[4, "enquanto você posta foto,", "ele posta *vídeo*\n| e leva o *cliente.*", [36, 78]]],
   },
   {
     id: "cem-a-trezentos",
@@ -119,11 +96,7 @@ export const SCENES: SceneDef[] = [
     C: S8CemATrezentos,
     tone: "light",
     next: "whip",
-    lines: [
-      [4, "isso é um *motion.*"],
-      [36, "hoje ele sai de"],
-      [64, "cem a *trezentos.*"],
-    ],
+    caps: [[4, "isso é um motion. hoje ele sai de", "cem a *trezentos.*", [60]]],
   },
   {
     id: "de-graca",
@@ -131,10 +104,7 @@ export const SCENES: SceneDef[] = [
     C: S9DeGraca,
     tone: "dark",
     next: "whip",
-    lines: [
-      [2, "mas o *seu,*"],
-      [28, "eu faço de *graça.*"],
-    ],
+    caps: [[2, "mas o seu, eu faço", "de *graça.*", [26]]],
   },
   {
     id: "segue-comenta",
@@ -142,12 +112,7 @@ export const SCENES: SceneDef[] = [
     C: S10SegueComenta,
     tone: "light",
     next: "zoom",
-    lines: [
-      [2, "é só fazer isso:"],
-      [26, "me *segue*"],
-      [54, "comenta *MOTION*"],
-      [86, "e eu faço o *seu.*"],
-    ],
+    caps: [[2, "é só fazer isso:", "segue e *comenta.*", [22]]],
   },
   {
     id: "dez-primeiras",
@@ -155,10 +120,7 @@ export const SCENES: SceneDef[] = [
     C: S11DezPrimeiras,
     tone: "dark",
     next: "circle",
-    lines: [
-      [2, "só que vale só pras"],
-      [30, "*dez* primeiras."],
-    ],
+    caps: [[2, "só que vale só pras", "*dez* primeiras.", [28]]],
   },
   {
     id: "trinta-reais",
@@ -166,11 +128,7 @@ export const SCENES: SceneDef[] = [
     C: S12TrintaReais,
     tone: "lime",
     next: "whip",
-    lines: [
-      [2, "acabou a *vaga?*"],
-      [30, "relaxa:"],
-      [54, "sai por *trinta* reais."],
-    ],
+    caps: [[2, "acabou a vaga? relaxa:", "só *trinta* reais.", [52]]],
   },
   {
     id: "agora",
@@ -178,11 +136,7 @@ export const SCENES: SceneDef[] = [
     C: S13Agora,
     tone: "lime",
     next: "none",
-    lines: [
-      [2, "*corre:*"],
-      [24, "segue e comenta"],
-      [52, "*agora.*"],
-    ],
+    caps: [[2, "corre:", "segue e comenta\n| *agora.*", [16, 40]]],
   },
 ];
 
@@ -190,7 +144,9 @@ export const TOTAL = SCENES.reduce((a, s) => a + s.dur, 0);
 
 const STARTS = SCENES.reduce<number[]>((acc, s, i) => [...acc, i === 0 ? 0 : acc[i - 1] + SCENES[i - 1].dur], []);
 
-const CHUNKS: Chunk[] = SCENES.flatMap((s, i) => s.lines.map(([at, text]) => ({ at: STARTS[i] + at, text })));
+const CAPS: Cap[] = SCENES.flatMap((s, i) =>
+  s.caps.map(([at, phrase, big, beats]) => ({ at: STARTS[i] + at, phrase, big, beats })),
+);
 
 /** Caption colours follow the background and blend across each transition. */
 const colorsAt = (frame: number): CaptionColors => {
@@ -232,7 +188,7 @@ export const MotionVertical: React.FC = () => {
           </Sequence>
         );
       })}
-      <CaptionTrack chunks={CHUNKS} colorsAt={colorsAt} />
+      <CaptionTrack caps={CAPS} colorsAt={colorsAt} />
     </AbsoluteFill>
   );
 };
