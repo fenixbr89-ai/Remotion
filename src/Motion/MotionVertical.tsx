@@ -15,6 +15,7 @@ import {
   S7Cliente,
   S8CemATrezentos,
   S9DeGraca,
+  cemCount,
 } from "./scenes/Part2";
 
 type SceneDef = {
@@ -88,6 +89,19 @@ const CAPS: Cap[] = SCENES.map((s, i) => {
   };
 });
 
+/** One soft tick each time the "trezentos" counter passes another 25. */
+function counterTicks(): LocalSfx[] {
+  const out: LocalSfx[] = [];
+  let last = -10;
+  for (let f = 10; f < 101; f++) {
+    if (Math.floor(cemCount(f).b / 25) !== Math.floor(cemCount(f - 1).b / 25) && f - last >= 3) {
+      out.push([f, "tick", 0.25]);
+      last = f;
+    }
+  }
+  return out;
+}
+
 /** In-scene sound effects: [scene frame, sound, volume?, skip?, length?]. None on the cuts. */
 const SCENE_SFX: Record<string, LocalSfx[]> = {
   hook: [
@@ -101,10 +115,8 @@ const SCENE_SFX: Record<string, LocalSfx[]> = {
     [88, "notify", 0.5],
     [97, "notify", 0.5],
   ],
-  "cem-a-trezentos": [
-    [80, "countStart", 0.45],
-    [105, "countEnd", 0.45],
-  ],
+  // light ticks that follow the rolling numbers (they slow down with them)
+  "cem-a-trezentos": [...counterTicks(), [101, "countEnd", 0.4]],
   "de-graca": [[10, "pop", 0.5]],
   "segue-comenta": [
     [34, "confirm", 0.5, 0, 15],

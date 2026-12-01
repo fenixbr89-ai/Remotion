@@ -132,11 +132,22 @@ export const S7Cliente: React.FC = () => {
 };
 
 /* 8 — "isso é um motion. hoje ele sai de / cem a trezentos." ------- */
+/**
+ * "cem a trezentos": both numbers start rolling as soon as the card is up and
+ * climb steadily through "isso é um motion, hoje ele sai de", landing on 100
+ * when "cem" is said (frame 80) and on 300 on "trezentos" (frame 101).
+ * Exported so the tick sound can follow the same curve.
+ */
+const countEase = Easing.bezier(0.25, 0.1, 0.25, 1);
+export const cemCount = (f: number) => ({
+  a: Math.round(interpolate(f, [10, 80], [0, 100], { ...clamp, easing: countEase })),
+  b: Math.round(interpolate(f, [10, 101], [0, 300], { ...clamp, easing: countEase })),
+});
+
 export const S8CemATrezentos: React.FC = () => {
   const f = useSceneFrame();
   const card = usePop(0, 16);
-  const a = Math.round(interpolate(f, [80, 88], [0, 100], { ...clamp, easing: outExpo }));
-  const b = Math.round(interpolate(f, [88, 105], [0, 300], { ...clamp, easing: outExpo }));
+  const { a, b } = cemCount(f);
   return (
     <AbsoluteFill>
       <Background t="light" glowY={700} glowSize={1000} />
