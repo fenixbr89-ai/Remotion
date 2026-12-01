@@ -91,10 +91,10 @@ export const S1PraVoce: React.FC = () => {
 export const S3AteOFinal: React.FC = () => {
   const f = useSceneFrame();
   const appear = usePop(0, 16);
-  const p = interpolate(f, [6, 150], [0, 1], { ...clamp, easing: Easing.bezier(0.45, 0, 0.2, 1) });
+  const p = interpolate(f, [6, 80], [0, 1], { ...clamp, easing: Easing.bezier(0.45, 0, 0.2, 1) });
   const secs = Math.round(p * 46);
   const t = `0:${String(secs).padStart(2, "0")}`;
-  const done = usePop(150, 10);
+  const done = usePop(82, 10);
   const barW = 820;
   return (
     <AbsoluteFill>
@@ -180,7 +180,7 @@ const Post: React.FC<{ top: number }> = ({ top }) => (
 /* 4 — "sua empresa não vende porque posta / imagem estática." ------ */
 export const S4ImagemEstatica: React.FC = () => {
   const phone = usePop(0, 18);
-  const badge = usePop(71, 14);
+  const badge = usePop(62, 14);
   return (
     <AbsoluteFill>
       <Background t="light" glowY={700} glowSize={1000} />
@@ -205,14 +205,14 @@ export const S5NemVe: React.FC = () => {
   const step = 640;
   // three quick swipes, each one an eased scroll that settles flat
   const swipe = (s: number) => interpolate(f, [s, s + 9], [0, 1], { ...clamp, easing: Easing.bezier(0.6, 0, 0.2, 1) });
-  const scroll = (swipe(14) + swipe(40) + swipe(66)) * step;
+  const scroll = (swipe(8) + swipe(22) + swipe(36)) * step;
   const speed =
-    Math.abs(swipe(14) - interpolate(f - 1, [14, 23], [0, 1], clamp)) +
-    Math.abs(swipe(40) - interpolate(f - 1, [40, 49], [0, 1], clamp)) +
-    Math.abs(swipe(66) - interpolate(f - 1, [66, 75], [0, 1], clamp));
+    Math.abs(swipe(8) - interpolate(f - 1, [8, 17], [0, 1], clamp)) +
+    Math.abs(swipe(22) - interpolate(f - 1, [22, 31], [0, 1], clamp)) +
+    Math.abs(swipe(36) - interpolate(f - 1, [36, 45], [0, 1], clamp));
   const blur = Math.min(speed * 60, 16);
-  const arrow = usePop(10, 14);
-  const pill = usePop(20, 12);
+  const arrow = usePop(6, 14);
+  const pill = usePop(12, 12);
   return (
     <AbsoluteFill>
       <Background t="light" glowY={700} glowSize={1000} />

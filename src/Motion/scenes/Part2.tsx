@@ -11,12 +11,12 @@ const outExpo = Easing.bezier(0.16, 1, 0.3, 1);
 export const S7Cliente: React.FC = () => {
   const f = useSceneFrame();
   const left = usePop(0, 16);
-  const right = usePop(80, 16);
+  const right = usePop(50, 16);
   // the lime ball inside the competitor's video plays left→right (it's a video)
   const ball = interpolate(f % 60, [0, 30, 60], [0, 1, 0], { easing: Easing.inOut(Easing.sin) });
-  const n1 = usePop(147, 12);
-  const n2 = usePop(160, 12);
-  const n3 = usePop(173, 12);
+  const n1 = usePop(79, 12);
+  const n2 = usePop(88, 12);
+  const n3 = usePop(97, 12);
   const cardTop = 470;
   return (
     <AbsoluteFill>
@@ -135,8 +135,8 @@ export const S7Cliente: React.FC = () => {
 export const S8CemATrezentos: React.FC = () => {
   const f = useSceneFrame();
   const card = usePop(0, 16);
-  const a = Math.round(interpolate(f, [94, 104], [0, 100], { ...clamp, easing: outExpo }));
-  const b = Math.round(interpolate(f, [104, 130], [0, 300], { ...clamp, easing: outExpo }));
+  const a = Math.round(interpolate(f, [80, 88], [0, 100], { ...clamp, easing: outExpo }));
+  const b = Math.round(interpolate(f, [88, 105], [0, 300], { ...clamp, easing: outExpo }));
   return (
     <AbsoluteFill>
       <Background t="light" glowY={700} glowSize={1000} />
@@ -205,8 +205,8 @@ export const S8CemATrezentos: React.FC = () => {
 export const S9DeGraca: React.FC = () => {
   const f = useSceneFrame();
   const card = usePop(0, 16);
-  const badge = usePop(30, 12);
-  const v = Math.round(interpolate(f, [60, 88], [89, 0], { ...clamp, easing: Easing.bezier(0.5, 0, 0.2, 1) }));
+  const badge = usePop(10, 12);
+  const v = Math.round(interpolate(f, [16, 38], [89, 0], { ...clamp, easing: Easing.bezier(0.5, 0, 0.2, 1) }));
   return (
     <AbsoluteFill>
       <Background t="dark" glowY={800} glowSize={1100} />
@@ -244,7 +244,7 @@ export const S10SegueComenta: React.FC = () => {
   const card = usePop(0, 16);
   const on = (s: number) => interpolate(f, [s, s + 8], [0, 1], clamp);
   const rows: { n: string; sup: string; main: React.ReactNode; at: number }[] = [
-    { n: "01", sup: "você", main: "me segue", at: 44 },
+    { n: "01", sup: "você", main: "me segue", at: 34 },
     {
       n: "02",
       sup: "no meu último vídeo",
@@ -254,9 +254,9 @@ export const S10SegueComenta: React.FC = () => {
           <span style={{ background: C.lime, padding: "0 10px", borderRadius: 8 }}>MOTION</span>
         </>
       ),
-      at: 72,
+      at: 60,
     },
-    { n: "03", sup: "eu", main: "faço o seu", at: 110 },
+    { n: "03", sup: "eu", main: "faço o seu", at: 95 },
   ];
   return (
     <AbsoluteFill>
@@ -356,7 +356,7 @@ export const S11DezPrimeiras: React.FC = () => {
         }}
       >
         {Array.from({ length: 10 }).map((_, i) => {
-          const p = interpolate(f, [6 + i * 4, 12 + i * 4], [0, 1], clamp);
+          const p = interpolate(f, [4 + i * 3, 9 + i * 3], [0, 1], clamp);
           return (
             <div
               key={i}
@@ -397,9 +397,9 @@ export const S12TrintaReais: React.FC = () => {
   const f = useSceneFrame();
   const card = usePop(0, 16);
   const badge = usePop(10, 12);
-  const v = Math.round(interpolate(f, [104, 128], [0, 30], { ...clamp, easing: outExpo }));
+  const v = Math.round(interpolate(f, [57, 75], [0, 30], { ...clamp, easing: outExpo }));
   // the old price gets struck through (line across the middle, not under)
-  const strike = interpolate(f, [10, 24], [0, 1], { ...clamp, easing: outExpo });
+  const strike = interpolate(f, [8, 20], [0, 1], { ...clamp, easing: outExpo });
   return (
     <AbsoluteFill>
       <Background t="lime" glowY={760} glowSize={1100} />
@@ -452,10 +452,10 @@ export const S12TrintaReais: React.FC = () => {
 export const S13Agora: React.FC = () => {
   const f = useSceneFrame();
   const card = usePop(0, 16);
-  const following = f >= 100;
-  const typed = "MOTION".slice(0, Math.max(0, Math.min(6, Math.floor((f - 112) / 3))));
-  const sent = usePop(136, 12);
-  const handle = usePop(150, 12);
+  const following = f >= 72;
+  const typed = "MOTION".slice(0, Math.max(0, Math.min(6, Math.floor((f - 88) / 3))));
+  const sent = usePop(110, 12);
+  const handle = usePop(118, 12);
   const caretOn = Math.floor(f / 8) % 2 === 0;
   return (
     <AbsoluteFill>
@@ -539,7 +539,7 @@ export const S13Agora: React.FC = () => {
               fontWeight: 700,
             }}
           >
-            {f < 136 ? typed : ""}
+            {f < 110 ? typed : ""}
             <span style={{ width: 3, height: 38, background: C.lime, marginLeft: 3, opacity: caretOn ? 1 : 0 }} />
           </div>
           <div

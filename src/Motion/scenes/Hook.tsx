@@ -115,8 +115,8 @@ export const S0Hook: React.FC = () => {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const tag = usePop(55, 12); // "pra você" is said at 1.8s
-  const free = usePop(68, 12); // "de graça" at 2.25s
+  const tag = usePop(46, 12); // "pra você" is said at 1.53s
+  const free = usePop(70, 12); // "de graça" at 2.34s
 
   return (
     <AbsoluteFill>

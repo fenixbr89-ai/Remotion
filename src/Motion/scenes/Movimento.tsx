@@ -20,7 +20,7 @@ import { C, SANS } from "../theme";
 
 const WORD = "movimento";
 const SIZE = 400;
-const T0 = 36; // ticker start (scene frame) — lands on the spoken "movimento"
+const T0 = 30; // ticker start (scene frame) — crosses while "movimento" is spoken
 
 // left edge of the word, frames relative to T0
 const KF_T = [0, 2, 4, 6, 8, 10, 24];

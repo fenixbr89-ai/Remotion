@@ -19,16 +19,12 @@ import {
 
 type SceneDef = {
   id: string;
-  /** narration file for this scene (public/narracao); the scene lasts as long as it */
-  voice: string;
-  /** extra frames held after the narration ends */
-  hold?: number;
   C: React.FC;
   tone: Tone;
   next: Transition;
   push?: number;
   /**
-   * caption, in SECONDS of this scene's narration:
+   * caption, in SECONDS from the start of this scene:
    * [phrase starts, phrase ends, grey phrase, big line, beats]
    * The grey phrase types while it is spoken; each beat is when the narrator
    * says that part of the big line. *word* = italic serif; " | " = next beat.
@@ -36,134 +32,50 @@ type SceneDef = {
   cap: [number, number, string, string, number[]];
 };
 
-// Script v3 ("efeito coceira"), now timed to the recorded narration
-// (Narracao_Motion_completa.zip, natural version, one file per scene).
-// Beats come from the pauses measured in each file.
-const SCENE_DEFS: SceneDef[] = [
-  {
-    id: "hook",
-    voice: "cena01_gancho.wav",
-    C: S0Hook,
-    tone: "dark",
-    next: "zoom",
-    push: 0.06,
-    cap: [0.21, 1.67, "eu vou fazer um vídeo desse", "pra *você* | de *graça.*", [1.8, 2.25]],
-  },
-  {
-    id: "ate-o-final",
-    voice: "cena02_coceira.wav",
-    C: S3AteOFinal,
-    tone: "dark",
-    next: "zoom",
-    cap: [0.34, 3.9, "mas atenção: só pra quem assistir", "até o *final.*", [4.09]],
-  },
-  {
-    id: "imagem-estatica",
-    voice: "cena03_problema.wav",
-    C: S4ImagemEstatica,
-    tone: "light",
-    next: "whip",
-    cap: [0.27, 2.27, "sua empresa não vende porque posta", "imagem *estática.*", [2.36]],
-  },
-  {
-    id: "nem-ve",
-    voice: "cena04_dor.wav",
-    C: S5NemVe,
-    tone: "light",
-    next: "zoom",
-    cap: [0.37, 2.43, "a pessoa passa o dedo...", "e nem *vê.*", [2.94]],
-  },
-  {
-    id: "movimento",
-    voice: "cena05_virada.wav",
-    C: S6Movimento,
-    tone: "lime",
-    next: "circle",
-    cap: [0.28, 1.23, "o que vende hoje é", "*movimento.*", [1.95]],
-  },
-  {
-    id: "cliente",
-    voice: "cena06_comparacao.wav",
-    C: S7Cliente,
-    tone: "dark",
-    next: "zoom",
-    cap: [0.27, 2.42, "enquanto você posta foto,", "ele posta *vídeo*\n| e leva o *cliente.*", [2.68, 4.91]],
-  },
-  {
-    id: "cem-a-trezentos",
-    voice: "cena07_valor.wav",
-    C: S8CemATrezentos,
-    tone: "light",
-    next: "whip",
-    cap: [0.26, 2.96, "isso é um motion. hoje ele sai de", "cem a *trezentos.*", [3.13]],
-  },
-  {
-    id: "de-graca",
-    voice: "cena08_presente.wav",
-    C: S9DeGraca,
-    tone: "dark",
-    next: "whip",
-    cap: [0.25, 2.38, "mas o seu, eu faço", "de *graça.*", [2.87]],
-  },
-  {
-    id: "segue-comenta",
-    voice: "cena09_instrucao.wav",
-    C: S10SegueComenta,
-    tone: "light",
-    next: "zoom",
-    cap: [0.25, 2.11, "é só fazer isso: me segue e", "comenta *MOTION*\n| no meu último *vídeo.*", [2.39, 3.55]],
-  },
-  {
-    id: "dez-primeiras",
-    voice: "cena10_escassez.wav",
-    hold: 6,
-    C: S11DezPrimeiras,
-    tone: "dark",
-    next: "circle",
-    cap: [0.05, 1.37, "só que vale só pras", "*dez* primeiras.", [1.46]],
-  },
-  {
-    id: "trinta-reais",
-    voice: "cena11_alivio.wav",
-    C: S12TrintaReais,
-    tone: "lime",
-    next: "whip",
-    cap: [0.31, 2.89, "acabou a vaga? relaxa:", "só *trinta* reais.", [3.59]],
-  },
-  {
-    id: "agora",
-    voice: "cena12_cta.wav",
-    hold: 45,
-    C: S13Agora,
-    tone: "lime",
-    next: "none",
-    cap: [0.28, 3.04, "você chegou até o final. corre:", "segue e comenta *MOTION*\n| no meu último *vídeo.*", [3.31, 4.45]],
-  },
-];
+// Script v3 ("efeito coceira") timed to narracao_unica.wav (one take, normal
+// conversational read). Word times come from a speech-to-text pass (Vosk);
+// every cut sits in the breath between two sentences.
+const NARRATION = "narracao_unica.wav";
+const CUTS = [0, 3.29, 6.47, 9.6, 11.72, 13.97, 17.6, 21.75, 23.85, 27.8, 29.7, 32.65];
+const END = 37.56 + 1.5; // narration length + a short hold on the last card
 
-// narration length of each scene file, in seconds (measured with ffprobe)
-const VOICE_SEC: Record<string, number> = {
-  "cena01_gancho.wav": 3.44,
-  "cena02_coceira.wav": 5.44,
-  "cena03_problema.wav": 3.88,
-  "cena04_dor.wav": 3.96,
-  "cena05_virada.wav": 2.96,
-  "cena06_comparacao.wav": 6.6,
-  "cena07_valor.wav": 4.72,
-  "cena08_presente.wav": 3.84,
-  "cena09_instrucao.wav": 4.88,
-  "cena10_escassez.wav": 2.24,
-  "cena11_alivio.wav": 4.92,
-  "cena12_cta.wav": 5.68,
-};
+const SCENE_DEFS: SceneDef[] = [
+  { id: "hook", C: S0Hook, tone: "dark", next: "zoom", push: 0.06,
+    cap: [0.09, 1.4, "eu vou fazer um vídeo desse", "pra *você* | de *graça.*", [1.53, 2.34]] },
+  { id: "ate-o-final", C: S3AteOFinal, tone: "dark", next: "zoom",
+    cap: [0.19, 2.01, "mas atenção: só pra quem assistir", "até o *final.*", [2.03]] },
+  { id: "imagem-estatica", C: S4ImagemEstatica, tone: "light", next: "whip",
+    cap: [0.28, 2.03, "sua empresa não vende porque posta", "imagem *estática.*", [2.05]] },
+  { id: "nem-ve", C: S5NemVe, tone: "light", next: "zoom",
+    cap: [0.09, 1.3, "a pessoa passa o dedo...", "e nem *vê.*", [1.32]] },
+  { id: "movimento", C: S6Movimento, tone: "lime", next: "circle",
+    cap: [0.25, 1.38, "o que vende hoje é", "*movimento.*", [1.39]] },
+  { id: "cliente", C: S7Cliente, tone: "dark", next: "zoom",
+    cap: [0.16, 1.33, "enquanto você posta foto,", "ele posta *vídeo*\n| e leva o *cliente.*", [1.66, 2.62]] },
+  { id: "cem-a-trezentos", C: S8CemATrezentos, tone: "light", next: "whip",
+    cap: [0.22, 2.6, "isso é um motion. hoje ele sai de", "cem a *trezentos.*", [2.65]] },
+  { id: "de-graca", C: S9DeGraca, tone: "dark", next: "whip",
+    cap: [0.09, 1.2, "mas o seu, eu faço", "de *graça.*", [1.26]] },
+  { id: "segue-comenta", C: S10SegueComenta, tone: "light", next: "zoom",
+    cap: [0.18, 1.95, "é só fazer isso: me segue e", "comenta *MOTION*\n| no meu último *vídeo.*", [2.01, 2.94]] },
+  { id: "dez-primeiras", C: S11DezPrimeiras, tone: "dark", next: "circle",
+    cap: [0.22, 1.05, "só que vale só pras", "*dez* primeiras.", [1.09]] },
+  { id: "trinta-reais", C: S12TrintaReais, tone: "lime", next: "whip",
+    cap: [0.21, 1.8, "acabou a vaga? relaxa:", "só *trinta* reais.", [1.89]] },
+  { id: "agora", C: S13Agora, tone: "lime", next: "none",
+    cap: [0.2, 2.25, "você chegou até o final. corre:", "segue e comenta *MOTION*\n| no meu último *vídeo.*", [2.39, 3.86]] },
+];
 
 const sec = (t: number) => Math.round(t * FPS);
 
-export const SCENES = SCENE_DEFS.map((s) => ({ ...s, dur: sec(VOICE_SEC[s.voice]) + (s.hold ?? 0) }));
+const STARTS = CUTS.map(sec);
 
-export const TOTAL = SCENES.reduce((a, s) => a + s.dur, 0);
+export const SCENES = SCENE_DEFS.map((s, i) => ({
+  ...s,
+  dur: (i + 1 < CUTS.length ? sec(CUTS[i + 1]) : sec(END)) - STARTS[i],
+}));
 
-const STARTS = SCENES.reduce<number[]>((acc, s, i) => [...acc, i === 0 ? 0 : acc[i - 1] + SCENES[i - 1].dur], []);
+export const TOTAL = sec(END);
 
 const CAPS: Cap[] = SCENES.map((s, i) => {
   const [t0, t1, phrase, big, beats] = s.cap;
@@ -180,51 +92,39 @@ const CAPS: Cap[] = SCENES.map((s, i) => {
 const SCENE_SFX: Record<string, LocalSfx[]> = {
   hook: [
     [0, "swipe", 0.5, 4, 24],
-    [24, "brake", 0.6],
-    [55, "pop", 0.5],
-    [68, "reward", 0.45, 0, 36],
+    [46, "pop", 0.5],
   ],
-  "ate-o-final": [[150, "positive", 0.4, 0, 24]],
-  "imagem-estatica": [[71, "denied", 0.35, 0, 30]],
-  "nem-ve": [
-    [14, "swipeUp", 0.5],
-    [20, "pop", 0.4],
-    [40, "swipeUp", 0.5],
-    [66, "swipeUp", 0.5],
-  ],
-  movimento: [[36, "glassy", 0.6, 8, 40]],
+  "ate-o-final": [[82, "positive", 0.4, 0, 24]],
+  "nem-ve": [[12, "pop", 0.4]],
   cliente: [
-    [147, "notify", 0.5],
-    [160, "notify", 0.5],
-    [173, "notify", 0.5],
+    [79, "notify", 0.5],
+    [88, "notify", 0.5],
+    [97, "notify", 0.5],
   ],
   "cem-a-trezentos": [
-    [94, "countStart", 0.45],
-    [130, "countEnd", 0.45],
+    [80, "countStart", 0.45],
+    [105, "countEnd", 0.45],
   ],
-  "de-graca": [
-    [30, "pop", 0.5],
-    [88, "reward", 0.45, 0, 36],
-  ],
+  "de-graca": [[10, "pop", 0.5]],
   "segue-comenta": [
-    [44, "confirm", 0.5, 0, 15],
-    [72, "confirm", 0.5, 0, 15],
-    [110, "confirm", 0.5, 0, 15],
+    [34, "confirm", 0.5, 0, 15],
+    [60, "confirm", 0.5, 0, 15],
+    [95, "confirm", 0.5, 0, 15],
   ],
-  "dez-primeiras": Array.from({ length: 10 }, (_, i): LocalSfx => [9 + i * 4, "tick", 0.3]),
+  "dez-primeiras": Array.from({ length: 10 }, (_, i): LocalSfx => [7 + i * 3, "tick", 0.3]),
   "trinta-reais": [
-    [10, "strike", 0.45],
-    [128, "countEnd", 0.45],
+    [8, "strike", 0.45],
+    [75, "countEnd", 0.45],
   ],
   agora: [
-    [100, "pop", 0.5],
-    ...Array.from({ length: 6 }, (_, i): LocalSfx => [115 + i * 3, "key", 0.3]),
-    [136, "notify", 0.5],
-    [150, "positive", 0.4, 0, 24],
+    [72, "pop", 0.5],
+    ...Array.from({ length: 6 }, (_, i): LocalSfx => [91 + i * 3, "key", 0.3]),
+    [110, "notify", 0.5],
+    [118, "positive", 0.4, 0, 24],
   ],
 };
 
-// effects sit under the voice: kept quieter than before
+// effects sit under the voice
 const SFX: Sfx[] = SCENES.flatMap((s, i) =>
   (SCENE_SFX[s.id] ?? []).map(([at, key, vol, skip, len]) => ({ at: STARTS[i] + at, file: S[key], vol, skip, len })),
 );
@@ -271,11 +171,7 @@ export const MotionVertical: React.FC = () => {
       })}
       <CaptionTrack caps={CAPS} colorsAt={colorsAt} />
       <SfxTrack items={SFX} />
-      {SCENES.map((s, i) => (
-        <Sequence key={`voice-${s.id}`} name={`voz ${s.voice}`} from={STARTS[i]} durationInFrames={sec(VOICE_SEC[s.voice])} layout="none">
-          <Audio src={staticFile(`narracao/${s.voice}`)} />
-        </Sequence>
-      ))}
+      <Audio src={staticFile(`narracao/${NARRATION}`)} />
     </AbsoluteFill>
   );
 };
