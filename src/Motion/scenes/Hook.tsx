@@ -5,7 +5,8 @@ import { Background, PHONE, Phone, Pill, popStyle, usePop } from "../ui";
 import { C, SANS } from "../theme";
 
 /**
- * Hook (first 2s): moving from frame 0. A feed of static posts races up
+ * Hook (first 2.5s): moving from frame 0, carrying the offer — "eu vou fazer
+ * um vídeo desse pra você de graça". A feed of static posts races up
  * the phone with vertical motion blur and brakes hard on the one post that
  * moves — the viewer's own thumb-stop, shown on screen. When it lands the
  * camera punches in.
@@ -114,7 +115,8 @@ export const S0Hook: React.FC = () => {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const tag = usePop(BRAKE + 4, 12);
+  const tag = usePop(BRAKE + 2, 12);
+  const free = usePop(46, 12);
 
   return (
     <AbsoluteFill>
@@ -131,7 +133,13 @@ export const S0Hook: React.FC = () => {
         </Phone>
         <div style={{ position: "absolute", left: PHONE.x + PHONE.w - 120, top: PHONE.y + 160, ...popStyle(tag, 0.7) }}>
           <Pill bg={C.lime} color={C.black} size={30}>
-            ● assistindo
+            ✓ pra você
+          </Pill>
+        </div>
+        {/* free price tag pinned to the phone's left edge */}
+        <div style={{ position: "absolute", left: PHONE.x - 110, top: PHONE.y + 640, ...popStyle(free, 0.7) }}>
+          <Pill bg={C.white} color={C.black} size={34}>
+            R$ 0,00
           </Pill>
         </div>
       </AbsoluteFill>

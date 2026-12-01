@@ -4,7 +4,7 @@ import { SceneShell, TR_LEN, Transition } from "./camera";
 import { Cap, CaptionColors, CaptionTrack } from "./captions";
 import { C, Tone, tone } from "./theme";
 import { S0Hook } from "./scenes/Hook";
-import { S1PraVoce, S3AteOFinal, S4ImagemEstatica, S5NemVe } from "./scenes/Part1";
+import { S3AteOFinal, S4ImagemEstatica, S5NemVe } from "./scenes/Part1";
 import { S6Movimento } from "./scenes/Movimento";
 import {
   S10SegueComenta,
@@ -30,33 +30,17 @@ type SceneDef = {
   caps: [number, string, string, number[]][];
 };
 
-// Script v2: hook first; each caption continues the sentence of the previous one.
+// Script v3 ("efeito coceira"): the free offer in the first 2s, then the open
+// loop "só pra quem assistir até o final"; each caption continues the previous one.
 export const SCENES: SceneDef[] = [
   {
     id: "hook",
-    dur: 54,
+    dur: 78,
     C: S0Hook,
     tone: "dark",
-    next: "whip",
-    push: 0.06,
-    caps: [[0, "você ia passar direto,", "mas *parou.*", [26]]],
-  },
-  {
-    id: "movimento",
-    dur: 46,
-    C: S6Movimento,
-    tone: "lime",
-    next: "circle",
-    caps: [[2, "por causa do", "*movimento.*", [27]]],
-  },
-  {
-    id: "pra-voce",
-    dur: 120,
-    C: S1PraVoce,
-    tone: "dark",
     next: "zoom",
-    push: 0.05,
-    caps: [[4, "e eu vou fazer um vídeo desse", "pra *você* | de *graça.*", [54, 84]]],
+    push: 0.06,
+    caps: [[0, "eu vou fazer um vídeo desse", "pra *você* | de *graça.*", [26, 44]]],
   },
   {
     id: "ate-o-final",
@@ -64,7 +48,7 @@ export const SCENES: SceneDef[] = [
     C: S3AteOFinal,
     tone: "dark",
     next: "zoom",
-    caps: [[2, "mas atenção: só pra quem assistir", "até o *final.*", [54]]],
+    caps: [[2, "mas atenção: só pra quem assistir", "até o *final.*", [38]]],
   },
   {
     id: "imagem-estatica",
@@ -81,6 +65,14 @@ export const SCENES: SceneDef[] = [
     tone: "light",
     next: "zoom",
     caps: [[2, "a pessoa passa o dedo...", "e nem *vê.*", [42]]],
+  },
+  {
+    id: "movimento",
+    dur: 46,
+    C: S6Movimento,
+    tone: "lime",
+    next: "circle",
+    caps: [[2, "o que vende hoje é", "*movimento.*", [27]]],
   },
   {
     id: "cliente",
