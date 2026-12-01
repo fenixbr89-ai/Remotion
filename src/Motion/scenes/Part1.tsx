@@ -91,10 +91,10 @@ export const S1PraVoce: React.FC = () => {
 export const S3AteOFinal: React.FC = () => {
   const f = useSceneFrame();
   const appear = usePop(0, 16);
-  const p = interpolate(f, [6, 84], [0, 1], { ...clamp, easing: Easing.bezier(0.45, 0, 0.2, 1) });
+  const p = interpolate(f, [6, 150], [0, 1], { ...clamp, easing: Easing.bezier(0.45, 0, 0.2, 1) });
   const secs = Math.round(p * 46);
   const t = `0:${String(secs).padStart(2, "0")}`;
-  const done = usePop(84, 10);
+  const done = usePop(150, 10);
   const barW = 820;
   return (
     <AbsoluteFill>
@@ -180,7 +180,7 @@ const Post: React.FC<{ top: number }> = ({ top }) => (
 /* 4 — "sua empresa não vende porque posta / imagem estática." ------ */
 export const S4ImagemEstatica: React.FC = () => {
   const phone = usePop(0, 18);
-  const badge = usePop(58, 14);
+  const badge = usePop(71, 14);
   return (
     <AbsoluteFill>
       <Background t="light" glowY={700} glowSize={1000} />

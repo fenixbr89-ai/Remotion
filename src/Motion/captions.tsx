@@ -24,6 +24,7 @@ export type Cap = {
   phrase: string;
   big: string;
   beats: number[]; // when each " | "-separated group of the big line enters
+  cps?: number; // typing speed, matched to how fast the narrator says the phrase
 };
 
 export type CaptionColors = { big: string; italic: string; phrase: string };
@@ -32,8 +33,8 @@ const CPS = 1.1; // typed characters per frame (Wayfluency types a bit slower)
 
 const sp = (f: number, d = 14) => spring({ frame: f, fps: FPS, config: { damping: 200, mass: 0.6 }, durationInFrames: d });
 
-const TypedLine: React.FC<{ text: string; f: number; color: string }> = ({ text, f, color }) => {
-  const shown = f * CPS;
+const TypedLine: React.FC<{ text: string; f: number; color: string; cps?: number }> = ({ text, f, color, cps = CPS }) => {
+  const shown = f * cps;
   return (
     <div
       style={{
@@ -180,7 +181,7 @@ export const CaptionTrack: React.FC<{
           >
             {fade < 1 ? <WordBlur id={`cap-out-${idx}`} x={0} y={(1 - fade) * 18} /> : null}
             <div style={{ position: "absolute", top: PHRASE_TOP, left: 0, right: 0 }}>
-              <TypedLine text={c.phrase} f={f} color={colors.phrase} />
+              <TypedLine text={c.phrase} f={f} color={colors.phrase} cps={c.cps} />
             </div>
             <div style={{ position: "absolute", top: BIG_TOP, left: 0, right: 0 }}>
               <BigLine id={String(idx)} text={c.big} f={f} beats={c.beats} colors={colors} />
