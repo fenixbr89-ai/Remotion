@@ -54,18 +54,11 @@ EX = [
           k1=(70,70), f1=(80,88), k2=(50,70), f2=(40,88))),
  dict(nome="Escalador", emoji="⛰️", video="https://www.youtube.com/watch?v=DTVVwQs-zoM",
       passos=["Fique na posição de flexão, braços esticados.", "Traga um joelho para perto do peito.", "Troque de perna rápido, como se corresse."],
-      facil="Faça devagar com as mãos numa cadeira.", dificil="Faça bem rápido.",
+      facil="Faça devagar, com as mãos apoiadas numa cadeira.", dificil="Faça bem rápido.",
       a=P(head=(93,52), sh=(84,57), hip=(52,72), e1=(84,74), h1=(84,90), e2=(82,74), h2=(82,90),
           k1=(36,80), f1=(18,89), k2=(36,80), f2=(18,89)),
       b=P(head=(93,52), sh=(84,57), hip=(54,70), e1=(84,74), h1=(84,90), e2=(82,74), h2=(82,90),
           k1=(72,76), f1=(58,86), k2=(36,80), f2=(18,89))),
- dict(nome="Burpee", emoji="🐸", video="https://www.youtube.com/watch?v=qxt5zeo2v8s",
-      passos=["Agache e coloque as mãos no chão.", "Jogue os pés para trás e volte.", "Levante e dê um pulo com os braços para cima."],
-      facil="Sem pulo: dê um passo para trás de cada vez.", dificil="Faça uma flexão no meio.",
-      a=P(head=(76,52), sh=(70,58), hip=(52,62), e1=(76,74), h1=(78,90), e2=(74,74), h2=(76,90),
-          k1=(66,72), f1=(54,90), k2=(64,72), f2=(52,90)),
-      b=P(head=(60,8), sh=(60,20), hip=(60,48), e1=(64,8), h1=(66,-4), e2=(56,8), h2=(54,-4),
-          k1=(61,66), f1=(62,82), k2=(59,66), f2=(58,82))),
  dict(nome="Remada com mochila", emoji="🎒", video="https://www.youtube.com/watch?v=mFaqJdGHCR0",
       passos=["Segure uma mochila com peso.", "Incline o corpo para a frente com as costas retas.", "Puxe a mochila até a barriga e desça."],
       facil="Use garrafas de água no lugar da mochila.", dificil="Coloque mais peso na mochila.",
@@ -112,9 +105,9 @@ EX = [
 ]
 
 VIDEOS_TREINO = [
- ("HIIT de 20 min sem pulos (iniciante)", "https://www.youtube.com/watch?v=Ga6z8DpoRy4", "Para o Treino B"),
- ("Caminhada em casa de 30 min", "https://m.youtube.com/watch?v=EbTOq0mtywU", "Para o dia de Cardio"),
- ("Alongamento para iniciantes (15 min)", "https://www.youtube.com/watch?v=7nn2Q704IPI", "Para o dia de Descanso"),
+ ("Treino rápido de 20 minutos, sem pulos", "https://www.youtube.com/watch?v=Ga6z8DpoRy4", "Para fazer no dia do Treino B"),
+ ("Caminhada dentro de casa, 30 minutos", "https://m.youtube.com/watch?v=EbTOq0mtywU", "Para fazer no dia da Caminhada"),
+ ("Alongamento para iniciantes, 15 minutos", "https://www.youtube.com/watch?v=7nn2Q704IPI", "Para fazer no dia do Descanso"),
 ]
 
 def _line(a, b, color, w=6):
