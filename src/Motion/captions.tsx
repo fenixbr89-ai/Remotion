@@ -7,8 +7,8 @@ import { FPS, SANS, SERIF } from "./theme";
  * Caption track in the motion50 style:
  *   - the grey phrase types in letter by letter (every letter keeps its final
  *     slot, so the line never slides sideways);
- *   - the big word(s) enter with zoom (1.7 → 1) and blur (20 → 0), the
- *     highlight in italic serif.
+ *   - the big word(s) rise from below with vertical motion blur and the
+ *     complement slides in from the right (Wayfluency), highlight in italic serif.
  *
  * The track lives above the camera, so a caption stays on screen through the
  * cut into the next scene. It only fades out (in place) when the next caption
@@ -28,7 +28,7 @@ export type Cap = {
 
 export type CaptionColors = { big: string; italic: string; phrase: string };
 
-const CPS = 1.4; // typed characters per frame
+const CPS = 1.1; // typed characters per frame (Wayfluency types a bit slower)
 
 const sp = (f: number, d = 14) => spring({ frame: f, fps: FPS, config: { damping: 200, mass: 0.6 }, durationInFrames: d });
 
@@ -76,20 +76,51 @@ const parseBig = (s: string): Word[][] => {
   });
 };
 
-const BigLine: React.FC<{ text: string; f: number; beats: number[]; colors: CaptionColors }> = ({ text, f, beats, colors }) => {
+/**
+ * Big line entrance measured on the Wayfluency reference:
+ *  - first group: each word rises ~70px from below in ~7 frames with a
+ *    vertical motion blur (stretched) that clears as it lands;
+ *  - later groups (after " | "): the word slides in from the right with a
+ *    horizontal motion blur, like "inglês?".
+ * Blur is directional (SVG feGaussianBlur), never a CSS zoom.
+ */
+const WordBlur: React.FC<{ id: string; x: number; y: number }> = ({ id, x, y }) => (
+  <svg width={0} height={0} style={{ position: "absolute" }}>
+    <filter id={id} x="-60%" y="-120%" width="220%" height="340%" colorInterpolationFilters="sRGB">
+      <feGaussianBlur stdDeviation={`${x.toFixed(2)} ${y.toFixed(2)}`} />
+    </filter>
+  </svg>
+);
+
+const BigLine: React.FC<{ id: string; text: string; f: number; beats: number[]; colors: CaptionColors }> = ({
+  id,
+  text,
+  f,
+  beats,
+  colors,
+}) => {
   const size = BIG_SIZE;
   return (
     <div style={{ textAlign: "center" }}>
       {parseBig(text).map((line, li) => (
         <div key={li} style={{ whiteSpace: "nowrap", lineHeight: 1.02 }}>
           {line.map((w, wi) => {
-            const p = sp(f - (beats[w.g] ?? beats[beats.length - 1]) - w.k * 5);
-            const o = interpolate(p, [0, 0.45], [0, 1], { extrapolateRight: "clamp" });
+            const t0 = (beats[w.g] ?? beats[beats.length - 1]) + w.k * 3;
+            const p = sp(f - t0, 9);
+            const side = w.g > 0; // complement words slide in from the right
+            const o = interpolate(p, [0, 0.35], [0, 1], { extrapolateRight: "clamp" });
+            const dx = side ? (1 - p) * 180 : 0;
+            const dy = side ? 0 : (1 - p) * 70;
+            const bx = side ? (1 - p) * 26 : 0;
+            const by = side ? 0 : (1 - p) * 26;
+            const fid = `cap-${id}-${li}-${wi}`;
+            const blurring = bx + by > 0.3;
             return (
               <span
                 key={wi}
                 style={{
                   display: "inline-block",
+                  position: "relative",
                   marginLeft: wi > 0 ? size * 0.25 : 0,
                   fontFamily: w.i ? SERIF : SANS,
                   fontStyle: w.i ? "italic" : "normal",
@@ -98,10 +129,11 @@ const BigLine: React.FC<{ text: string; f: number; beats: number[]; colors: Capt
                   letterSpacing: w.i ? "-0.01em" : "-0.045em",
                   color: w.i ? colors.italic : colors.big,
                   opacity: o,
-                  transform: `scale(${(1.7 - 0.7 * p).toFixed(4)})`,
-                  filter: p < 0.995 ? `blur(${((1 - p) * 20).toFixed(2)}px)` : undefined,
+                  transform: `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`,
+                  filter: blurring ? `url(#${fid})` : undefined,
                 }}
               >
+                {blurring ? <WordBlur id={fid} x={bx} y={by} /> : null}
                 {w.t}
               </span>
             );
@@ -134,14 +166,16 @@ export const CaptionTrack: React.FC<{
               position: "absolute",
               inset: 0,
               opacity: fade,
-              filter: fade < 1 ? `blur(${((1 - fade) * 8).toFixed(2)}px)` : undefined,
+              transform: fade < 1 ? `translateY(${(-(1 - fade) * 60).toFixed(2)}px)` : undefined,
+              filter: fade < 1 ? `url(#cap-out-${idx})` : undefined,
             }}
           >
+            {fade < 1 ? <WordBlur id={`cap-out-${idx}`} x={0} y={(1 - fade) * 18} /> : null}
             <div style={{ position: "absolute", top: PHRASE_TOP, left: 0, right: 0 }}>
               <TypedLine text={c.phrase} f={f} color={colors.phrase} />
             </div>
             <div style={{ position: "absolute", top: BIG_TOP, left: 0, right: 0 }}>
-              <BigLine text={c.big} f={f} beats={c.beats} colors={colors} />
+              <BigLine id={String(idx)} text={c.big} f={f} beats={c.beats} colors={colors} />
             </div>
           </div>
         );
