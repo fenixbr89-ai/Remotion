@@ -3,6 +3,7 @@ import { AbsoluteFill, Sequence, interpolate, interpolateColors } from "remotion
 import { SceneShell, TR_LEN, Transition } from "./camera";
 import { Cap, CaptionColors, CaptionTrack } from "./captions";
 import { C, Tone, tone } from "./theme";
+import { LocalSfx, S, Sfx, SfxTrack } from "./sfx";
 import { S0Hook } from "./scenes/Hook";
 import { S3AteOFinal, S4ImagemEstatica, S5NemVe } from "./scenes/Part1";
 import { S6Movimento } from "./scenes/Movimento";
@@ -140,6 +141,65 @@ const CAPS: Cap[] = SCENES.flatMap((s, i) =>
   s.caps.map(([at, phrase, big, beats]) => ({ at: STARTS[i] + at, phrase, big, beats })),
 );
 
+/** In-scene sound effects: [scene frame, sound, volume?, skip?, length?]. None on the cuts. */
+const SCENE_SFX: Record<string, LocalSfx[]> = {
+  hook: [
+    [0, "swipe", 0.7, 4, 24],
+    [24, "brake", 0.9],
+    [28, "pop", 0.8],
+    [46, "reward", 0.7, 0, 36],
+  ],
+  "ate-o-final": [[84, "positive", 0.6, 0, 24]],
+  "imagem-estatica": [[58, "denied", 0.5, 0, 30]],
+  "nem-ve": [
+    [14, "swipeUp", 0.8],
+    [20, "pop", 0.6],
+    [40, "swipeUp", 0.8],
+    [66, "swipeUp", 0.8],
+  ],
+  movimento: [[6, "glassy", 0.9, 8, 40]],
+  cliente: [
+    [84, "notify", 0.8],
+    [100, "notify", 0.8],
+    [116, "notify", 0.8],
+  ],
+  "cem-a-trezentos": [
+    [64, "countStart", 0.7],
+    [100, "countEnd", 0.7],
+  ],
+  "de-graca": [
+    [30, "pop", 0.8],
+    [60, "reward", 0.7, 0, 36],
+  ],
+  "segue-comenta": [
+    [26, "confirm", 0.8, 0, 15],
+    [54, "confirm", 0.8, 0, 15],
+    [86, "confirm", 0.8, 0, 15],
+  ],
+  "dez-primeiras": Array.from({ length: 10 }, (_, i): LocalSfx => [23 + i * 5, "tick", 0.45]),
+  "trinta-reais": [
+    [8, "strike", 0.7],
+    [84, "countEnd", 0.7],
+  ],
+  agora: [
+    [30, "pop", 0.8],
+    ...Array.from({ length: 6 }, (_, i): LocalSfx => [41 + i * 3, "key", 0.4]),
+    [64, "notify", 0.8],
+    [76, "positive", 0.6, 0, 24],
+  ],
+};
+
+const ELEMENT_SFX: Sfx[] = SCENES.flatMap((s, i) =>
+  (SCENE_SFX[s.id] ?? []).map(([at, key, vol, skip, len]) => ({ at: STARTS[i] + at, file: S[key], vol, skip, len })),
+);
+
+// a soft tick under each big-word beat, unless another sound is already there
+const WORD_SFX: Sfx[] = CAPS.flatMap((c) => c.beats.map((b) => c.at + b))
+  .filter((at) => !ELEMENT_SFX.some((e) => Math.abs(e.at - at) <= 4))
+  .map((at) => ({ at, file: S.word, vol: 0.35, len: 12 }));
+
+const SFX: Sfx[] = [...ELEMENT_SFX, ...WORD_SFX];
+
 /** Caption colours follow the background and blend across each transition. */
 const colorsAt = (frame: number): CaptionColors => {
   let i = 0;
@@ -181,6 +241,7 @@ export const MotionVertical: React.FC = () => {
         );
       })}
       <CaptionTrack caps={CAPS} colorsAt={colorsAt} />
+      <SfxTrack items={SFX} />
     </AbsoluteFill>
   );
 };

@@ -33,7 +33,7 @@ export const riseStyle = (p: number, dist = 90): React.CSSProperties => ({
 export const usePop = (delay: number, dur?: number) => ease01(useSceneFrame(), delay, dur);
 
 /* ------------------------------------------------------------------ */
-/* background: flat colour + square grid + soft glow                    */
+/* background: flat colour + soft glow (no grid)                        */
 /* ------------------------------------------------------------------ */
 
 export const Background: React.FC<{
@@ -42,16 +42,8 @@ export const Background: React.FC<{
   glowSize?: number;
 }> = ({ t, glowY = 760, glowSize = 900 }) => {
   const th = tone(t);
-  const cell = 108;
   return (
     <AbsoluteFill style={{ backgroundColor: th.bg }}>
-      <AbsoluteFill
-        style={{
-          backgroundImage: `linear-gradient(${th.grid} 2px, transparent 2px), linear-gradient(90deg, ${th.grid} 2px, transparent 2px)`,
-          backgroundSize: `${cell}px ${cell}px`,
-          backgroundPosition: "-1px -1px",
-        }}
-      />
       <AbsoluteFill
         style={{
           background: `radial-gradient(circle ${glowSize / 2}px at 540px ${glowY}px, ${th.glow}, transparent 100%)`,
