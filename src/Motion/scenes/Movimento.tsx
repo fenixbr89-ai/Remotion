@@ -1,8 +1,8 @@
 import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { DirBlur, useSceneFrame } from "../camera";
-import { Background, Typed, typingEnd } from "../ui";
-import { C, SANS, tone } from "../theme";
+import { Background } from "../ui";
+import { C, SANS } from "../theme";
 
 /**
  * Scene "movimento" — rebuilt from the first 25 frames of the Cervello
@@ -20,7 +20,7 @@ import { C, SANS, tone } from "../theme";
 
 const WORD = "movimento";
 const SIZE = 400;
-const T0 = 14; // ticker start (scene frame)
+const T0 = 4; // ticker start (scene frame)
 
 // left edge of the word, frames relative to T0
 const KF_T = [0, 2, 4, 6, 8, 10, 24];
@@ -32,7 +32,6 @@ const leftAt = (t: number) =>
 export const S6Movimento: React.FC = () => {
   const f = useSceneFrame();
   const t = f - T0;
-  const th = tone("lime");
 
   const x = leftAt(t);
   const v = Math.abs(x - leftAt(t - 1));
@@ -58,26 +57,9 @@ export const S6Movimento: React.FC = () => {
     </div>
   );
 
-  const phraseEnd = typingEnd("o que vende hoje é", 0);
-
   return (
     <AbsoluteFill>
       <Background t="lime" glowY={960} glowSize={1300} />
-      <Typed
-        text="o que vende hoje é"
-        start={0}
-        color={th.phrase}
-        style={{
-          position: "absolute",
-          top: 690,
-          left: 0,
-          right: 0,
-          opacity: interpolate(f, [phraseEnd + 22, phraseEnd + 28], [1, 0.0], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          }),
-        }}
-      />
       {visible ? (
         <DirBlur id="ticker" x={blur} y={0} style={{ opacity }}>
           {/* echo top */}

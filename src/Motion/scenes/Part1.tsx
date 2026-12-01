@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate } from "remotion";
 import { useSceneFrame } from "../camera";
-import { Background, BigWords, Caption, Check, PHONE, Phone, Pill, popStyle, usePop } from "../ui";
+import { Background, Check, PHONE, Phone, Pill, popStyle, riseStyle, usePop } from "../ui";
 import { C, SANS } from "../theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -12,8 +12,9 @@ export const S1PraVoce: React.FC = () => {
   const phone = usePop(0, 18);
   const ball = interpolate(f, [8, 26], [-260, 0], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) });
   const ballBlur = Math.abs(interpolate(f, [8, 26], [1, 0], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) })) * 18;
-  const bar = interpolate(f, [10, 87], [0.05, 0.8], clamp);
-  const badge = usePop(44, 14);
+  const bar = interpolate(f, [10, 120], [0.05, 0.9], clamp);
+  const badge = usePop(58, 14);
+  const free = usePop(88, 14);
   const a = usePop(6, 14);
   const b = usePop(10, 14);
   const c = usePop(16, 14);
@@ -22,7 +23,7 @@ export const S1PraVoce: React.FC = () => {
   return (
     <AbsoluteFill>
       <Background t="dark" glowY={770} glowSize={1000} />
-      <div style={{ position: "absolute", inset: 0, ...popStyle(phone, 0.9) }}>
+      <div style={{ position: "absolute", inset: 0, ...riseStyle(phone, 260) }}>
         <Phone variant="dark">
           <div style={{ position: "absolute", left: 46, top: 120, fontFamily: SANS, color: C.white }}>
             <div style={{ fontSize: 19, fontWeight: 700, letterSpacing: "0.16em", color: "#9a9a9a", ...popStyle(a) }}>
@@ -75,34 +76,25 @@ export const S1PraVoce: React.FC = () => {
             pra você
           </Pill>
         </div>
+        {/* "free" price tag pinned to the phone's left edge */}
+        <div style={{ position: "absolute", left: PHONE.x - 110, top: PHONE.y + 600, ...popStyle(free, 0.7) }}>
+          <Pill bg={C.white} color={C.black} size={34}>
+            R$ 0,00
+          </Pill>
+        </div>
       </div>
-      <Caption t="dark" phrase="eu vou fazer um vídeo desse" big="pra *você.*" />
     </AbsoluteFill>
   );
 };
-
-/* 2 — "de graça." -------------------------------------------------- */
-export const S2DeGraca: React.FC = () => (
-  <AbsoluteFill>
-    <Background t="lime" glowY={960} glowSize={1300} />
-    <BigWords
-      text="de *graça.*"
-      start={2}
-      t="lime"
-      size={170}
-      style={{ position: "absolute", top: 860, left: 0, right: 0 }}
-    />
-  </AbsoluteFill>
-);
 
 /* 3 — "mas atenção: só pra quem assistir / até o final." ----------- */
 export const S3AteOFinal: React.FC = () => {
   const f = useSceneFrame();
   const appear = usePop(0, 16);
-  const p = interpolate(f, [8, 82], [0, 1], { ...clamp, easing: Easing.bezier(0.45, 0, 0.2, 1) });
+  const p = interpolate(f, [6, 84], [0, 1], { ...clamp, easing: Easing.bezier(0.45, 0, 0.2, 1) });
   const secs = Math.round(p * 46);
   const t = `0:${String(secs).padStart(2, "0")}`;
-  const done = usePop(82, 10);
+  const done = usePop(84, 10);
   const barW = 820;
   return (
     <AbsoluteFill>
@@ -153,7 +145,6 @@ export const S3AteOFinal: React.FC = () => {
           </Pill>
         </div>
       </div>
-      <Caption t="dark" phrase="mas atenção: só pra quem assistir" big="até o *final.*" />
     </AbsoluteFill>
   );
 };
@@ -189,7 +180,7 @@ const Post: React.FC<{ top: number }> = ({ top }) => (
 /* 4 — "sua empresa não vende porque posta / imagem estática." ------ */
 export const S4ImagemEstatica: React.FC = () => {
   const phone = usePop(0, 18);
-  const badge = usePop(26, 14);
+  const badge = usePop(58, 14);
   return (
     <AbsoluteFill>
       <Background t="light" glowY={700} glowSize={1000} />
@@ -204,7 +195,6 @@ export const S4ImagemEstatica: React.FC = () => {
           </Pill>
         </div>
       </div>
-      <Caption t="light" phrase="sua empresa não vende porque posta" big="imagem *estática.*" />
     </AbsoluteFill>
   );
 };
@@ -215,14 +205,14 @@ export const S5NemVe: React.FC = () => {
   const step = 640;
   // three quick swipes, each one an eased scroll that settles flat
   const swipe = (s: number) => interpolate(f, [s, s + 9], [0, 1], { ...clamp, easing: Easing.bezier(0.6, 0, 0.2, 1) });
-  const scroll = (swipe(24) + swipe(52) + swipe(80)) * step;
+  const scroll = (swipe(14) + swipe(40) + swipe(66)) * step;
   const speed =
-    Math.abs(swipe(24) - interpolate(f - 1, [24, 33], [0, 1], clamp)) +
-    Math.abs(swipe(52) - interpolate(f - 1, [52, 61], [0, 1], clamp)) +
-    Math.abs(swipe(80) - interpolate(f - 1, [80, 89], [0, 1], clamp));
+    Math.abs(swipe(14) - interpolate(f - 1, [14, 23], [0, 1], clamp)) +
+    Math.abs(swipe(40) - interpolate(f - 1, [40, 49], [0, 1], clamp)) +
+    Math.abs(swipe(66) - interpolate(f - 1, [66, 75], [0, 1], clamp));
   const blur = Math.min(speed * 60, 16);
-  const arrow = usePop(18, 14);
-  const pill = usePop(30, 12);
+  const arrow = usePop(10, 14);
+  const pill = usePop(20, 12);
   return (
     <AbsoluteFill>
       <Background t="light" glowY={700} glowSize={1000} />
@@ -251,7 +241,6 @@ export const S5NemVe: React.FC = () => {
           pulou
         </Pill>
       </div>
-      <Caption t="light" phrase="a pessoa passa o dedo..." big="e nem *vê.*" />
     </AbsoluteFill>
   );
 };

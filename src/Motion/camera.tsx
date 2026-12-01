@@ -75,8 +75,9 @@ export const SceneShell: React.FC<{
   dur: number;
   enter: Transition;
   exit: Transition;
+  push?: number;
   children: React.ReactNode;
-}> = ({ id, pre, dur, enter, exit, children }) => {
+}> = ({ id, pre, dur, enter, exit, push = 0.035, children }) => {
   const f = useCurrentFrame() - pre;
 
   // incoming transition window: [-len/2, len/2]
@@ -88,7 +89,7 @@ export const SceneShell: React.FC<{
     : 0;
 
   let tx = 0;
-  let scale = 1 + 0.035 * Math.min(Math.max(f / dur, 0), 1); // slow push-in
+  let scale = 1 + push * Math.min(Math.max(f / dur, 0), 1); // slow push-in
   let blurX = 0;
   const blurY = 0;
   let iso = 0;

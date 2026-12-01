@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate } from "remotion";
 import { useSceneFrame } from "../camera";
-import { Background, Caption, Check, ImageIcon, Pill, PlayIcon, Price, SendIcon, popStyle, riseStyle, usePop } from "../ui";
+import { Background, Check, ImageIcon, Pill, PlayIcon, Price, SendIcon, popStyle, riseStyle, usePop } from "../ui";
 import { C, SANS } from "../theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -11,12 +11,12 @@ const outExpo = Easing.bezier(0.16, 1, 0.3, 1);
 export const S7Cliente: React.FC = () => {
   const f = useSceneFrame();
   const left = usePop(0, 16);
-  const right = usePop(8, 16);
+  const right = usePop(40, 16);
   // the lime ball inside the competitor's video plays left→right (it's a video)
   const ball = interpolate(f % 60, [0, 30, 60], [0, 1, 0], { easing: Easing.inOut(Easing.sin) });
-  const n1 = usePop(70, 12);
-  const n2 = usePop(95, 12);
-  const n3 = usePop(120, 12);
+  const n1 = usePop(84, 12);
+  const n2 = usePop(100, 12);
+  const n3 = usePop(116, 12);
   const cardTop = 470;
   return (
     <AbsoluteFill>
@@ -127,7 +127,6 @@ export const S7Cliente: React.FC = () => {
           </Pill>
         </div>
       ))}
-      <Caption t="dark" phrase="enquanto você posta foto," big="ele leva o *cliente.*" />
     </AbsoluteFill>
   );
 };
@@ -136,8 +135,8 @@ export const S7Cliente: React.FC = () => {
 export const S8CemATrezentos: React.FC = () => {
   const f = useSceneFrame();
   const card = usePop(0, 16);
-  const a = Math.round(interpolate(f, [14, 40], [0, 100], { ...clamp, easing: outExpo }));
-  const b = Math.round(interpolate(f, [30, 62], [0, 300], { ...clamp, easing: outExpo }));
+  const a = Math.round(interpolate(f, [64, 84], [0, 100], { ...clamp, easing: outExpo }));
+  const b = Math.round(interpolate(f, [72, 100], [0, 300], { ...clamp, easing: outExpo }));
   return (
     <AbsoluteFill>
       <Background t="light" glowY={700} glowSize={1000} />
@@ -198,7 +197,6 @@ export const S8CemATrezentos: React.FC = () => {
           <span style={{ fontSize: 170, letterSpacing: "-0.06em", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{b}</span>
         </div>
       </div>
-      <Caption t="light" phrase="isso é um motion. hoje ele sai de" big="cem a *trezentos.*" />
     </AbsoluteFill>
   );
 };
@@ -207,8 +205,8 @@ export const S8CemATrezentos: React.FC = () => {
 export const S9DeGraca: React.FC = () => {
   const f = useSceneFrame();
   const card = usePop(0, 16);
-  const badge = usePop(10, 12);
-  const v = Math.round(interpolate(f, [12, 44], [89, 0], { ...clamp, easing: Easing.bezier(0.5, 0, 0.2, 1) }));
+  const badge = usePop(30, 12);
+  const v = Math.round(interpolate(f, [30, 60], [89, 0], { ...clamp, easing: Easing.bezier(0.5, 0, 0.2, 1) }));
   return (
     <AbsoluteFill>
       <Background t="dark" glowY={800} glowSize={1100} />
@@ -236,7 +234,6 @@ export const S9DeGraca: React.FC = () => {
           </Pill>
         </div>
       </div>
-      <Caption t="dark" phrase="mas o seu, eu faço" big="de *graça.*" />
     </AbsoluteFill>
   );
 };
@@ -257,9 +254,9 @@ export const S10SegueComenta: React.FC = () => {
           <span style={{ background: C.lime, padding: "0 10px", borderRadius: 8 }}>MOTION</span>
         </>
       ),
-      at: 50,
+      at: 54,
     },
-    { n: "03", sup: "eu", main: "faço o seu", at: 76 },
+    { n: "03", sup: "eu", main: "faço o seu", at: 86 },
   ];
   return (
     <AbsoluteFill>
@@ -314,7 +311,6 @@ export const S10SegueComenta: React.FC = () => {
           );
         })}
       </div>
-      <Caption t="light" phrase="é só fazer isso:" big="segue e *comenta.*" />
     </AbsoluteFill>
   );
 };
@@ -392,7 +388,6 @@ export const S11DezPrimeiras: React.FC = () => {
           );
         })}
       </div>
-      <Caption t="dark" phrase="só que vale só pras" big="*dez* primeiras." />
     </AbsoluteFill>
   );
 };
@@ -402,7 +397,7 @@ export const S12TrintaReais: React.FC = () => {
   const f = useSceneFrame();
   const card = usePop(0, 16);
   const badge = usePop(10, 12);
-  const v = Math.round(interpolate(f, [16, 46], [0, 30], { ...clamp, easing: outExpo }));
+  const v = Math.round(interpolate(f, [56, 84], [0, 30], { ...clamp, easing: outExpo }));
   // the old price gets struck through (line across the middle, not under)
   const strike = interpolate(f, [8, 22], [0, 1], { ...clamp, easing: outExpo });
   return (
@@ -449,7 +444,6 @@ export const S12TrintaReais: React.FC = () => {
           </Pill>
         </div>
       </div>
-      <Caption t="lime" phrase="acabou a vaga? relaxa:" big="só *trinta* reais." />
     </AbsoluteFill>
   );
 };
@@ -458,10 +452,10 @@ export const S12TrintaReais: React.FC = () => {
 export const S13Agora: React.FC = () => {
   const f = useSceneFrame();
   const card = usePop(0, 16);
-  const following = f >= 22;
-  const typed = "MOTION".slice(0, Math.max(0, Math.min(6, Math.floor((f - 34) / 3))));
-  const sent = usePop(58, 12);
-  const handle = usePop(70, 12);
+  const following = f >= 30;
+  const typed = "MOTION".slice(0, Math.max(0, Math.min(6, Math.floor((f - 38) / 3))));
+  const sent = usePop(64, 12);
+  const handle = usePop(76, 12);
   const caretOn = Math.floor(f / 8) % 2 === 0;
   return (
     <AbsoluteFill>
@@ -541,7 +535,7 @@ export const S13Agora: React.FC = () => {
               fontWeight: 700,
             }}
           >
-            {f < 58 ? typed : ""}
+            {f < 64 ? typed : ""}
             <span style={{ width: 3, height: 38, background: C.lime, marginLeft: 3, opacity: caretOn ? 1 : 0 }} />
           </div>
           <div
@@ -559,7 +553,6 @@ export const S13Agora: React.FC = () => {
           </div>
         </div>
       </div>
-      <Caption t="lime" phrase="corre:" big={"segue e comenta\n*agora.*"} stagger={4} />
       <div style={{ position: "absolute", top: 1712, left: 0, right: 0, display: "flex", justifyContent: "center", ...popStyle(handle, 0.7) }}>
         <Pill bg={C.black} color={C.white} size={30}>
           @kayke.hs
