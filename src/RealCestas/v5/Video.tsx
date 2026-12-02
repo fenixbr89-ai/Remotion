@@ -7,18 +7,18 @@ import { fonts } from "../theme";
 // Estrutura do vídeo da farmácia (referência) com acabamento "estilo Apple":
 // fundo claro, tipografia preta grande, laranja só como destaque, iPhone em proporção real, movimentos lentos.
 
-const INK = "#1d1d1f";
-const GREY = "#6e6e73";
-const OR = "#F26A2B";
-const RED = "#b3121f";
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const eOut = Easing.bezier(0.22, 1, 0.36, 1);
-const eInOut = Easing.bezier(0.65, 0, 0.35, 1);
-const eIn = Easing.bezier(0.55, 0, 0.75, 0);
-const lin = (f: number, a: number, b: number, x: number, y: number, e = eOut) => interpolate(f, [a, b], [x, y], { ...clamp, easing: e });
+export const INK = "#1d1d1f";
+export const GREY = "#6e6e73";
+export const OR = "#F26A2B";
+export const RED = "#b3121f";
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const eOut = Easing.bezier(0.22, 1, 0.36, 1);
+export const eInOut = Easing.bezier(0.65, 0, 0.35, 1);
+export const eIn = Easing.bezier(0.55, 0, 0.75, 0);
+export const lin = (f: number, a: number, b: number, x: number, y: number, e = eOut) => interpolate(f, [a, b], [x, y], { ...clamp, easing: e });
 
 /** Aparece do desfoque, subindo de leve; sai desfocando. */
-const soft = (f: number, at: number, out?: number, dur = 18, rise = 40): React.CSSProperties => {
+export const soft = (f: number, at: number, out?: number, dur = 18, rise = 40): React.CSSProperties => {
   const o = out === undefined ? 0 : lin(f, out, out + 12, 0, 1, eIn);
   const b = lin(f, at, at + dur, 18, 0) + o * 18;
   return {
@@ -29,7 +29,7 @@ const soft = (f: number, at: number, out?: number, dur = 18, rise = 40): React.C
 };
 
 /** Título estilo Apple: palavra por palavra, subindo do desfoque. *x* = laranja, _x_ = vermelho. */
-const Head: React.FC<{ text: string; at: number; out?: number; size: number; top: number; color?: string; weight?: number }> = ({
+export const Head: React.FC<{ text: string; at: number; out?: number; size: number; top: number; color?: string; weight?: number }> = ({
   text,
   at,
   out,
@@ -86,10 +86,10 @@ const Head: React.FC<{ text: string; at: number; out?: number; size: number; top
   );
 };
 
-const Win: React.FC<{ f: number; a: number; b: number; children: React.ReactNode }> = ({ f, a, b, children }) =>
+export const Win: React.FC<{ f: number; a: number; b: number; children: React.ReactNode }> = ({ f, a, b, children }) =>
   f >= a - 2 && f <= b + 14 ? <>{children}</> : null;
 
-const Floor: React.FC<{ y: number; w: number; o?: number }> = ({ y, w, o = 1 }) => (
+export const Floor: React.FC<{ y: number; w: number; o?: number }> = ({ y, w, o = 1 }) => (
   <div style={{ position: "absolute", left: 540 - w / 2, top: y, width: w, height: 70, borderRadius: "50%", background: "radial-gradient(closest-side,rgba(0,0,0,.18),rgba(0,0,0,0))", opacity: o }} />
 );
 
