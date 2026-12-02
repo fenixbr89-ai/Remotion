@@ -79,7 +79,7 @@ const Obj: React.FC<{ src: string; keys: K[]; shadow?: boolean; aspect: number }
   const ry = g(5);
   const bl = g(6);
   return (
-    <div style={{ position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h, opacity: op, transform: `perspective(1800px) rotateY(${ry + Math.sin(f / 45) * 6}deg) rotateX(${Math.cos(f / 60) * 3}deg)` }}>
+    <div style={{ position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h, opacity: op, transform: `perspective(1800px) rotateY(${ry}deg)` }}>
       <Img src={staticFile(src)} style={{ width: "100%", height: "100%", filter: `${shadow ? SHADOW : ""}${bl > 0.2 ? ` blur(${bl}px)` : ""}` || undefined }} />
     </div>
   );
@@ -256,9 +256,9 @@ export const RealCestasV8: React.FC = () => {
 
         {/* ---------- 2. família → colaboradores (a caixa gira e vira a outra) ---------- */}
         <Cap top={300} out={160} lines={[{ t: "a sua", size: 54, weight: 500, color: "#fff", at: 128 }, { t: "*família*", size: 132, color: "#fff", accent: CREAM, at: 134 }]} />
-        <Obj src="img/mock_verde.png" aspect={A.verde} keys={[[118, 560, 1090, 380, 0, 0, 10], [140, 540, 1080, 620, 1, 0, 0], [160, 540, 1080, 640, 1, 0], [170, 540, 1080, 640, 1, 90], [171, 540, 1080, 640, 0, 90]]} />
+        <Obj src="img/mock_verde.png" aspect={A.verde} keys={[[118, 560, 1090, 380, 0, 0, 10], [140, 540, 1080, 620, 1, 0, 0], [158, 540, 1080, 640, 1, 0], [178, 540, 1160, 1500, 0, 0, 18]]} />
         <Cap top={300} out={198} lines={[{ t: "seus", size: 54, weight: 500, color: "#fff", at: 168 }, { t: "*colaboradores*", size: 118, color: "#fff", accent: CREAM, at: 172 }]} />
-        <Obj src="img/mock_vermelha.png" aspect={A.verm} keys={[[169, 540, 1080, 640, 0, -90], [170, 540, 1080, 640, 1, -90], [180, 540, 1080, 640, 1, 0], [198, 540, 1080, 660, 1, 0], [218, 540, 1060, 980, 0, 0, 8]]} />
+        <Obj src="img/mock_vermelha.png" aspect={A.verm} keys={[[160, 540, 1050, 300, 0, 0, 10], [180, 540, 1080, 640, 1, 0, 0], [198, 540, 1080, 660, 1, 0], [218, 540, 1060, 980, 0, 0, 8]]} />
         <Floor y={1360} w={680} o={ip(f, [128, 140, 200, 214], [0, 1, 1, 0])} />
 
         {/* ---------- 3. clientes (a caixa cresce e vira o baú) ---------- */}
