@@ -120,43 +120,65 @@ const ZONES = [
   [780, 900, 1760, 1890],
 ];
 const COLORS = ["#b3121f", "#d9ae5b", "#b3121f", "#d9ae5b", "#ffffff"];
-const ballsFor = (scene: number) => {
-  const n = 4 + Math.floor(random(`n${scene}`) * 2);
-  const zones = [...ZONES].sort((p, q) => random(`z${scene}${p[0]}${p[2]}`) - random(`z${scene}${q[0]}${q[2]}`)).slice(0, n);
-  return zones.map((z, i) => ({
+const NB = 5; // as mesmas 5 bolas o vídeo todo; a cada cena elas viajam até novas posições
+const target = (scene: number, i: number) => {
+  const order = ZONES.map((_, k) => k).sort((p, q) => random(`z${scene}-${p}`) - random(`z${scene}-${q}`));
+  const z = ZONES[order[i]];
+  return {
     x: z[0] + random(`x${scene}${i}`) * (z[1] - z[0]),
     y: z[2] + random(`y${scene}${i}`) * (z[3] - z[2]),
     r: 22 + random(`r${scene}${i}`) * 26,
-    c: COLORS[Math.floor(random(`c${scene}${i}`) * COLORS.length)],
     b: 4 + random(`b${scene}${i}`) * 6,
-  }));
+  };
 };
-const Ornaments: React.FC<{ f: number }> = ({ f }) => (
-  <AbsoluteFill style={{ pointerEvents: "none" }}>
-    {SCENE_CUTS.slice(0, -1).map((a0, si) => {
-      const b0 = SCENE_CUTS[si + 1];
-      const v = interpolate(f, [a0 - 6, a0 + 10, b0 - 6, b0 + 10], [si === 0 ? 1 : 0, 1, 1, si === SCENE_CUTS.length - 2 ? 1 : 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-      if (v <= 0.01) return null;
-      return ballsFor(si).map((o, i) => (
-        <div key={`${si}-${i}`} style={{ position: "absolute", left: o.x - o.r, top: o.y - o.r * 1.25, filter: `blur(${o.b}px)`, opacity: 0.8 * v }}>
-          <svg width={o.r * 2} height={o.r * 2.3} viewBox="0 0 200 230">
-            <defs>
-              <radialGradient id={`orn${si}-${i}`} cx="35%" cy="40%" r="70%">
-                <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
-                <stop offset="0.18" stopColor={o.c} />
-                <stop offset="1" stopColor="#000" stopOpacity="0.5" />
-              </radialGradient>
-            </defs>
-            <rect x="82" y="2" width="36" height="26" rx="5" fill="#c9a04a" />
-            <circle cx="100" cy="130" r="98" fill={o.c} />
-            <circle cx="100" cy="130" r="98" fill={`url(#orn${si}-${i})`} />
-          </svg>
-        </div>
-      ));
-    })}
-  </AbsoluteFill>
-);
-
+const Ornaments: React.FC<{ f: number }> = ({ f }) => {
+  // em que cena estamos e quanto da passagem para a próxima já aconteceu
+  let si = 0;
+  while (si < SCENE_CUTS.length - 2 && f >= SCENE_CUTS[si + 1]) si++;
+  const next = Math.min(si + 1, SCENE_CUTS.length - 2);
+  const cut = SCENE_CUTS[si + 1];
+  const t = interpolate(f, [cut - 14, cut + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.65, 0, 0.35, 1) });
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {new Array(NB).fill(0).map((_, i) => {
+        const A0 = target(si, i);
+        const B0 = target(next, i);
+        const x = A0.x + (B0.x - A0.x) * t + Math.sin(f / 40 + i * 1.7) * 10;
+        const y = A0.y + (B0.y - A0.y) * t + Math.cos(f / 55 + i) * 12;
+        const r = A0.r + (B0.r - A0.r) * t;
+        const bl = A0.b + (B0.b - A0.b) * t + Math.sin(t * Math.PI) * 6; // desfoca um pouco enquanto viaja
+        const c = COLORS[i % COLORS.length];
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: x - r,
+              top: y - r * 1.25,
+              filter: `blur(${bl}px)`,
+              opacity: 0.8,
+              rotate: `${Math.sin(f / 30 + i * 2) * 8}deg`,
+              transformOrigin: "50% 0%",
+            }}
+          >
+            <svg width={r * 2} height={r * 2.3} viewBox="0 0 200 230">
+              <defs>
+                <radialGradient id={`orn${i}`} cx="35%" cy="40%" r="70%">
+                  <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
+                  <stop offset="0.18" stopColor={c} />
+                  <stop offset="1" stopColor="#000" stopOpacity="0.5" />
+                </radialGradient>
+              </defs>
+              <rect x="82" y="2" width="36" height="26" rx="5" fill="#c9a04a" />
+              <circle cx="100" cy="130" r="98" fill={c} />
+              <circle cx="100" cy="130" r="98" fill={`url(#orn${i})`} />
+            </svg>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
 
 /** Família → colaboradores → clientes: as caixas giram num círculo em 3D;
  * a próxima entra pelo lado, vindo de trás, enquanto a atual sai pelo outro lado. */
