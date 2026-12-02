@@ -14,26 +14,10 @@ const ORANGE_KEYS: [number, number][] = [
   [0, 0], [112, 0], [124, 1], [228, 1], [240, 0], [298, 0], [310, 1], [414, 1], [426, 0], [498, 0], [510, 1], [598, 1], [610, 0], [800, 0], [812, 1],
 ];
 
-const Card: React.FC<{ src: string; w: number; h: number; style?: React.CSSProperties; cover?: boolean }> = ({ src, w, h, style, cover = true }) => (
-  <div
-    style={{
-      width: w,
-      height: h,
-      borderRadius: 44,
-      overflow: "hidden",
-      background: "#fff",
-      boxShadow: "0 40px 70px -30px rgba(0,0,0,.28)",
-      flex: "none",
-      padding: cover ? 0 : 50,
-      ...style,
-    }}
-  >
-    <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: cover ? "cover" : "contain", objectPosition: "50% 66%" }} />
-  </div>
-);
 
-const NATAL = ["01alegria", "02amor", "03amizade", "04uniao", "05paz", "06esperanca", "07bondade", "08harmonia", "09gentileza", "10lealdade", "11vida", "12fraternidade", "13felicidade", "14requinte"];
 const BAU = ["15luxo", "16premium", "17prestigio", "18extravaganza"];
+const BAU_NOMES = ["Luxo", "Premium", "Prestígio", "Extravaganza"];
+const NOMES = ["Alegria", "Amor", "Amizade", "União", "Paz", "Esperança", "Bondade", "Harmonia", "Gentileza", "Lealdade", "Vida", "Fraternidade", "Felicidade", "Requinte"];
 
 const Bubble: React.FC<{ f: number; at: number; me?: boolean; children: React.ReactNode }> = ({ f, at, me, children }) => (
   <div
@@ -63,7 +47,6 @@ export const RealCestasV6: React.FC = () => {
   const f = useCurrentFrame();
   const active = interpolate(f, [120, 130, 152, 164, 192, 204], [0, 0, 0, 1, 1, 2], { ...clamp, easing: eInOut });
   const draw = lin(f, 540, 562, 0, 1, eInOut);
-  const strip = lin(f, 312, 410, 0, 1, Easing.bezier(0.33, 0, 0.25, 1));
 
   const orange = interpolate(f, ORANGE_KEYS.map((k) => k[0]), ORANGE_KEYS.map((k) => k[1]), { ...clamp, easing: eInOut });
   return (
@@ -85,16 +68,27 @@ export const RealCestasV6: React.FC = () => {
         <Head text="Seus _colaboradores._" at={154} out={186} size={100} top={280} color="#fff" accent={CREAM} accent2={CREAM} />
         <Head text="E os seus _clientes._" at={194} out={222} size={104} top={280} color="#fff" accent={CREAM} accent2={CREAM} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 620, height: 900, ...soft(f, 118, 222, 20, 80) }}>
-          {[
-            { src: "img/mock_verde.png", cover: false },
-            { src: "img/mock_vermelha.png", cover: false },
-            { src: "img/shot_18extravaganza.jpg", cover: true },
-          ].map((p, i) => {
+          {["img/mock_verde.png", "img/mock_vermelha.png", "img/18extravaganza.png"].map((src, i) => {
             const d = i - active;
             const ad = Math.min(1, Math.abs(d));
             return (
-              <div key={p.src} style={{ position: "absolute", left: 540 - 300 + d * 640, top: 0, scale: 1 - ad * 0.14, opacity: 1 - ad * 0.55, filter: ad > 0.05 ? `blur(${ad * 4}px)` : undefined }}>
-                <Card src={p.src} w={600} h={760} cover={p.cover} />
+              <div
+                key={src}
+                style={{
+                  position: "absolute",
+                  left: 540 - 380 + d * 760,
+                  top: 0,
+                  width: 760,
+                  height: 800,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  scale: 1 - ad * 0.25,
+                  opacity: 1 - ad * 0.6,
+                  filter: `drop-shadow(0 40px 40px rgba(90,30,0,.35))${ad > 0.05 ? ` blur(${ad * 6}px)` : ""}`,
+                }}
+              >
+                <Img src={staticFile(src)} style={{ maxWidth: i === 2 ? 760 : 600, maxHeight: 760, objectFit: "contain", scale: i === 2 ? 1.3 : 1 }} />
               </div>
             );
           })}
@@ -115,60 +109,69 @@ export const RealCestasV6: React.FC = () => {
       <Win f={f} a={304} b={420}>
         <Head text={"*14* cestas de Natal"} at={308} out={372} size={104} top={250} color="#fff" accent={CREAM} accent2={CREAM} />
         <Head text={"e *4* cestas baú."} at={376} out={412} size={110} top={250} color="#fff" accent={CREAM} accent2={CREAM} />
-        {/* faixa com as 14 cestas, passando */}
-        <div style={{ position: "absolute", top: 560, left: 0, display: "flex", gap: 40, translate: `${540 - 260 - strip * (13 * 560)}px 0px`, ...soft(f, 306, 370, 18, 60) }}>
-          {NATAL.map((n) => (
-            <Card key={n} src={`img/shot_${n}.jpg`} w={520} h={720} />
-          ))}
+        {/* as cestas de Natal: mockups + os nomes passando */}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", justifyContent: "center", ...soft(f, 310, 370, 24, 100) }}>
+          <Img src={staticFile("img/mock_tres.png")} style={{ width: 940, filter: "drop-shadow(0 40px 40px rgba(90,30,0,.35))", scale: lin(f, 310, 372, 0.96, 1.03, Easing.linear) }} />
         </div>
-        {/* as 4 cestas baú lado a lado */}
-        <div style={{ position: "absolute", top: 520, left: 0, right: 0, display: "grid", gridTemplateColumns: "repeat(2, 460px)", gap: 40, justifyContent: "center" }}>
-          {BAU.map((n, i) => (
-            <div key={n} style={soft(f, 378 + i * 4, 412, 18, 60)}>
-              <Card src={`img/shot_${n}.jpg`} w={460} h={560} />
-            </div>
-          ))}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 1260, height: 110, overflow: "hidden", textAlign: "center", ...soft(f, 320, 370, 14, 20) }}>
+          {NOMES.map((n, i) => {
+            const t = lin(f, 324, 368, 0, NOMES.length - 1, Easing.linear);
+            const d = i - t;
+            return (
+              <div
+                key={n}
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  right: 0,
+                  top: 10 + d * 110,
+                  fontFamily: fonts.inter,
+                  fontWeight: 600,
+                  fontSize: 72,
+                  letterSpacing: "-0.04em",
+                  color: "#fff",
+                  opacity: Math.max(0, 1 - Math.abs(d) * 1.2),
+                }}
+              >
+                Cesta {n}
+              </div>
+            );
+          })}
         </div>
+        {/* as 4 cestas baú, uma de cada vez, com o nome */}
+        {BAU.map((n, i) => {
+          const at = 378 + i * 9;
+          const vis = interpolate(f, [at - 1, at + 4, at + 9, at + 13], [0, 1, 1, i === 3 ? 1 : 0], clamp) * lin(f, 410, 420, 1, 0, Easing.linear);
+          return (
+            <React.Fragment key={n}>
+              <div style={{ position: "absolute", left: 0, right: 0, top: 560, display: "flex", justifyContent: "center", opacity: vis, translate: `${(1 - lin(f, at, at + 8, 0, 1)) * 120}px 0px` }}>
+                <Img src={staticFile(`img/${n}.png`)} style={{ width: 960, filter: "drop-shadow(0 40px 40px rgba(90,30,0,.35))" }} />
+              </div>
+              <div style={{ position: "absolute", left: 0, right: 0, top: 1280, textAlign: "center", opacity: vis, fontFamily: fonts.inter, fontWeight: 600, fontSize: 72, letterSpacing: "-0.04em", color: "#fff" }}>
+                Baú {BAU_NOMES[i]}
+              </div>
+            </React.Fragment>
+          );
+        })}
       </Win>
 
       {/* 3b — com produtos selecionados e as marcas que todo mundo ama */}
       <Win f={f} a={420} b={502}>
         <Head text={"Produtos selecionados"} at={424} out={494} size={92} top={250} />
         <Head text={"e as marcas que todo mundo *ama.*"} at={436} out={494} size={58} top={370} weight={600} color={GREY} />
-        <div style={{ position: "absolute", left: 90, top: 560, width: 900, height: 1100, borderRadius: 56, overflow: "hidden", boxShadow: "0 50px 90px -40px rgba(0,0,0,.35)", ...soft(f, 424, 494, 22, 80) }}>
-          <Img
-            src={staticFile("img/shot_16premium.jpg")}
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 62%", scale: lin(f, 424, 502, 1.0, 1.18, Easing.linear) }}
-          />
+        <Floor y={1330} w={960} o={lin(f, 424, 450, 0, 1) * lin(f, 492, 502, 1, 0)} />
+        <div style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", justifyContent: "center", ...soft(f, 424, 494, 22, 80) }}>
+          <Img src={staticFile("img/16premium.png")} style={{ width: 1000, scale: lin(f, 424, 502, 1.0, 1.1, Easing.linear) }} />
         </div>
       </Win>
 
       {/* 4 — Aqui, você faz seu pedido em poucos minutos, direto pelo WhatsApp */}
       <Win f={f} a={504} b={602}>
-        <div
-          style={{
-            position: "absolute",
-            top: 1180,
-            left: lin(f, 504, 602, 160, -1100, Easing.linear),
-            fontFamily: fonts.inter,
-            fontWeight: 800,
-            fontSize: 420,
-            letterSpacing: "-0.06em",
-            color: "rgba(255,255,255,.2)",
-            filter: "blur(10px)",
-            whiteSpace: "nowrap",
-            opacity: lin(f, 506, 524, 0, 1) * lin(f, 590, 602, 1, 0),
-          }}
-        >
-          poucos minutos
-        </div>
         <Head text={"Aqui, você faz\nseu pedido em"} at={508} out={592} size={96} top={560} color="#fff" accent={CREAM} accent2={CREAM} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 800, display: "flex", justifyContent: "center" }}>
           <div style={{ position: "relative", ...soft(f, 530, 592, 14, 30) }}>
-            <svg viewBox="0 0 700 150" width={700} height={150} style={{ position: "absolute", left: -10, top: -6, overflow: "visible" }}>
-              <rect x="4" y="4" width="692" height="142" rx="71" fill="none" stroke="#fff" strokeWidth={6} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
-            </svg>
-            <div style={{ fontFamily: fonts.inter, fontWeight: 700, fontSize: 96, letterSpacing: "-0.045em", color: "#fff", padding: "4px 50px 24px" }}>poucos minutos</div>
+            <div style={{ position: "absolute", inset: 0, border: "6px solid #fff", borderRadius: 999, clipPath: `inset(0 ${(1 - draw) * 100}% 0 0)` }} />
+            <div style={{ fontFamily: fonts.inter, fontWeight: 700, fontSize: 96, letterSpacing: "-0.045em", color: "#fff", padding: "6px 60px 26px 56px", whiteSpace: "nowrap" }}>poucos minutos</div>
           </div>
         </div>
         <Head text={"direto pelo WhatsApp."} at={566} out={592} size={64} top={1010} weight={600} color={SOFTW} />
