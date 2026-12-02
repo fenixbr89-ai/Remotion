@@ -53,42 +53,29 @@ const Cap: React.FC<{ lines: L[]; top: number; out?: number }> = ({ lines, top, 
       }}
     >
       {(() => {
-        // linhas digitadas em sequência: cada linha começa quando a anterior terminou
-        const parsed = lines.map((l) => {
-          const chars: { c: string; hi: boolean }[] = [];
-          l.t.split(/(\*[^*]+\*)/).forEach((part) => {
-            const hi = part.startsWith("*");
-            for (const c of part.replace(/\*/g, "")) chars.push({ c, hi });
-          });
-          return chars;
-        });
-        const total = parsed.reduce((a, c) => a + c.length, 0);
-        const speed = out === undefined ? 1.6 : Math.min(1.6, Math.max(0.5, (out - lines[0].at - 12) / total));
-        let cursorT = lines[0].at;
-        const starts = lines.map((l, i) => {
-          const st = Math.max(l.at, cursorT);
-          cursorT = st + parsed[i].length * speed + 2;
-          return st;
-        });
+        // palavra por palavra: cada palavra desliza de lado para dentro de uma "janela", revelando o texto
+        let t = lines[0].at;
+        const totalWords = lines.reduce((n, l) => n + l.t.split(" ").length, 0);
+        const step = out === undefined ? 6 : Math.min(6, Math.max(2.5, (out - lines[0].at - 16) / totalWords));
         return lines.map((l, li) => {
-        // máquina de escrever: letra por letra, com cursor piscando enquanto digita
-        const chars = parsed[li];
-        const typed = Math.floor((f - starts[li]) / speed);
-        const typing = typed >= 0 && typed < chars.length;
-        const cursorOn = typing || (typed >= chars.length && li === lines.length - 1 && Math.floor(f / 8) % 2 === 0 && (out === undefined || f < out));
-        return (
-          <div key={li} style={{ fontSize: l.size, fontWeight: l.weight ?? 700, letterSpacing: l.size > 70 ? "-0.045em" : "-0.02em", lineHeight: 1.12, color: l.color, whiteSpace: "pre" }}>
-            {chars.map((ch, ci) => (
-              <span key={ci} style={{ opacity: ci < typed ? 1 : 0, color: ch.hi ? l.accent ?? OR : undefined, position: "relative" }}>
-                {ch.c}
-                {cursorOn && ci === Math.min(typed, chars.length) - 1 ? (
-                  <span style={{ position: "absolute", left: "100%", top: "8%", width: Math.max(3, l.size * 0.06), height: "84%", marginLeft: 2, background: ch.hi ? l.accent ?? OR : l.color, opacity: 1 }} />
-                ) : null}
-              </span>
-            ))}
-          </div>
-        );
-      });
+          const words = l.t.split(" ");
+          t = Math.max(l.at, t);
+          return (
+            <div key={li} style={{ fontSize: l.size, fontWeight: l.weight ?? 700, letterSpacing: l.size > 70 ? "-0.045em" : "-0.02em", lineHeight: 1.12, color: l.color, whiteSpace: "nowrap" }}>
+              {words.map((w, wi) => {
+                const st = t;
+                t += step;
+                const v = interpolate(f, [st, st + 14], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) });
+                const hi = w.startsWith("*");
+                return (
+                  <span key={wi} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", marginRight: "0.24em", paddingBottom: "0.08em" }}>
+                    <span style={{ display: "inline-block", translate: `${(v - 1) * 105}% 0px`, color: hi ? l.accent ?? OR : undefined }}>{w.replace(/\*/g, "")}</span>
+                  </span>
+                );
+              })}
+            </div>
+          );
+        });
       })()}
     </div>
   );
@@ -247,7 +234,9 @@ const Stack: React.FC<{ f: number }> = ({ f }) => {
   return (
     <>
       {STACK.map((b) => {
-        const drop = interpolate(f, [b.at, b.at + 20], [0, 1], { ...clamp, easing: Easing.bounce });
+        const drop = interpolate(f, [b.at, b.at + 22], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) });
+        const fromX = b.x < 500 ? -700 : b.x > 600 ? 700 : 0;
+        const fromY = fromX === 0 ? 420 : 0;
         const out = ip(f, [792, 814], [0, 1]);
         const h = b.w * b.aspect;
         return (
@@ -255,12 +244,12 @@ const Stack: React.FC<{ f: number }> = ({ f }) => {
             key={b.src}
             style={{
               position: "absolute",
-              left: b.x - b.w / 2,
-              top: b.y - h / 2 - (1 - drop) * 320 + out * 260,
+              left: b.x - b.w / 2 + (1 - drop) * fromX,
+              top: b.y - h / 2 + (1 - drop) * fromY + out * 260,
               width: b.w,
               height: h,
               opacity: interpolate(f, [b.at, b.at + 8], [0, 1], clamp) * (1 - out),
-              rotate: `${(1 - drop) * (b.x < 540 ? -10 : 10)}deg`,
+              rotate: `${(1 - drop) * (fromX < 0 ? -6 : fromX > 0 ? 6 : 0)}deg`,
               filter: `${SHADOW}${out > 0.01 || drop < 0.6 ? ` blur(${out * 12 + Math.max(0, 0.6 - drop) * 14}px)` : ""}`,
             }}
           >
