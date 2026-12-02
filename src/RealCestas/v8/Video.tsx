@@ -52,33 +52,44 @@ const Cap: React.FC<{ lines: L[]; top: number; out?: number }> = ({ lines, top, 
         scale: 1 + o * 0.04,
       }}
     >
-      {lines.map((l, li) => {
-        const words = l.t.split(" ");
+      {(() => {
+        // linhas digitadas em sequência: cada linha começa quando a anterior terminou
+        const parsed = lines.map((l) => {
+          const chars: { c: string; hi: boolean }[] = [];
+          l.t.split(/(\*[^*]+\*)/).forEach((part) => {
+            const hi = part.startsWith("*");
+            for (const c of part.replace(/\*/g, "")) chars.push({ c, hi });
+          });
+          return chars;
+        });
+        const total = parsed.reduce((a, c) => a + c.length, 0);
+        const speed = out === undefined ? 1.6 : Math.min(1.6, Math.max(0.5, (out - lines[0].at - 12) / total));
+        let cursorT = lines[0].at;
+        const starts = lines.map((l, i) => {
+          const st = Math.max(l.at, cursorT);
+          cursorT = st + parsed[i].length * speed + 2;
+          return st;
+        });
+        return lines.map((l, li) => {
+        // máquina de escrever: letra por letra, com cursor piscando enquanto digita
+        const chars = parsed[li];
+        const typed = Math.floor((f - starts[li]) / speed);
+        const typing = typed >= 0 && typed < chars.length;
+        const cursorOn = typing || (typed >= chars.length && li === lines.length - 1 && Math.floor(f / 8) % 2 === 0 && (out === undefined || f < out));
         return (
-          <div key={li} style={{ fontSize: l.size, fontWeight: l.weight ?? 700, letterSpacing: l.size > 70 ? "-0.045em" : "-0.02em", lineHeight: 1.12, color: l.color, whiteSpace: "nowrap" }}>
-            {words.map((w, wi) => {
-              const step = out === undefined ? 9 : Math.min(9, Math.max(3, (out - l.at - 14) / words.length));
-              const s = l.at + wi * step;
-              const v = ip(f, [s, s + 12], [0, 1]);
-              const hi = w.startsWith("*");
-              return (
-                <span
-                  key={wi}
-                  style={{
-                    display: "inline-block",
-                    marginRight: "0.24em",
-                    color: hi ? l.accent ?? OR : undefined,
-                    // palavra por palavra, revelada da esquerda para a direita
-                    clipPath: `inset(-20% ${(1 - v) * 100}% -20% -2%)`,
-                  }}
-                >
-                  {w.replace(/\*/g, "")}
-                </span>
-              );
-            })}
+          <div key={li} style={{ fontSize: l.size, fontWeight: l.weight ?? 700, letterSpacing: l.size > 70 ? "-0.045em" : "-0.02em", lineHeight: 1.12, color: l.color, whiteSpace: "pre" }}>
+            {chars.map((ch, ci) => (
+              <span key={ci} style={{ opacity: ci < typed ? 1 : 0, color: ch.hi ? l.accent ?? OR : undefined, position: "relative" }}>
+                {ch.c}
+                {cursorOn && ci === Math.min(typed, chars.length) - 1 ? (
+                  <span style={{ position: "absolute", left: "100%", top: "8%", width: Math.max(3, l.size * 0.06), height: "84%", marginLeft: 2, background: ch.hi ? l.accent ?? OR : l.color, opacity: 1 }} />
+                ) : null}
+              </span>
+            ))}
           </div>
         );
-      })}
+      });
+      })()}
     </div>
   );
 };
@@ -166,7 +177,7 @@ const ORBIT = [
   { src: "img/18extravaganza.png", w: 980, aspect: 826 / 1258 },
 ];
 const Orbit: React.FC<{ f: number }> = ({ f }) => {
-  if (f < 116 || f >= 237) return null;
+  if (f < 116 || f >= 228) return null;
   const rot = ip(f, [118, 150, 192, 198, 226], [0, 0, 120, 120, 240]);
   const speed = Math.abs(rot - ip(f - 1, [118, 150, 192, 198, 226], [0, 0, 120, 120, 240]));
   const on = ip(f, [118, 140], [0, 1]);
@@ -370,7 +381,7 @@ export const RealCestasV8: React.FC = () => {
         {/* ---------- 3. clientes (a caixa cresce e vira o baú) ---------- */}
         <Cap top={300} out={238} lines={[{ t: "e os seus", size: 54, weight: 500, color: GREY, at: 210 }, { t: "*clientes*", size: 132, color: INK, accent: RED, at: 216 }]} />
         {/* o baú encolhe até virar o símbolo da logo */}
-        <Obj src="img/18extravaganza.png" aspect={A.bau} keys={[[236, 540, 1070, 980, 0], [237, 540, 1070, 980, 1], [240, 540, 1066, 980, 1], [258, 186, 880, 170, 0, 0, 4]]} />
+        <Obj src="img/18extravaganza.png" aspect={A.bau} keys={[[226, 540, 1070, 980, 0], [227, 540, 1070, 980, 1], [240, 540, 1066, 980, 1], [258, 186, 880, 170, 0, 0, 4]]} />
         <Floor y={1330} w={940} o={ip(f, [210, 222, 236, 250], [0, 1, 1, 0])} />
 
         {/* ---------- 4. Conheça a Real Cestas → mergulho no símbolo ---------- */}
@@ -441,9 +452,9 @@ export const RealCestasV8: React.FC = () => {
         <div
           style={{
             position: "absolute",
-            left: ip(f, [588, 612], [190, 180]),
+            left: ip(f, [588, 612], [130, 180]),
             top: ip(f, [588, 612], [740, 700]),
-            width: ip(f, [588, 612], [700, 720]),
+            width: ip(f, [588, 612], [820, 720]),
             height: ip(f, [588, 612], [150, 210]),
             borderRadius: ip(f, [588, 612], [75, 40]),
             background: `rgba(220,248,198,${m})`,
