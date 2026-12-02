@@ -1,128 +1,165 @@
 import React from "react";
-import { Easing, interpolate, useCurrentFrame } from "remotion";
-import { Glass, LightBg, Title, enter, pop } from "../components";
-import { colors } from "../theme";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { LightBg } from "../components";
+import { Echo, Words, clamp, easeOut } from "../motion";
+import { colors, fonts } from "../theme";
 
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const inOut = (
+  frame: number,
+  a: number,
+  b: number,
+  from: [number, number],
+  to: [number, number],
+  dur = 14,
+): React.CSSProperties => {
+  const x = interpolate(frame, [a, a + dur, b, b + 10], [from[0], 0, 0, to[0]], {
+    ...clamp,
+    easing: easeOut,
+  });
+  const y = interpolate(frame, [a, a + dur, b, b + 10], [from[1], 0, 0, to[1]], {
+    ...clamp,
+    easing: easeOut,
+  });
+  const blur = interpolate(frame, [a, a + dur * 0.7, b, b + 10], [14, 0, 0, 16], clamp);
+  return {
+    translate: `${x}px ${y}px`,
+    filter: blur > 0.1 ? `blur(${blur}px)` : undefined,
+    opacity: interpolate(frame, [a, a + 5, b + 6, b + 10], [0, 1, 1, 0], clamp),
+  };
+};
 
-// 01 — "Neste Natal"
-export const NesteNatal: React.FC = () => {
-  const frame = useCurrentFrame();
-  const ghost = (i: number, top: number) => (
-    <Title
-      key={i}
+const GlassCard: React.FC<{
+  src: string;
+  style: React.CSSProperties;
+  cover?: boolean;
+  fill?: number; // 0..1 — preenche o cartão de laranja (transição)
+}> = ({ src, style, cover, fill = 0 }) => (
+  <div
+    style={{
+      position: "absolute",
+      borderRadius: 34,
+      background: "linear-gradient(160deg,#fff 0%,#fbeee4 100%)",
+      border: "5px solid #f59a6e",
+      boxShadow: "inset 0 0 0 2px #fff,0 30px 60px rgba(140,50,10,.22)",
+      padding: cover ? 14 : 30,
+      overflow: "hidden",
+      ...style,
+    }}
+  >
+    <Img
+      src={staticFile(src)}
       style={{
-        top,
-        fontSize: 70,
-        color: "rgba(140,50,10,.16)",
-        filter: "blur(1.5px)",
-        opacity: interpolate(frame, [i * 3, i * 3 + 12], [0, 1], clamp),
-        translate: `0px ${interpolate(frame, [0, 63], [30, -30])}px`,
+        width: "100%",
+        height: "100%",
+        objectFit: cover ? "cover" : "contain",
+        objectPosition: "50% 60%",
+        borderRadius: cover ? 22 : 0,
       }}
-    >
-      Neste Natal
-    </Title>
-  );
-  return (
-    <LightBg>
-      {[640, 720, 800].map((t, i) => ghost(i, t))}
-      {[1090, 1170].map((t, i) => ghost(i + 3, t))}
-      <Title style={{ top: 905, fontSize: 120, ...enter(frame, 4, 16) }}>
-        Neste <span style={{ color: colors.red }}>Natal</span>
-      </Title>
-    </LightBg>
-  );
+    />
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        background: "radial-gradient(90% 60% at 30% 20%,#ff9a5c 0%,#F26A2B 50%,#c8461b 100%)",
+        opacity: fill,
+      }}
+    />
+  </div>
+);
+
+const T: React.CSSProperties = {
+  position: "absolute",
+  left: 0,
+  right: 0,
+  textAlign: "center",
+  color: colors.orangeDark,
 };
 
-// 02 — "presenteie a sua família"
-export const Familia: React.FC = () => {
+// 01–04 — abertura contínua: "Neste Natal, presenteie a sua família, seus colaboradores e seus clientes"
+export const Abertura: React.FC = () => {
   const frame = useCurrentFrame();
-  return (
-    <LightBg>
-      <Title style={{ top: 560, fontSize: 70, ...enter(frame, 0, 12) }}>presenteie</Title>
-      <Title style={{ top: 640, fontSize: 86, ...enter(frame, 6, 14) }}>
-        a sua <span style={{ color: colors.red }}>família</span>
-      </Title>
-      <Glass
-        src="img/mock_tres.png"
-        style={{
-          left: 100,
-          top: 820,
-          width: 880,
-          height: 540,
-          ...pop(frame, 10, 22),
-          translate: `0px ${Math.sin(frame / 18) * 8}px`,
-        }}
-      />
-    </LightBg>
-  );
-};
 
-// 03 — "seus colaboradores"
-export const Colaboradores: React.FC = () => {
-  const frame = useCurrentFrame();
-  const slide = (from: number) =>
-    interpolate(frame, [0, 16], [from, 0], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) });
-  return (
-    <LightBg>
-      <Title style={{ top: 600, fontSize: 84, ...enter(frame, 2, 12) }}>
-        seus <span style={{ color: colors.red }}>colaboradores</span>
-      </Title>
-      <Glass
-        src="img/mock_verde.png"
-        style={{ left: 110, top: 800, width: 420, height: 470, rotate: "-3deg", translate: `${slide(-700)}px 0px` }}
-      />
-      <Glass
-        src="img/mock_vermelha.png"
-        style={{ left: 570, top: 900, width: 410, height: 460, rotate: "3deg", translate: `${slide(700)}px 0px` }}
-      />
-      <Glass
-        blur
-        src="img/mock_vermelha.png"
-        style={{ left: -80, top: 1420, width: 300, height: 330, translate: `0px ${-frame * 1.5}px` }}
-      />
-      <Title
-        style={{
-          top: 1480,
-          fontSize: 70,
-          color: "rgba(140,50,10,.18)",
-          filter: "blur(1.5px)",
-          opacity: interpolate(frame, [20, 34], [0, 1], clamp),
-        }}
-      >
-        e clientes
-      </Title>
-    </LightBg>
-  );
-};
+  // Transição final: o cartão do baú cresce até virar o fundo laranja da próxima cena
+  const g = interpolate(frame, [222, 240], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
+  const bau = {
+    left: interpolate(g, [0, 1], [440, -20]),
+    top: interpolate(g, [0, 1], [1080, -20]),
+    width: interpolate(g, [0, 1], [580, 1120]),
+    height: interpolate(g, [0, 1], [460, 1960]),
+    borderRadius: interpolate(g, [0, 1], [34, 0]),
+  };
 
-// 04 — "e seus clientes"
-export const Clientes: React.FC = () => {
-  const frame = useCurrentFrame();
   return (
-    <LightBg>
-      <Glass
-        src="img/mock_verde.png"
-        style={{ left: 40, top: 300, width: 400, height: 440, rotate: "-4deg", ...pop(frame, 0, 18) }}
-      />
-      <Glass
-        blur
-        src="img/mock_vermelha.png"
-        style={{ left: 780, top: 260, width: 340, height: 400, translate: `0px ${-frame}px` }}
-      />
-      <Title style={{ top: 860, fontSize: 92, ...enter(frame, 2, 12) }}>
-        e seus <span style={{ color: colors.red }}>clientes</span>
-      </Title>
-      <Glass
-        cover
-        src="img/shot_18extravaganza.jpg"
-        style={{ left: 460, top: 1060, width: 560, height: 440, rotate: "3deg", ...pop(frame, 8, 20) }}
-      />
-      <Glass
-        blur
-        src="img/mock_verde.png"
-        style={{ left: -60, top: 1250, width: 400, height: 380, translate: `0px ${-frame * 1.2}px` }}
-      />
-    </LightBg>
+    <AbsoluteFill>
+      <LightBg>
+        {/* A — Neste Natal */}
+        <div style={{ ...T, top: 860, fontSize: 124, ...inOut(frame, 0, 56, [0, 0], [0, -260]) }}>
+          <div style={{ fontFamily: fonts.title, fontWeight: 700, letterSpacing: "-0.02em" }}>
+            <span style={{ display: "inline-block", marginRight: "0.25em" }}>
+              <Words text="Neste" at={2} style={{ display: "inline-block" }} />
+            </span>
+            <span
+              style={{
+                display: "inline-block",
+                opacity: interpolate(frame, [10, 16], [0, 1], clamp),
+                translate: `${interpolate(frame, [10, 24], [80, 0], { ...clamp, easing: easeOut })}px 0px`,
+              }}
+            >
+              <Echo word="Natal" at={10} color={colors.red} ghost="rgba(179,18,31,.28)" fontSize={124} copies={3} />
+            </span>
+          </div>
+        </div>
+
+        {/* B — presenteie a sua família */}
+        <div style={{ ...T, top: 520 }}>
+          <Words text="presenteie" at={62} out={130} style={{ fontSize: 72 }} />
+          <Words text="a sua *família*" at={68} out={130} style={{ fontSize: 92 }} />
+        </div>
+        <GlassCard
+          src="img/mock_tres.png"
+          style={{
+            left: 100,
+            top: 820,
+            width: 880,
+            height: 540,
+            ...inOut(frame, 66, 128, [0, 700], [-1100, -100], 18),
+            rotate: `${interpolate(frame, [66, 90], [6, 0], clamp)}deg`,
+          }}
+        />
+
+        {/* C — seus colaboradores */}
+        <div style={{ ...T, top: 600 }}>
+          <Words text="seus *colaboradores*" at={136} out={182} style={{ fontSize: 86 }} />
+        </div>
+        <GlassCard
+          src="img/mock_verde.png"
+          style={{ left: 110, top: 800, width: 420, height: 470, rotate: "-3deg", ...inOut(frame, 138, 180, [900, 0], [-1000, 0]) }}
+        />
+        <GlassCard
+          src="img/mock_vermelha.png"
+          style={{ left: 570, top: 900, width: 410, height: 460, rotate: "3deg", ...inOut(frame, 143, 180, [900, 0], [-1000, 0]) }}
+        />
+
+        {/* D — e seus clientes */}
+        <div style={{ ...T, top: 820 }}>
+          <Words text="e seus *clientes*" at={188} out={216} style={{ fontSize: 94 }} />
+        </div>
+        <GlassCard
+          src="img/mock_verde.png"
+          style={{ left: 60, top: 330, width: 380, height: 420, rotate: "-4deg", ...inOut(frame, 190, 214, [-900, 0], [-400, -900]) }}
+        />
+        <GlassCard
+          cover
+          src="img/shot_18extravaganza.jpg"
+          fill={interpolate(frame, [224, 236], [0, 1], clamp)}
+          style={{
+            ...bau,
+            rotate: `${interpolate(g, [0, 1], [3, 0])}deg`,
+            border: g > 0.9 ? "none" : "5px solid #f59a6e",
+            ...(frame < 222 ? inOut(frame, 194, 999, [900, 0], [0, 0]) : {}),
+          }}
+        />
+      </LightBg>
+    </AbsoluteFill>
   );
 };

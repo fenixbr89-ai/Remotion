@@ -29,19 +29,12 @@ export const colors = {
 
 export const FPS = 30;
 
-// Duração de cada cena (em frames, 30fps), alinhada à narração
+// Duração de cada bloco (em frames, 30fps), alinhada à narração
 export const SCENES = {
-  natal: 63,
-  familia: 75,
-  colaboradores: 51,
-  clientes: 51,
+  abertura: 240, // Neste Natal · família · colaboradores · clientes
   conheca: 69,
   minutos: 84,
-  site: 45,
-  menu: 54,
-  lista: 72,
-  detalhes: 57,
-  orcamento: 99,
+  site: 327, // site → menu → lista → detalhes → orçamento
   whatsapp: 207,
   facil: 54,
   assinatura: 207,

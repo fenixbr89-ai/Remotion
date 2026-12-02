@@ -1,9 +1,23 @@
 import React from "react";
-import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { LogoBadge, Monitor, Snow, WhatsIcon, enter, orangeBg, pop } from "../components";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { LogoBadge, Snow, WhatsIcon } from "../components";
+import { Words, ZoomIn, ZoomOut, clamp, easeOut } from "../motion";
 import { colors, fonts } from "../theme";
 
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const OrangeBg: React.FC<{ children?: React.ReactNode; gold?: boolean }> = ({ children, gold }) => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill
+      style={{
+        background: `radial-gradient(90% 60% at ${30 + Math.sin(frame / 40) * 10}% ${20 + Math.cos(frame / 50) * 6}%,#ff9a5c 0%,#F26A2B 50%,#c8461b 100%)`,
+        overflow: "hidden",
+      }}
+    >
+      <Snow count={110} gold={gold} />
+      {children}
+    </AbsoluteFill>
+  );
+};
 
 const Column: React.FC<{ children: React.ReactNode; gap: number }> = ({ children, gap }) => (
   <div
@@ -16,25 +30,23 @@ const Column: React.FC<{ children: React.ReactNode; gap: number }> = ({ children
       justifyContent: "center",
       textAlign: "center",
       gap,
-      zIndex: 1,
     }}
   >
     {children}
   </div>
 );
 
-const q: React.CSSProperties = {
-  fontFamily: fonts.title,
-  fontWeight: 700,
-  letterSpacing: "-0.02em",
-  color: "#fff",
-  lineHeight: 1.12,
-};
-
 const Trio: React.FC<{ width: number; at: number }> = ({ width, at }) => {
   const frame = useCurrentFrame();
   return (
-    <div style={enter(frame, at, 18, 160)}>
+    <div
+      style={{
+        translate: `0px ${interpolate(frame, [at, at + 18], [500, 0], { ...clamp, easing: easeOut }) + Math.sin(frame / 20) * 6}px`,
+        filter: `blur(${interpolate(frame, [at, at + 12], [16, 0], clamp)}px)`,
+        opacity: interpolate(frame, [at, at + 6], [0, 1], clamp),
+        rotate: `${interpolate(frame, [at, at + 18], [-6, 0], clamp)}deg`,
+      }}
+    >
       <Img
         src={staticFile("img/mock_tres.png")}
         style={{ width, display: "block", filter: "drop-shadow(0 30px 40px rgba(0,0,0,.4))" }}
@@ -43,140 +55,158 @@ const Trio: React.FC<{ width: number; at: number }> = ({ width, at }) => {
   );
 };
 
-// 05 — "Conheça a Real Cestas"
-export const Conheca: React.FC = () => {
+const Badge: React.FC<{ at: number; width: number }> = ({ at, width }) => {
   const frame = useCurrentFrame();
   return (
-    <Monitor screenBg={orangeBg}>
-      <Snow count={90} />
-      <Column gap={36}>
-        <div style={{ ...q, fontSize: 60, ...enter(frame, 0, 12) }}>Conheça a</div>
-        <LogoBadge width={230} style={pop(frame, 6, 20)} />
-        <Trio width={760} at={14} />
-      </Column>
-    </Monitor>
+    <LogoBadge
+      width={width}
+      style={{
+        opacity: interpolate(frame, [at, at + 5], [0, 1], clamp),
+        scale: interpolate(frame, [at, at + 20], [0.3, 1], { ...clamp, easing: Easing.spring({ damping: 11 }) }),
+        rotate: `${interpolate(frame, [at, at + 20], [-12, 0], { ...clamp, easing: easeOut })}deg`,
+        filter: `blur(${interpolate(frame, [at, at + 8], [12, 0], clamp)}px)`,
+      }}
+    />
   );
 };
+
+const white: React.CSSProperties = { color: "#fff" };
+
+// 05 — "Conheça a Real Cestas" (continua do cartão que virou fundo)
+export const Conheca: React.FC = () => (
+  <OrangeBg>
+    <ZoomOut end={69}>
+      <Column gap={36}>
+        <Words text="Conheça a" at={2} style={{ ...white, fontSize: 64 }} />
+        <Badge at={8} width={230} />
+        <Trio width={760} at={16} />
+      </Column>
+    </ZoomOut>
+  </OrangeBg>
+);
 
 // 06 — "Aqui, você faz seu pedido em poucos minutos"
 export const PoucosMinutos: React.FC = () => {
   const frame = useCurrentFrame();
+  const draw = interpolate(frame, [30, 46], [100, 0], { ...clamp, easing: easeOut });
   return (
-    <Monitor screenBg={orangeBg}>
-      <Snow count={90} />
-      <div
-        style={{
-          ...q,
-          position: "absolute",
-          top: 880,
-          left: interpolate(frame, [0, 84], [200, -500]),
-          fontSize: 330,
-          color: "rgba(255,255,255,.3)",
-          filter: "blur(14px)",
-          whiteSpace: "nowrap",
-        }}
-      >
-        poucos minutos
-      </div>
-      <div style={{ position: "absolute", top: 540, left: 0, right: 0, textAlign: "center", fontSize: 72, ...q }}>
-        <div style={enter(frame, 0, 12)}>Aqui, você faz</div>
-        <div style={enter(frame, 8, 12)}>seu pedido em</div>
-        <div style={{ marginTop: 14, ...pop(frame, 26, 18) }}>
-          <span
+    <OrangeBg>
+      <ZoomIn>
+        <ZoomOut end={84}>
+          <div
             style={{
-              display: "inline-block",
-              border: "5px solid #fff",
-              borderRadius: 999,
-              padding: "4px 26px 12px",
+              position: "absolute",
+              top: 1040,
+              left: interpolate(frame, [0, 84], [250, -900]),
+              fontFamily: fonts.title,
+              fontWeight: 700,
+              fontSize: 340,
+              color: "rgba(255,255,255,.28)",
+              filter: "blur(14px)",
+              whiteSpace: "nowrap",
             }}
           >
             poucos minutos
-          </span>
-        </div>
-      </div>
-    </Monitor>
+          </div>
+          <div style={{ position: "absolute", top: 640, left: 0, right: 0, textAlign: "center" }}>
+            <Words text={"Aqui, você faz\nseu pedido em"} at={2} style={{ ...white, fontSize: 80 }} />
+            <div style={{ position: "relative", display: "inline-block", marginTop: 18 }}>
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  border: "6px solid #fff",
+                  borderRadius: 999,
+                  clipPath: `inset(0 ${draw}% 0 0)`,
+                }}
+              />
+              <Words text="poucos minutos" at={26} style={{ ...white, fontSize: 80, padding: "6px 22px 16px 40px" }} />
+            </div>
+          </div>
+        </ZoomOut>
+      </ZoomIn>
+    </OrangeBg>
   );
 };
 
 // 13 — "Viu como é fácil?"
-export const ViuComo: React.FC = () => {
-  const frame = useCurrentFrame();
-  return (
-    <Monitor screenBg={orangeBg}>
-      <Snow count={120} />
-      <Column gap={70}>
-        <div style={{ ...q, fontSize: 96, ...pop(frame, 0, 16) }}>
-          Viu como
-          <br />é fácil?
-        </div>
-        <Trio width={780} at={8} />
-      </Column>
-    </Monitor>
-  );
-};
+export const ViuComo: React.FC = () => (
+  <OrangeBg>
+    <ZoomIn>
+      <ZoomOut end={54}>
+        <Column gap={70}>
+          <Words text={"Viu como\né *fácil?*"} at={2} accent="#ffe2a6" style={{ ...white, fontSize: 104 }} />
+          <Trio width={780} at={10} />
+        </Column>
+      </ZoomOut>
+    </ZoomIn>
+  </OrangeBg>
+);
 
 // 14 — Assinatura
 export const Assinatura: React.FC = () => {
   const frame = useCurrentFrame();
+  const rise = (at: number): React.CSSProperties => ({
+    opacity: interpolate(frame, [at, at + 6], [0, 1], clamp),
+    translate: `0px ${interpolate(frame, [at, at + 14], [80, 0], { ...clamp, easing: easeOut })}px`,
+    filter: `blur(${interpolate(frame, [at, at + 10], [12, 0], clamp)}px)`,
+  });
   return (
-    <Monitor screenBg={orangeBg}>
-      <Snow count={140} gold />
-      <Column gap={34}>
-        <LogoBadge width={190} style={pop(frame, 0, 20)} />
-        <div style={{ ...q, fontSize: 42, ...enter(frame, 44, 14) }}>
-          há mais de 26 anos
-          <br />
-          alimentando histórias
-        </div>
-        <Trio width={700} at={10} />
-        <div
-          style={{
-            fontFamily: fonts.script,
-            fontSize: 104,
-            color: "#ffe2a6",
-            lineHeight: 1,
-            ...enter(frame, 150, 18),
-            scale: interpolate(frame, [150, 170], [0.85, 1], clamp),
-          }}
-        >
-          Boas Festas!
-        </div>
-        <div style={{ width: 760, display: "grid", gap: 20 }}>
+    <OrangeBg gold>
+      <ZoomIn>
+        <Column gap={34}>
+          <Badge at={2} width={190} />
+          <Words text={"há mais de 26 anos\nalimentando histórias"} at={44} stagger={2} style={{ ...white, fontSize: 44 }} />
+          <Trio width={700} at={12} />
           <div
             style={{
-              background: "#fff",
-              borderRadius: 26,
-              padding: "22px 30px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 20,
-              color: colors.orangeDark,
-              fontFamily: fonts.ui,
-              fontSize: 46,
-              fontWeight: 900,
-              ...enter(frame, 70, 14),
+              fontFamily: fonts.script,
+              fontSize: 110,
+              color: "#ffe2a6",
+              lineHeight: 1,
+              ...rise(150),
+              scale: interpolate(frame, [150, 170], [0.7, 1], { ...clamp, easing: Easing.spring({ damping: 10 }) }),
             }}
           >
-            <WhatsIcon size={64} />
-            (11) 92746-9715
+            Boas Festas!
           </div>
-          <div
-            style={{
-              background: colors.wine,
-              borderRadius: 26,
-              padding: "26px 30px",
-              color: "#fff",
-              fontFamily: fonts.ui,
-              fontSize: 44,
-              fontWeight: 900,
-              ...enter(frame, 78, 14),
-            }}
-          >
-            www.realcestas.com.br
+          <div style={{ width: 760, display: "grid", gap: 20 }}>
+            <div
+              style={{
+                background: "#fff",
+                borderRadius: 26,
+                padding: "22px 30px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 20,
+                color: colors.orangeDark,
+                fontFamily: fonts.ui,
+                fontSize: 46,
+                fontWeight: 900,
+                ...rise(70),
+              }}
+            >
+              <WhatsIcon size={64} />
+              (11) 92746-9715
+            </div>
+            <div
+              style={{
+                background: colors.wine,
+                borderRadius: 26,
+                padding: "26px 30px",
+                color: "#fff",
+                fontFamily: fonts.ui,
+                fontSize: 44,
+                fontWeight: 900,
+                ...rise(78),
+              }}
+            >
+              www.realcestas.com.br
+            </div>
           </div>
-        </div>
-      </Column>
-    </Monitor>
+        </Column>
+      </ZoomIn>
+    </OrangeBg>
   );
 };
