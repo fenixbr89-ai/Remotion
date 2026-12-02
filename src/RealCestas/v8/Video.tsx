@@ -154,7 +154,7 @@ export const RealCestasV8: React.FC = () => {
   // câmera: deriva lenta + pulsos de desfoque/zoom nas passagens
   const pulses = [126, 168, 210, 248, 306, 376, 500, 600, 700, 802];
   const bump = pulses.reduce((a, p) => Math.max(a, Math.max(0, 1 - Math.abs(f - p) / 12)), 0);
-  const camScale = 1 + 0.03 * (f / 960) + 0.015 * bump;
+  const camScale = 1;
   const camRot = 0;
 
   // logo → mergulho no símbolo laranja (vira o fundo da cena seguinte)
@@ -181,19 +181,19 @@ export const RealCestasV8: React.FC = () => {
         />
         <Floor y={1300} w={900} o={ip(f, [16, 40, 108, 122], [0, 1, 1, 0])} />
         {/* empurra a câmera para dentro da caixa verde do trio */}
-        <Obj src="img/mock_tres.png" aspect={A.trio} keys={[[8, 540, 1100, 920, 0, 0, 14], [34, 540, 1080, 960, 1, 0, 0], [112, 540, 1070, 990, 1], [140, -420, 1000, 2900, 0, 0, 10]]} />
+        <Obj src="img/mock_tres.png" aspect={A.trio} keys={[[8, 540, 1100, 920, 0, 0, 14], [34, 540, 1080, 960, 1, 0, 0], [112, 540, 1080, 960, 1], [140, -420, 1000, 2900, 0, 0, 10]]} />
 
         {/* ---------- 2. família → colaboradores (a caixa gira e vira a outra) ---------- */}
         <Cap top={300} out={160} lines={[{ t: "a sua", size: 54, weight: 500, color: "#fff", at: 128 }, { t: "*família*", size: 132, color: "#fff", accent: CREAM, at: 134 }]} />
-        <Obj src="img/mock_verde.png" aspect={A.verde} keys={[[118, 560, 1090, 380, 0, 0, 10], [140, 540, 1080, 620, 1, 0, 0], [150, 540, 1080, 640, 1, 0], [190, 540, 1160, 1500, 0, 0, 18]]} />
+        <Obj src="img/mock_verde.png" aspect={A.verde} keys={[[118, 560, 1090, 380, 0, 0, 10], [140, 540, 1080, 620, 1, 0, 0], [150, 540, 1080, 620, 1, 0], [190, 540, 1160, 1500, 0, 0, 18]]} />
         <Cap top={300} out={198} lines={[{ t: "seus", size: 54, weight: 500, color: "#fff", at: 168 }, { t: "*colaboradores*", size: 118, color: "#fff", accent: CREAM, at: 172 }]} />
-        <Obj src="img/mock_vermelha.png" aspect={A.verm} keys={[[150, 540, 1050, 300, 0, 0, 10], [192, 540, 1080, 640, 1, 0, 0], [198, 540, 1080, 660, 1, 0], [218, 540, 1060, 980, 0, 0, 8]]} />
+        <Obj src="img/mock_vermelha.png" aspect={A.verm} keys={[[150, 540, 1050, 300, 0, 0, 10], [192, 540, 1080, 640, 1, 0, 0], [198, 540, 1080, 640, 1, 0], [218, 540, 1060, 980, 0, 0, 8]]} />
         <Floor y={1360} w={680} o={ip(f, [128, 140, 200, 214], [0, 1, 1, 0])} />
 
         {/* ---------- 3. clientes (a caixa cresce e vira o baú) ---------- */}
         <Cap top={300} out={238} lines={[{ t: "e os seus", size: 54, weight: 500, color: GREY, at: 210 }, { t: "*clientes*", size: 132, color: INK, accent: RED, at: 216 }]} />
         {/* o baú encolhe até virar o símbolo da logo */}
-        <Obj src="img/18extravaganza.png" aspect={A.bau} keys={[[200, 540, 1070, 700, 0, 0, 8], [218, 540, 1060, 980, 1, 0, 0], [238, 540, 1060, 1000, 1], [258, 186, 880, 170, 0, 0, 4]]} />
+        <Obj src="img/18extravaganza.png" aspect={A.bau} keys={[[200, 540, 1070, 700, 0, 0, 8], [218, 540, 1060, 980, 1, 0, 0], [238, 540, 1060, 980, 1], [258, 186, 880, 170, 0, 0, 4]]} />
         <Floor y={1330} w={940} o={ip(f, [210, 222, 236, 250], [0, 1, 1, 0])} />
 
         {/* ---------- 4. Conheça a Real Cestas → mergulho no símbolo ---------- */}
@@ -233,10 +233,10 @@ export const RealCestasV8: React.FC = () => {
         >
           {Math.round(ip(f, [320, 350], [0, 14]))}
         </div>
-        <Obj src="img/mock_tres.png" aspect={A.trio} keys={[[310, 540, 1100, 1300, 0, 0, 16], [332, 540, 1080, 960, 1, 0, 0], [368, 540, 1080, 990, 1], [388, 540, 1060, 900, 0, 0, 8]]} />
+        <Obj src="img/mock_tres.png" aspect={A.trio} keys={[[310, 540, 1100, 1300, 0, 0, 16], [332, 540, 1080, 960, 1, 0, 0], [368, 540, 1080, 960, 1], [388, 540, 1060, 900, 0, 0, 8]]} />
         <Cap top={300} out={408} lines={[{ t: "e 4 modelos de", size: 54, weight: 500, color: "#fff", at: 380 }, { t: "Baú Artesanal", size: 112, color: "#fff", accent: CREAM, at: 388 }]} />
         {/* o mesmo baú fica; a câmera aproxima e depois atravessa */}
-        <Obj src="img/16premium.png" aspect={A.bau} keys={[[370, 540, 1060, 900, 0, 0, 8], [388, 540, 1060, 980, 1, 0, 0], [424, 540, 1050, 1000, 1], [446, 540, 860, 860, 1], [494, 540, 850, 900, 1], [514, 540, 900, 2600, 0, 0, 18]]} />
+        <Obj src="img/16premium.png" aspect={A.bau} keys={[[370, 540, 1060, 900, 0, 0, 8], [388, 540, 1060, 980, 1, 0, 0], [424, 540, 1060, 980, 1], [446, 540, 860, 860, 1], [494, 540, 860, 860, 1], [514, 540, 900, 2600, 0, 0, 18]]} />
         <Floor y={1330} w={940} o={ip(f, [326, 340, 424, 446], [0, 1, 1, 0])} />
         <Floor y={1100} w={820} o={ip(f, [430, 446, 488, 500], [0, 1, 1, 0])} />
 
@@ -338,10 +338,10 @@ export const RealCestasV8: React.FC = () => {
             { t: "de milhares de *famílias!*", size: 84, color: "#0F4677", at: 738 },
           ]}
         />
-        <Obj src="img/mock_tres.png" aspect={A.trio} keys={[[704, 540, 1260, 860, 0, 0, 12], [726, 540, 1160, 920, 1, 0, 0], [792, 540, 1150, 950, 1], [816, 540, 1400, 900, 0, 0, 12]]} />
+        <Obj src="img/mock_tres.png" aspect={A.trio} keys={[[704, 540, 1260, 860, 0, 0, 12], [726, 540, 1160, 920, 1, 0, 0], [792, 540, 1160, 920, 1], [816, 540, 1400, 900, 0, 0, 12]]} />
         <Floor y={1390} w={880} o={ip(f, [712, 730, 790, 806], [0, 1, 1, 0])} />
 
-        <Obj src="img/logo_v.png" shadow={false} aspect={A.logoV} keys={[[796, 540, 560, 260, 0, 0, 8], [818, 540, 600, 330, 1, 0, 0], [960, 540, 600, 340, 1]]} />
+        <Obj src="img/logo_v.png" shadow={false} aspect={A.logoV} keys={[[796, 540, 560, 260, 0, 0, 8], [818, 540, 600, 330, 1, 0, 0], [960, 540, 600, 330, 1]]} />
         <Cap
           top={880}
           lines={[
