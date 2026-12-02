@@ -1,6 +1,15 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+
 import { fonts } from "../theme";
+
+// Permite reprogramar o tempo do vídeo (sincronizar com a narração) sem mudar as cenas
+export const FrameMap = createContext<((f: number) => number) | null>(null);
+const useF = () => {
+  const f = useCurrentFrame();
+  const map = useContext(FrameMap);
+  return map ? map(f) : f;
+};
 
 // v8 — cada cena se transforma na seguinte por um movimento de câmera
 // (empurrar para dentro, girar, recuar, atravessar), e as legendas entram como no vídeo KronicHost:
@@ -26,7 +35,7 @@ const BG: [number, number][] = [
 // ---------------- legendas (estilo KronicHost) ----------------
 type L = { t: string; size: number; weight?: number; color: string; accent?: string; at: number };
 const Cap: React.FC<{ lines: L[]; top: number; out?: number }> = ({ lines, top, out }) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const o = out === undefined ? 0 : ip(f, [out, out + 14], [0, 1]);
   if (out !== undefined && f > out + 16) return null;
   return (
@@ -67,7 +76,7 @@ const Cap: React.FC<{ lines: L[]; top: number; out?: number }> = ({ lines, top, 
 // ---------------- objetos com trajetória (para "transformar" um no outro) ----------------
 type K = [number, number, number, number, number, number?, number?]; // frame, cx, cy, largura, opacidade, rotY, blur
 const Obj: React.FC<{ src: string; keys: K[]; shadow?: boolean; aspect: number }> = ({ src, keys, shadow = true, aspect }) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const fr = keys.map((k) => k[0]);
   const g = (i: number, d = 0) => ip(f, fr, keys.map((k) => (k[i] as number | undefined) ?? d));
   const op = g(4);
@@ -191,7 +200,7 @@ const Info: React.FC<{ f: number; at: number; out: number; top: number; dark?: b
 const A = { trio: 1099 / 2000, verde: 1152 / 1100, verm: 1163 / 1100, bau: 826 / 1258, logoH: 488 / 3308, logoV: 625 / 634 };
 
 export const RealCestasV8: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useF();
   const orange = ip(f, BG.map((k) => k[0]), BG.map((k) => k[1]));
   // câmera: deriva lenta + pulsos de desfoque/zoom nas passagens
   const pulses = [126, 168, 210, 248, 306, 376, 500, 600, 700, 802];
