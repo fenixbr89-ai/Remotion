@@ -14,7 +14,7 @@ const SYNC: [number, number][] = [
   [417, 380], // "e 4 modelos de Baú Artesanal"
   [492, 430], // "com produtos selecionados..."
   [627, 498], // "Aqui, você faz seu pedido..."
-  [758, 616], // "E a nossa equipe prepara..."
+  [772, 616], // "E a nossa equipe prepara..." (um pouco depois, para "poucos minutos" ficar mais tempo)
   [869, 700], // "Real Cestas."
   [913, 716], // "Há mais de 26 anos..."
   [1062, 812], // "Acesse realcestas.com.br..."

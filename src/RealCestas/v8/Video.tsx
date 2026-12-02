@@ -29,7 +29,7 @@ const ip = (f: number, fr: number[], v: number[]) => interpolate(f, fr, v, { ...
 
 // Fundo: 0 = claro, 1 = laranja
 const BG: [number, number][] = [
-  [0, 0], [114, 0], [140, 1], [200, 1], [218, 0], [300, 0], [316, 1], [410, 1], [434, 0], [492, 0], [512, 1], [588, 1], [612, 0],
+  [0, 0], [114, 0], [140, 1], [200, 1], [218, 0], [300, 0], [316, 1], [410, 1], [434, 0], [492, 0], [512, 1], [602, 1], [624, 0],
 ];
 
 // ---------------- legendas (estilo KronicHost) ----------------
@@ -354,8 +354,8 @@ export const RealCestasV8: React.FC = () => {
   // logo → mergulho no símbolo laranja (vira o fundo da cena seguinte)
   const dive = ip(f, [292, 316], [0, 1]);
   // pílula "poucos minutos" → balão do WhatsApp
-  const m = ip(f, [588, 612], [0, 1]);
-  const draw = ip(f, [512, 540], [0, 1]);
+  const m = ip(f, [602, 616], [0, 1]);
+  const draw = ip(f, [504, 524], [0, 1]);
 
   return (
     <AbsoluteFill style={{ background: "#f5f5f7" }}>
@@ -454,44 +454,44 @@ export const RealCestasV8: React.FC = () => {
         />
 
         {/* ---------- 7. poucos minutos → a pílula vira o balão do WhatsApp ---------- */}
-        <Cap top={640} out={586} lines={[{ t: "aqui, você faz seu pedido em", size: 56, weight: 500, color: "#fff", at: 498 }]} />
+        <Cap top={640} out={600} lines={[{ t: "aqui, você faz seu pedido em", size: 56, weight: 500, color: "#fff", at: 498 }]} />
         <div
           style={{
             position: "absolute",
-            left: ip(f, [588, 612], [130, 180]),
-            top: ip(f, [588, 612], [740, 700]),
-            width: ip(f, [588, 612], [820, 720]),
-            height: ip(f, [588, 612], [150, 210]),
-            borderRadius: ip(f, [588, 612], [75, 40]),
+            left: ip(f, [602, 616], [130, 180]),
+            top: ip(f, [602, 616], [740, 700]),
+            width: ip(f, [602, 616], [820, 720]),
+            height: ip(f, [602, 616], [150, 210]),
+            borderRadius: ip(f, [602, 616], [75, 40]),
             background: `rgba(220,248,198,${m})`,
             boxShadow: m > 0.05 ? `0 24px 50px -24px rgba(0,0,0,${0.25 * m})` : undefined,
-            opacity: ip(f, [506, 522, 690, 704], [0, 1, 1, 0]),
+            opacity: ip(f, [500, 512, 690, 704], [0, 1, 1, 0]),
           }}
         >
           <div style={{ position: "absolute", inset: 0, border: "6px solid #fff", borderRadius: 999, clipPath: `inset(0 ${(1 - draw) * 100}% 0 0)`, opacity: 1 - m }} />
           <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: fonts.inter, fontWeight: 700, fontSize: 96, letterSpacing: "-0.045em", color: "#fff", opacity: 1 - m * 2, filter: m > 0.02 ? `blur(${m * 12}px)` : undefined }}>
             poucos minutos
           </div>
-          <div style={{ position: "absolute", inset: 0, padding: "30px 38px", fontFamily: fonts.inter, fontSize: 42, fontWeight: 500, letterSpacing: "-0.02em", lineHeight: 1.3, color: INK, opacity: ip(f, [604, 620], [0, 1]) }}>
+          <div style={{ position: "absolute", inset: 0, padding: "30px 38px", fontFamily: fonts.inter, fontSize: 42, fontWeight: 500, letterSpacing: "-0.02em", lineHeight: 1.3, color: INK, opacity: ip(f, [612, 626], [0, 1]) }}>
             Olá! Quero um orçamento de Cestas de Natal 🎄
           </div>
         </div>
         <Info
           f={f}
-          at={548}
-          out={586}
+          at={522}
+          out={600}
           top={1160}
           dark
           icon="⏱"
           title="Pedido em andamento"
-          sub={`${Math.min(100, Math.round(ip(f, [552, 584], [0, 100])))}% concluído`}
+          sub={`${Math.min(100, Math.round(ip(f, [526, 560], [0, 100])))}% concluído`}
           right={
             <div style={{ width: 170, height: 14, borderRadius: 7, background: "rgba(255,255,255,.25)", overflow: "hidden" }}>
-              <div style={{ width: `${ip(f, [552, 584], [0, 100])}%`, height: "100%", background: "#fff", borderRadius: 7 }} />
+              <div style={{ width: `${ip(f, [526, 560], [0, 100])}%`, height: "100%", background: "#fff", borderRadius: 7 }} />
             </div>
           }
         />
-        <Cap top={930} out={586} lines={[{ t: "direto pelo WhatsApp", size: 56, weight: 500, color: "rgba(255,255,255,.9)", at: 540 }, { t: "(11) 92746-9715", size: 84, color: "#fff", at: 548 }]} />
+        <Cap top={930} out={600} lines={[{ t: "direto pelo WhatsApp", size: 56, weight: 500, color: "rgba(255,255,255,.9)", at: 512 }, { t: "(11) 92746-9715", size: 84, color: "#fff", at: 516 }]} />
 
         {/* ---------- 8. proposta exclusiva ---------- */}
         <div style={{ position: "absolute", left: 0, right: 0, top: 0, translate: `0px ${ip(f, [660, 676, 688, 700], [-260, 0, 0, -260])}px` }}>
@@ -540,12 +540,12 @@ export const RealCestasV8: React.FC = () => {
           top={880}
           lines={[
             { t: "acesse", size: 54, weight: 500, color: GREY, at: 812 },
-            { t: "realcestas.com.br", size: 100, color: INK, at: 818 },
+            { t: "www.realcestasloja.com.br", size: 70, color: INK, at: 818 },
             { t: "e faça já o seu pedido", size: 54, weight: 500, color: GREY, at: 846 },
           ]}
         />
         <div style={{ position: "absolute", left: 0, right: 0, top: 1240, textAlign: "center", opacity: ip(f, [872, 890], [0, 1]), filter: f < 890 ? `blur(${ip(f, [872, 890], [12, 0])}px)` : undefined }}>
-          <span style={{ display: "inline-block", fontFamily: fonts.inter, fontWeight: 600, fontSize: 42, letterSpacing: "-0.02em", color: "#fff", background: OR, padding: "24px 50px", borderRadius: 999 }}>
+          <span style={{ display: "inline-block", fontFamily: fonts.inter, fontWeight: 700, fontSize: 60, letterSpacing: "-0.02em", color: "#fff", background: OR, padding: "30px 60px", borderRadius: 999 }}>
             WhatsApp (11) 92746-9715
           </span>
         </div>
