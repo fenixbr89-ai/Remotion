@@ -241,3 +241,15 @@ h1,h2,h3,.h2,.h3{font-family:"Playfair Display",Georgia,serif}
 .habit td{border:1px solid var(--line);height:7.5mm;background:#fff}
 .habit td:first-child{font-size:8pt;font-weight:700;color:var(--green);width:30mm;padding:0 1.5mm;white-space:nowrap}
 .lines{line-height:2.1}
+/* capa branca */
+.cv{position:absolute;inset:0;background:#fff;padding:22mm 18mm 16mm 26mm;display:flex;flex-direction:column}
+.cv-spine{position:absolute;left:0;top:0;bottom:0;width:9mm;background:#1f7a3a}
+.cv-top{font-family:Montserrat,Arial;font-weight:800;font-size:10pt;letter-spacing:.3em;color:#e2651c;text-align:center}
+.cv-title{font-family:Montserrat,Arial;font-weight:900;color:#1f6b35;text-align:center;line-height:.92;margin:6mm 0 0;display:flex;flex-direction:column;align-items:center}
+.cv-s{font-size:34pt;letter-spacing:.02em}
+.cv-b{font-size:60pt;letter-spacing:-.01em}
+.cv-n{font-size:74pt;letter-spacing:-.02em;color:#1f6b35}
+.cv-sub{font-family:Montserrat,Arial;font-weight:700;font-size:14pt;color:#22302a;text-align:center;margin:6mm 6mm 0}
+.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:9mm;flex:1}
+.cv-grid div{border-radius:3mm;background-size:cover;background-position:center}
+.cv-foot{font-family:Montserrat,Arial;font-weight:700;font-size:10.5pt;color:#22302a;text-align:center;margin-top:7mm}

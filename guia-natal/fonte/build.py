@@ -42,16 +42,18 @@ TKL = {"A":"A","B":"B","C":"C","D":"Caminhada","E":"Descanso"}
 
 # ================= CAPA =================
 page(f"""
-<div class="cover" style="background-image:url({img('1640772')})">
-  <div class="cover-shade"></div>
-  <div class="cover-top">{STAR}<span>EDIÇÃO ESPECIAL DE NATAL</span>{STAR}</div>
-  <div class="cover-main">
-    <div class="cover-kicker">O plano completo, dia a dia</div>
-    <h1>Guia para<br>perder <span>10 quilos</span></h1>
-    <p class="cover-sub">Comece hoje e chegue ao <b>Natal até 5 kg mais leve</b>,<br>com o caminho pronto para conquistar os 10 kg.</p>
-    <div class="cover-pills"><span>Cardápio de 24 dias</span><span>30 receitas baratas</span><span>Lista de compras com preços</span><span>Treinos com vídeo</span></div>
+<div class="cv">
+  <div class="cv-spine"></div>
+  <div class="cv-top">EDIÇÃO ESPECIAL DE NATAL</div>
+  <h1 class="cv-title"><span class="cv-s">GUIA PARA</span><span class="cv-b">PERDER</span><span class="cv-n">10 QUILOS</span></h1>
+  <p class="cv-sub">Chegue ao Natal até 5 kg mais leve comendo comida de verdade</p>
+  <div class="cv-grid">
+    <div style="background-image:url({img('21822134')})"></div>
+    <div style="background-image:url({img('34314361')})"></div>
+    <div style="background-image:url({img('9324621')})"></div>
+    <div style="background-image:url({img('2105104')})"></div>
   </div>
-  <div class="cover-foot">Sem passar fome · Sem academia · Sem remédio · Com comida de mercado</div>
+  <div class="cv-foot">Cardápio de 24 dias · 30 receitas · Lista de compras · Treinos em casa</div>
 </div>""", "p-cover", footer=False)
 
 # ================= COMO USAR =================
@@ -421,7 +423,7 @@ for n,(b,cls,foot,a) in enumerate(pages, start=1):
 
 css = open(os.path.join(HERE, "style3.css"), encoding="utf-8").read()
 out = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Guia para perder 10 quilos</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 <style>{css}</style></head><body>{body}</body></html>"""
 open(os.path.join(HERE, "guia.html"), "w", encoding="utf-8").write(out)
 print("pages:", len(pages))
