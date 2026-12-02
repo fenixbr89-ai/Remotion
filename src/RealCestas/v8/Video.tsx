@@ -97,6 +97,36 @@ const Obj: React.FC<{ src: string; keys: K[]; shadow?: boolean; aspect: number }
 const Floor: React.FC<{ y: number; w: number; o: number }> = ({ y, w, o }) =>
   o > 0.01 ? <div style={{ position: "absolute", left: 540 - w / 2, top: y, width: w, height: 80, borderRadius: "50%", background: "radial-gradient(closest-side,rgba(60,20,0,.28),rgba(60,20,0,0))", opacity: o }} /> : null;
 
+// Bolas de Natal desfocadas no fundo (toque natalino), paradas
+const BALLS = [
+  { x: -40, y: 180, r: 120, c: "#b3121f", b: 14 },
+  { x: 990, y: 120, r: 80, c: "#d9ae5b", b: 10 },
+  { x: 1060, y: 760, r: 140, c: "#b3121f", b: 18 },
+  { x: 30, y: 1500, r: 150, c: "#d9ae5b", b: 18 },
+  { x: 960, y: 1760, r: 110, c: "#b3121f", b: 12 },
+  { x: 110, y: 1260, r: 60, c: "#d9ae5b", b: 8 },
+];
+const Ornaments: React.FC = () => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    {BALLS.map((o, i) => (
+      <div key={i} style={{ position: "absolute", left: o.x - o.r, top: o.y - o.r * 1.25, filter: `blur(${o.b}px)`, opacity: 0.85 }}>
+        <svg width={o.r * 2} height={o.r * 2.3} viewBox="0 0 200 230">
+          <defs>
+            <radialGradient id={`orn${i}`} cx="35%" cy="40%" r="70%">
+              <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
+              <stop offset="0.18" stopColor={o.c} />
+              <stop offset="1" stopColor="#000" stopOpacity="0.55" />
+            </radialGradient>
+          </defs>
+          <rect x="82" y="2" width="36" height="26" rx="5" fill="#c9a04a" />
+          <circle cx="100" cy="130" r="98" fill={o.c} />
+          <circle cx="100" cy="130" r="98" fill={`url(#orn${i})`} />
+        </svg>
+      </div>
+    ))}
+  </AbsoluteFill>
+);
+
 /** Cartão de informação (vidro claro/escuro), entra do desfoque subindo. */
 const Info: React.FC<{ f: number; at: number; out: number; top: number; dark?: boolean; icon: string; title: string; sub?: string; right?: React.ReactNode }> = ({
   f,
@@ -168,6 +198,7 @@ export const RealCestasV8: React.FC = () => {
       <AbsoluteFill style={{ background: "radial-gradient(90% 60% at 50% 45%,#ffffff 0%,#f5f5f7 60%,#ececf0 100%)" }} />
       <AbsoluteFill style={{ opacity: orange, background: "radial-gradient(90% 60% at 50% 38%,#ff8a3d 0%,#F26A2B 52%,#d9531a 100%)" }} />
 
+      <Ornaments />
       <AbsoluteFill style={{ scale: camScale, rotate: `${camRot}deg`, filter: bump > 0.05 ? `blur(${bump * 3}px)` : undefined }}>
         {/* ---------- 1. Neste Natal ---------- */}
         <Cap
