@@ -208,7 +208,7 @@ const Orbit: React.FC<{ f: number }> = ({ f }) => {
               top: cy - h / 2,
               width: w,
               height: h,
-              opacity: on * Math.max(0, (it.k - 0.25) / 0.75) ** 1.5,
+              opacity: on * Math.max(0, (it.k - 0.6) / 0.4) ** 1.5,
               filter: `${it.src.includes("extravaganza") ? "" : SHADOW}${it.k < 0.97 || speed > 0.5 ? ` blur(${(1 - it.k) * 6 + speed * 0.25}px)` : ""}`,
               transform: `perspective(1800px) rotateY(${-Math.sin(((it.i * 120 - rot) * Math.PI) / 180) * 35}deg)`,
             }}
