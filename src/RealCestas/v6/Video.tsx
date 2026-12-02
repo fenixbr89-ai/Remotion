@@ -16,6 +16,7 @@ const ORANGE_KEYS: [number, number][] = [
 
 
 const BAU = ["15luxo", "16premium", "17prestigio", "18extravaganza"];
+const SHADOW = "drop-shadow(0 34px 30px rgba(60,20,0,.32)) drop-shadow(0 8px 10px rgba(60,20,0,.18))";
 const BAU_NOMES = ["Luxo", "Premium", "Prestígio", "Extravaganza"];
 const NOMES = ["Alegria", "Amor", "Amizade", "União", "Paz", "Esperança", "Bondade", "Harmonia", "Gentileza", "Lealdade", "Vida", "Fraternidade", "Felicidade", "Requinte"];
 
@@ -58,7 +59,7 @@ export const RealCestasV6: React.FC = () => {
         <Head text={"presenteie quem faz parte\nda sua *história.*"} at={24} out={104} size={66} top={420} weight={600} color={GREY} />
         <Floor y={1420} w={900} o={lin(f, 10, 40, 0, 1) * lin(f, 104, 116, 1, 0)} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 880, display: "flex", justifyContent: "center", ...soft(f, 10, 104, 30, 120) }}>
-          <Img src={staticFile("img/mock_tres.png")} style={{ width: 960, scale: lin(f, 10, 116, 0.96, 1.04, Easing.linear) }} />
+          <Img src={staticFile("img/mock_tres.png")} style={{ width: 960, filter: SHADOW, scale: lin(f, 10, 116, 0.96, 1.04, Easing.linear) }} />
         </div>
       </Win>
 
@@ -68,6 +69,7 @@ export const RealCestasV6: React.FC = () => {
         <Head text="Seus _colaboradores._" at={154} out={186} size={100} top={280} color="#fff" accent={CREAM} accent2={CREAM} />
         <Head text="E os seus _clientes._" at={194} out={222} size={104} top={280} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 620, height: 900, ...soft(f, 118, 222, 20, 80) }}>
+          <div style={{ position: "absolute", left: 540 - 380, top: 690, width: 760, height: 80, borderRadius: "50%", background: "radial-gradient(closest-side,rgba(60,20,0,.32),rgba(60,20,0,0))" }} />
           {["img/mock_verde.png", "img/mock_vermelha.png", "img/18extravaganza.png"].map((src, i) => {
             const d = i - active;
             const ad = Math.min(1, Math.abs(d));
@@ -85,7 +87,7 @@ export const RealCestasV6: React.FC = () => {
                   justifyContent: "center",
                   scale: 1 - ad * 0.25,
                   opacity: 1 - ad * 0.6,
-                  filter: `drop-shadow(0 40px 40px rgba(90,30,0,.35))${ad > 0.05 ? ` blur(${ad * 6}px)` : ""}`,
+                  filter: `${SHADOW}${ad > 0.05 ? ` blur(${ad * 6}px)` : ""}`,
                 }}
               >
                 <Img src={staticFile(src)} style={{ maxWidth: i === 2 ? 760 : 600, maxHeight: 760, objectFit: "contain", scale: i === 2 ? 1.3 : 1 }} />
@@ -110,8 +112,9 @@ export const RealCestasV6: React.FC = () => {
         <Head text={"*14* cestas de Natal"} at={308} out={372} size={104} top={250} color="#fff" accent={CREAM} accent2={CREAM} />
         <Head text={"e *4* cestas baú."} at={376} out={412} size={110} top={250} color="#fff" accent={CREAM} accent2={CREAM} />
         {/* as cestas de Natal: mockups + os nomes passando */}
+        <div style={{ position: "absolute", left: 540 - 480, top: 1120, width: 960, height: 80, borderRadius: "50%", background: "radial-gradient(closest-side,rgba(60,20,0,.32),rgba(60,20,0,0))", opacity: lin(f, 312, 340, 0, 1) * lin(f, 370, 380, 1, 0) }} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", justifyContent: "center", ...soft(f, 310, 370, 24, 100) }}>
-          <Img src={staticFile("img/mock_tres.png")} style={{ width: 940, filter: "drop-shadow(0 40px 40px rgba(90,30,0,.35))", scale: lin(f, 310, 372, 0.96, 1.03, Easing.linear) }} />
+          <Img src={staticFile("img/mock_tres.png")} style={{ width: 940, filter: SHADOW, scale: lin(f, 310, 372, 0.96, 1.03, Easing.linear) }} />
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, top: 1260, height: 110, overflow: "hidden", textAlign: "center", ...soft(f, 320, 370, 14, 20) }}>
           {NOMES.map((n, i) => {
@@ -144,8 +147,9 @@ export const RealCestasV6: React.FC = () => {
           const vis = interpolate(f, [at - 1, at + 4, at + 9, at + 13], [0, 1, 1, i === 3 ? 1 : 0], clamp) * lin(f, 410, 420, 1, 0, Easing.linear);
           return (
             <React.Fragment key={n}>
+              <div style={{ position: "absolute", left: 540 - 500, top: 1150, width: 1000, height: 80, borderRadius: "50%", background: "radial-gradient(closest-side,rgba(60,20,0,.32),rgba(60,20,0,0))", opacity: vis }} />
               <div style={{ position: "absolute", left: 0, right: 0, top: 560, display: "flex", justifyContent: "center", opacity: vis, translate: `${(1 - lin(f, at, at + 8, 0, 1)) * 120}px 0px` }}>
-                <Img src={staticFile(`img/${n}.png`)} style={{ width: 960, filter: "drop-shadow(0 40px 40px rgba(90,30,0,.35))" }} />
+                <Img src={staticFile(`img/${n}.png`)} style={{ width: 960, filter: SHADOW }} />
               </div>
               <div style={{ position: "absolute", left: 0, right: 0, top: 1280, textAlign: "center", opacity: vis, fontFamily: fonts.inter, fontWeight: 600, fontSize: 72, letterSpacing: "-0.04em", color: "#fff" }}>
                 Baú {BAU_NOMES[i]}
@@ -161,7 +165,7 @@ export const RealCestasV6: React.FC = () => {
         <Head text={"e as marcas que todo mundo *ama.*"} at={436} out={494} size={58} top={370} weight={600} color={GREY} />
         <Floor y={1330} w={960} o={lin(f, 424, 450, 0, 1) * lin(f, 492, 502, 1, 0)} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", justifyContent: "center", ...soft(f, 424, 494, 22, 80) }}>
-          <Img src={staticFile("img/16premium.png")} style={{ width: 1000, scale: lin(f, 424, 502, 1.0, 1.1, Easing.linear) }} />
+          <Img src={staticFile("img/16premium.png")} style={{ width: 1000, filter: SHADOW, scale: lin(f, 424, 502, 1.0, 1.1, Easing.linear) }} />
         </div>
       </Win>
 
@@ -198,7 +202,7 @@ export const RealCestasV6: React.FC = () => {
         <Head text={"Há mais de 26 anos\nalimentando *histórias.*"} at={724} out={794} size={68} top={560} weight={600} />
         <Floor y={1360} w={860} o={lin(f, 716, 746, 0, 1) * lin(f, 790, 802, 1, 0)} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 860, display: "flex", justifyContent: "center", ...soft(f, 716, 794, 30, 100) }}>
-          <Img src={staticFile("img/mock_tres.png")} style={{ width: 900, scale: lin(f, 716, 802, 0.97, 1.03, Easing.linear) }} />
+          <Img src={staticFile("img/mock_tres.png")} style={{ width: 900, filter: SHADOW, scale: lin(f, 716, 802, 0.97, 1.03, Easing.linear) }} />
         </div>
       </Win>
 
