@@ -193,7 +193,18 @@ const Info: React.FC<{ f: number; at: number; out: number; top: number; dark?: b
       </div>
       )}
       <div style={{ flex: 1 }}>
-        <div style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-0.03em", color: dark ? "#fff" : INK }}>{title}</div>
+        <div
+          style={{
+            fontSize: 38,
+            fontWeight: 700,
+            letterSpacing: "-0.03em",
+            color: dark ? "#fff" : INK,
+            whiteSpace: "nowrap",
+            clipPath: `inset(-10% ${(1 - ip(f, [at + 4, at + 16], [0, 1])) * 100}% -10% 0)`,
+          }}
+        >
+          {title}
+        </div>
         {sub ? <div style={{ fontSize: 26, fontWeight: 500, color: dark ? "rgba(255,255,255,.8)" : GREY, marginTop: 2 }}>{sub}</div> : null}
       </div>
       {right}
@@ -298,10 +309,10 @@ export const RealCestasV8: React.FC = () => {
 
         {/* ---------- 6. produtos selecionados ---------- */}
         {[
-          ["img/prod_panetone.jpg", "Panetones e chocotones", 452],
-          ["img/prod_vinho.jpg", "Vinhos e espumantes", 460],
-          ["img/prod_chocolate.jpg", "Chocolates e doces", 468],
-          ["img/prod_snacks.jpg", "Snacks e salgados", 476],
+          ["img/prod_panetone.jpg", "Panetones e chocotones", 446],
+          ["img/prod_vinho.jpg", "Vinhos e espumantes", 458],
+          ["img/prod_chocolate.jpg", "Chocolates e doces", 470],
+          ["img/prod_snacks.jpg", "Snacks e salgados", 482],
         ].map(([ic, t, at], i) => (
           <Info key={t as string} f={f} at={at as number} out={490} top={1180 + i * 140} icon="" img={ic as string} title={t as string} right={<div style={{ width: 46, height: 46, borderRadius: "50%", background: OR, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, fontWeight: 800 }}>✓</div>} />
         ))}
