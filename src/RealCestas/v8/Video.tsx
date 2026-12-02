@@ -61,7 +61,21 @@ const Cap: React.FC<{ lines: L[]; top: number; out?: number }> = ({ lines, top, 
               const v = ip(f, [s, s + 12], [0, 1]);
               const hi = w.startsWith("*");
               return (
-                <span key={wi} style={{ display: "inline-block", marginRight: "0.24em", opacity: v, filter: v < 0.99 ? `blur(${(1 - v) * 12}px)` : undefined, color: hi ? l.accent ?? OR : undefined }}>
+                <span
+                  key={wi}
+                  style={{
+                    display: "inline-block",
+                    marginRight: "0.24em",
+                    opacity: v,
+                    filter: v < 0.99 ? `blur(${(1 - v) * 12}px)` : undefined,
+                    color: hi ? l.accent ?? OR : undefined,
+                    // linha grande: a palavra "cai" com um pequeno impacto
+                    scale: l.size > 70 ? interpolate(f, [s, s + 16], [1.35, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) }) : undefined,
+                    transformOrigin: "50% 80%",
+                    // palavra de destaque: as letras se abrem e se juntam
+                    letterSpacing: hi ? `${interpolate(f, [s, s + 22], [0.3, l.size > 70 ? -0.045 : -0.02], { ...clamp, easing: ease })}em` : undefined,
+                  }}
+                >
                   {w.replace(/\*/g, "")}
                 </span>
               );
@@ -158,6 +172,7 @@ const ORBIT = [
 const Orbit: React.FC<{ f: number }> = ({ f }) => {
   if (f < 116 || f >= 237) return null;
   const rot = ip(f, [118, 150, 192, 200, 220], [0, 0, 120, 120, 240]);
+  const speed = Math.abs(rot - ip(f - 1, [118, 150, 192, 200, 220], [0, 0, 120, 120, 240]));
   const on = ip(f, [118, 140], [0, 1]);
   const R = 560;
   const items = ORBIT.map((it, i) => {
@@ -183,11 +198,66 @@ const Orbit: React.FC<{ f: number }> = ({ f }) => {
               width: w,
               height: h,
               opacity: on * (0.25 + 0.75 * it.k),
-              filter: `${SHADOW}${it.k < 0.97 ? ` blur(${(1 - it.k) * 9}px)` : ""}`,
+              filter: `${SHADOW}${it.k < 0.97 || speed > 0.5 ? ` blur(${(1 - it.k) * 9 + speed * 0.9}px)` : ""}`,
               transform: `perspective(1800px) rotateY(${-Math.sin(((it.i * 120 - rot) * Math.PI) / 180) * 35}deg)`,
             }}
           >
             <Img src={staticFile(it.src)} style={{ width: "100%", height: "100%" }} />
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
+
+/** Contador que rola como odômetro (cada dígito numa coluna). */
+const Odometer: React.FC<{ value: number }> = ({ value }) => {
+  const digits = [Math.floor(value / 10), value % 10];
+  return (
+    <span style={{ display: "inline-flex", height: "1em", overflow: "hidden", lineHeight: 1 }}>
+      {digits.map((d, i) => (
+        <span key={i} style={{ display: i === 0 && value < 9.6 ? "none" : "inline-flex", flexDirection: "column", translate: `0px ${-d}em`, filter: Math.abs(d - Math.round(d)) > 0.05 ? `blur(${Math.abs(d - Math.round(d)) * 6}px)` : undefined }}>
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n, k) => (
+            <span key={k} style={{ height: "1em" }}>
+              {n}
+            </span>
+          ))}
+        </span>
+      ))}
+    </span>
+  );
+};
+
+/** As três caixas caem uma a uma e se empilham (26 anos). */
+const STACK = [
+  { src: "img/mock_vermelha.png", x: 330, y: 1130, w: 430, aspect: 1163 / 1100, at: 704 },
+  { src: "img/mock_azul.png", x: 560, y: 1150, w: 400, aspect: 1156 / 1100, at: 714 },
+  { src: "img/mock_verde.png", x: 770, y: 1180, w: 350, aspect: 1152 / 1100, at: 724 },
+];
+const Stack: React.FC<{ f: number }> = ({ f }) => {
+  if (f < 700 || f > 820) return null;
+  return (
+    <>
+      {STACK.map((b) => {
+        const drop = interpolate(f, [b.at, b.at + 20], [0, 1], { ...clamp, easing: Easing.bounce });
+        const out = ip(f, [792, 814], [0, 1]);
+        const h = b.w * b.aspect;
+        return (
+          <div
+            key={b.src}
+            style={{
+              position: "absolute",
+              left: b.x - b.w / 2,
+              top: b.y - h / 2 - (1 - drop) * 320 + out * 260,
+              width: b.w,
+              height: h,
+              opacity: interpolate(f, [b.at, b.at + 8], [0, 1], clamp) * (1 - out),
+              rotate: `${(1 - drop) * (b.x < 540 ? -10 : 10)}deg`,
+              filter: `${SHADOW}${out > 0.01 || drop < 0.6 ? ` blur(${out * 12 + Math.max(0, 0.6 - drop) * 14}px)` : ""}`,
+            }}
+          >
+            <Img src={staticFile(b.src)} style={{ width: "100%", height: "100%" }} />
           </div>
         );
       })}
@@ -345,7 +415,7 @@ export const RealCestasV8: React.FC = () => {
             filter: f > 366 ? `blur(${ip(f, [366, 378], [0, 12])}px)` : undefined,
           }}
         >
-          {Math.round(ip(f, [320, 350], [0, 14]))}
+          <Odometer value={ip(f, [320, 352], [0, 14])} />
         </div>
         <Obj src="img/mock_tres.png" aspect={A.trio} keys={[[310, 540, 1100, 1300, 0, 0, 16], [332, 540, 1080, 960, 1, 0, 0], [368, 540, 1080, 960, 1], [388, 540, 1060, 900, 0, 0, 8]]} />
         <Cap top={300} out={408} lines={[{ t: "e 4 modelos de", size: 54, weight: 500, color: "#fff", at: 380 }, { t: "Baú Artesanal", size: 112, color: "#fff", accent: CREAM, at: 388 }]} />
@@ -452,7 +522,7 @@ export const RealCestasV8: React.FC = () => {
             { t: "de milhares de *famílias!*", size: 84, color: "#0F4677", at: 738 },
           ]}
         />
-        <Obj src="img/mock_tres.png" aspect={A.trio} keys={[[704, 540, 1260, 860, 0, 0, 12], [726, 540, 1160, 920, 1, 0, 0], [792, 540, 1160, 920, 1], [816, 540, 1400, 900, 0, 0, 12]]} />
+        <Stack f={f} />
         <Floor y={1390} w={880} o={ip(f, [712, 730, 790, 806], [0, 1, 1, 0])} />
 
         <Obj src="img/logo_v.png" shadow={false} aspect={A.logoV} keys={[[796, 540, 560, 260, 0, 0, 8], [818, 540, 600, 330, 1, 0, 0], [960, 540, 600, 330, 1]]} />
