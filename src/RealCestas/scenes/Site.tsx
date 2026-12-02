@@ -5,11 +5,11 @@ import { Camera, HandPath, Pill, ZoomIn, clamp, easeOut } from "../motion";
 import { colors, fonts } from "../theme";
 
 // O site é desenhado em 904x1604 e ampliado para ocupar o quadro inteiro (1080x1920)
-const SW = 904;
-const SH = 1604;
+export const SW = 904;
+export const SH = 1604;
 const SCALE = 1080 / SW;
 
-const TopBar: React.FC = () => (
+export const TopBar: React.FC = () => (
   <div
     style={{
       background: colors.orange,
@@ -49,7 +49,7 @@ const TopBar: React.FC = () => (
   </div>
 );
 
-const LogoBar: React.FC<{ icon?: string }> = ({ icon = "☰" }) => (
+export const LogoBar: React.FC<{ icon?: string }> = ({ icon = "☰" }) => (
   <div
     style={{
       background: "#fff",
@@ -75,7 +75,7 @@ const Page: React.FC<{ children: React.ReactNode; style?: React.CSSProperties; b
   </div>
 );
 
-const Home: React.FC = () => {
+export const Home: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <Page bg="#fff">
@@ -132,7 +132,7 @@ const Home: React.FC = () => {
   );
 };
 
-const Menu: React.FC<{ at: number; tap: number }> = ({ at, tap }) => {
+export const Menu: React.FC<{ at: number; tap: number }> = ({ at, tap }) => {
   const frame = useCurrentFrame();
   const item = (i: number): React.CSSProperties => ({
     opacity: interpolate(frame, [at + 4 + i * 2, at + 12 + i * 2], [0, 1], clamp),
@@ -198,7 +198,7 @@ const Card: React.FC<{ img: string; name: string; pressed?: boolean }> = ({ img,
   </div>
 );
 
-const Lista: React.FC<{ at: number; tap: number }> = ({ at, tap }) => {
+export const Lista: React.FC<{ at: number; tap: number }> = ({ at, tap }) => {
   const frame = useCurrentFrame();
   return (
     <Page
@@ -223,7 +223,7 @@ const Lista: React.FC<{ at: number; tap: number }> = ({ at, tap }) => {
   );
 };
 
-const Detalhes: React.FC<{ at: number; tap: number }> = ({ at, tap }) => {
+export const Detalhes: React.FC<{ at: number; tap: number }> = ({ at, tap }) => {
   const frame = useCurrentFrame();
   return (
     <Page
@@ -311,7 +311,7 @@ const Field: React.FC<{ label: string; value: string; req?: boolean; h?: number;
   </div>
 );
 
-const Formulario: React.FC<{ at: number; tap: number; fields: { start: number; text: string }[] }> = ({ at, tap, fields: f }) => {
+export const Formulario: React.FC<{ at: number; tap: number; fields: { start: number; text: string }[] }> = ({ at, tap, fields: f }) => {
   const frame = useCurrentFrame();
   const cur = f.findIndex((x, i) => frame >= x.start && (i === f.length - 1 || frame < f[i + 1].start));
   return (
@@ -375,7 +375,7 @@ const Formulario: React.FC<{ at: number; tap: number; fields: { start: number; t
 };
 
 // Linha do tempo do site (quadros locais)
-const T = {
+export const T = {
   menu: 42,
   menuTap: 79,
   lista: 99,
@@ -387,7 +387,7 @@ const T = {
   end: 327,
 };
 
-const FIELDS = [
+export const FIELDS = [
   { start: 242, text: "Exemplo Ltda." },
   { start: 258, text: "(11) 9XXXX-XXXX" },
   { start: 274, text: "contato@exemplo.com.br" },

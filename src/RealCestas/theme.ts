@@ -34,10 +34,9 @@ export const SCENES = {
   abertura: 240, // Neste Natal · família · colaboradores · clientes
   conheca: 69,
   minutos: 84,
-  site: 327, // site → menu → lista → detalhes → orçamento
-  whatsapp: 207,
+  celular: 534, // site → orçamento → WhatsApp
   facil: 54,
-  assinatura: 207,
+  final: 207,
 } as const;
 
 export const TOTAL_FRAMES = Object.values(SCENES).reduce((a, b) => a + b, 0);
