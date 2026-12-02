@@ -209,7 +209,7 @@ const Orbit: React.FC<{ f: number }> = ({ f }) => {
               width: w,
               height: h,
               opacity: on * Math.max(0, (it.k - 0.25) / 0.75) ** 1.5,
-              filter: `${SHADOW}${it.k < 0.97 || speed > 0.5 ? ` blur(${(1 - it.k) * 6 + speed * 0.25}px)` : ""}`,
+              filter: `${it.src.includes("extravaganza") ? "" : SHADOW}${it.k < 0.97 || speed > 0.5 ? ` blur(${(1 - it.k) * 6 + speed * 0.25}px)` : ""}`,
               transform: `perspective(1800px) rotateY(${-Math.sin(((it.i * 120 - rot) * Math.PI) / 180) * 35}deg)`,
             }}
           >
@@ -387,7 +387,7 @@ export const RealCestasV8: React.FC = () => {
         {/* ---------- 3. clientes (a caixa cresce e vira o baú) ---------- */}
         <Cap top={300} out={238} lines={[{ t: "e os seus", size: 54, weight: 500, color: GREY, at: 210 }, { t: "*clientes*", size: 132, color: INK, accent: RED, at: 216 }]} />
         {/* o baú encolhe até virar o símbolo da logo */}
-        <Obj src="img/18extravaganza.png" aspect={A.bau} keys={[[226, 540, 1070, 980, 0], [227, 540, 1070, 980, 1], [240, 540, 1066, 980, 1], [258, 186, 880, 170, 0, 0, 4]]} />
+        <Obj src="img/18extravaganza.png" shadow={false} aspect={A.bau} keys={[[226, 540, 1070, 980, 0], [227, 540, 1070, 980, 1], [240, 540, 1066, 980, 1], [258, 186, 880, 170, 0, 0, 4]]} />
         <Floor y={1330} w={940} o={ip(f, [210, 222, 236, 250], [0, 1, 1, 0])} />
 
         {/* ---------- 4. Conheça a Real Cestas → mergulho no símbolo ---------- */}
@@ -430,7 +430,7 @@ export const RealCestasV8: React.FC = () => {
         <Obj src="img/mock_tres.png" aspect={A.trio} keys={[[310, 540, 1100, 1300, 0, 0, 16], [332, 540, 1080, 960, 1, 0, 0], [368, 540, 1080, 960, 1], [388, 540, 1060, 900, 0, 0, 8]]} />
         <Cap top={300} out={408} lines={[{ t: "e 4 modelos de", size: 54, weight: 500, color: "#fff", at: 380 }, { t: "Baú Artesanal", size: 112, color: "#fff", accent: CREAM, at: 388 }]} />
         {/* o mesmo baú fica; a câmera aproxima e depois atravessa */}
-        <Obj src="img/16premium.png" aspect={A.bau} keys={[[370, 540, 1060, 900, 0, 0, 8], [388, 540, 1060, 980, 1, 0, 0], [424, 540, 1060, 980, 1], [446, 540, 860, 860, 1], [494, 540, 860, 860, 1], [514, 540, 900, 2600, 0, 0, 18]]} />
+        <Obj src="img/16premium.png" shadow={false} aspect={A.bau} keys={[[370, 540, 1060, 900, 0, 0, 8], [388, 540, 1060, 980, 1, 0, 0], [424, 540, 1060, 980, 1], [446, 540, 860, 860, 1], [494, 540, 860, 860, 1], [514, 540, 900, 2600, 0, 0, 18]]} />
         <Floor y={1330} w={940} o={ip(f, [326, 340, 424, 446], [0, 1, 1, 0])} />
         <Floor y={1100} w={820} o={ip(f, [430, 446, 488, 500], [0, 1, 1, 0])} />
 
