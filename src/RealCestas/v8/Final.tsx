@@ -35,7 +35,7 @@ export const RealCestasFinal: React.FC = () => (
     <Audio
       src={staticFile("audio/trilha.wav")}
       volume={(f) =>
-        interpolate(f, [0, 12, 1146, 1158, 1164, FINAL_FRAMES], [0, 0.06, 0.06, 0.1, 0.1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+        interpolate(f, [0, 12, 1146, 1158, 1164, FINAL_FRAMES], [0, 0.25, 0.25, 0.4, 0.4, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
       }
     />
   </AbsoluteFill>
