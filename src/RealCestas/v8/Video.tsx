@@ -124,13 +124,13 @@ const Depth: React.FC<{ f: number; cam: number; on: number; items: { src: string
           key={i}
           style={{
             position: "absolute",
-            left: it.x - it.w / 2 + Math.sin(f / 70 + i) * 12 * it.z,
-            top: it.y - (it.w * it.aspect) / 2 + Math.cos(f / 80 + i) * 10 * it.z,
+            left: it.x - it.w / 2,
+            top: it.y - (it.w * it.aspect) / 2,
             width: it.w,
             opacity: on * (it.z > 1 ? 0.9 : 0.55),
             filter: `blur(${it.blur}px)`,
             scale: 1 + (cam - 1) * it.z * 2,
-            rotate: `${Math.sin(f / 90 + i) * 4}deg`,
+            
           }}
         >
           <Img src={staticFile(it.src)} style={{ width: "100%" }} />
@@ -196,8 +196,8 @@ export const RealCestasV8: React.FC = () => {
   // câmera: deriva lenta + pulsos de desfoque/zoom nas passagens
   const pulses = [126, 168, 210, 248, 306, 376, 500, 600, 700, 802];
   const bump = pulses.reduce((a, p) => Math.max(a, Math.max(0, 1 - Math.abs(f - p) / 12)), 0);
-  const camScale = 1 + 0.02 * Math.sin(f / 130) + 0.03 * bump;
-  const camRot = Math.sin(f / 160) * 0.5 + bump * 0.6;
+  const camScale = 1 + 0.03 * (f / 960) + 0.015 * bump;
+  const camRot = 0;
 
   // logo → mergulho no símbolo laranja (vira o fundo da cena seguinte)
   const dive = ip(f, [292, 316], [0, 1]);
@@ -256,9 +256,9 @@ export const RealCestasV8: React.FC = () => {
 
         {/* ---------- 2. família → colaboradores (a caixa gira e vira a outra) ---------- */}
         <Cap top={300} out={160} lines={[{ t: "a sua", size: 54, weight: 500, color: "#fff", at: 128 }, { t: "*família*", size: 132, color: "#fff", accent: CREAM, at: 134 }]} />
-        <Obj src="img/mock_verde.png" aspect={A.verde} keys={[[118, 560, 1090, 380, 0, 0, 10], [140, 540, 1080, 620, 1, 0, 0], [158, 540, 1080, 640, 1, 0], [178, 540, 1160, 1500, 0, 0, 18]]} />
+        <Obj src="img/mock_verde.png" aspect={A.verde} keys={[[118, 560, 1090, 380, 0, 0, 10], [140, 540, 1080, 620, 1, 0, 0], [150, 540, 1080, 640, 1, 0], [190, 540, 1160, 1500, 0, 0, 18]]} />
         <Cap top={300} out={198} lines={[{ t: "seus", size: 54, weight: 500, color: "#fff", at: 168 }, { t: "*colaboradores*", size: 118, color: "#fff", accent: CREAM, at: 172 }]} />
-        <Obj src="img/mock_vermelha.png" aspect={A.verm} keys={[[160, 540, 1050, 300, 0, 0, 10], [180, 540, 1080, 640, 1, 0, 0], [198, 540, 1080, 660, 1, 0], [218, 540, 1060, 980, 0, 0, 8]]} />
+        <Obj src="img/mock_vermelha.png" aspect={A.verm} keys={[[150, 540, 1050, 300, 0, 0, 10], [192, 540, 1080, 640, 1, 0, 0], [198, 540, 1080, 660, 1, 0], [218, 540, 1060, 980, 0, 0, 8]]} />
         <Floor y={1360} w={680} o={ip(f, [128, 140, 200, 214], [0, 1, 1, 0])} />
 
         {/* ---------- 3. clientes (a caixa cresce e vira o baú) ---------- */}
