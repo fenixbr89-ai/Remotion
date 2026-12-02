@@ -11,7 +11,7 @@ const CREAM = "#ffe2c6";
 const SOFTW = "rgba(255,255,255,.86)";
 // Cenas em fundo laranja (cor da marca) alternando com cenas claras
 const ORANGE_KEYS: [number, number][] = [
-  [0, 0], [112, 0], [124, 1], [228, 1], [240, 0], [298, 0], [310, 1], [414, 1], [426, 0], [498, 0], [510, 1], [598, 1], [610, 0], [800, 0], [812, 1],
+  [0, 0], [112, 0], [124, 1], [186, 1], [198, 0], [298, 0], [310, 1], [414, 1], [426, 0], [498, 0], [510, 1], [598, 1], [610, 0], [800, 0], [812, 1],
 ];
 
 
@@ -66,7 +66,7 @@ export const RealCestasV6: React.FC = () => {
       <Win f={f} a={118} b={232}>
         <Head text="A sua _família._" at={120} out={148} size={110} top={280} color="#fff" accent={CREAM} accent2={CREAM} />
         <Head text="Seus _colaboradores._" at={154} out={186} size={100} top={280} color="#fff" accent={CREAM} accent2={CREAM} />
-        <Head text="E os seus _clientes._" at={194} out={222} size={104} top={280} color="#fff" accent={CREAM} accent2={CREAM} />
+        <Head text="E os seus _clientes._" at={194} out={222} size={104} top={280} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 620, height: 900, ...soft(f, 118, 222, 20, 80) }}>
           {["img/mock_verde.png", "img/mock_vermelha.png", "img/18extravaganza.png"].map((src, i) => {
             const d = i - active;
