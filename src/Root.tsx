@@ -1,5 +1,7 @@
 import { Composition, Folder } from "remotion";
 import { HelloWorld } from "./HelloWorld";
+import { RealCestasNatal } from "./RealCestas/RealCestasNatal";
+import { TOTAL_FRAMES } from "./RealCestas/theme";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -34,6 +36,14 @@ export const RemotionRoot: React.FC = () => {
           }}
         />
       </Folder>
+      <Composition
+        id="RealCestasNatal"
+        component={RealCestasNatal}
+        durationInFrames={TOTAL_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         // You can take the "id" to render a video:
         // bunx remotion render HelloWorld

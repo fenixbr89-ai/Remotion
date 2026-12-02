@@ -5,3 +5,9 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Arquivos licenciados / do cliente — não versionar em repositório público
+public/sfx/
+public/audio/
+public/img/
+real-cestas-natal-2026/video/
