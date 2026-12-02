@@ -57,8 +57,8 @@ const Cap: React.FC<{ lines: L[]; top: number; out?: number }> = ({ lines, top, 
         return (
           <div key={li} style={{ fontSize: l.size, fontWeight: l.weight ?? 700, letterSpacing: l.size > 70 ? "-0.045em" : "-0.02em", lineHeight: 1.12, color: l.color, whiteSpace: "nowrap" }}>
             {words.map((w, wi) => {
-              const s = l.at + wi * 4;
-              const v = ip(f, [s, s + 12], [0, 1]);
+              const s = l.at + wi * 6;
+              const v = ip(f, [s, s + 8], [0, 1]);
               const hi = w.startsWith("*");
               return (
                 <span
@@ -66,14 +66,9 @@ const Cap: React.FC<{ lines: L[]; top: number; out?: number }> = ({ lines, top, 
                   style={{
                     display: "inline-block",
                     marginRight: "0.24em",
-                    opacity: v,
-                    filter: v < 0.99 ? `blur(${(1 - v) * 12}px)` : undefined,
                     color: hi ? l.accent ?? OR : undefined,
-                    // linha grande: a palavra "cai" com um pequeno impacto
-                    scale: l.size > 70 ? interpolate(f, [s, s + 16], [1.35, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) }) : undefined,
-                    transformOrigin: "50% 80%",
-                    // palavra de destaque: as letras se abrem e se juntam
-                    letterSpacing: hi ? `${interpolate(f, [s, s + 22], [0.3, l.size > 70 ? -0.045 : -0.02], { ...clamp, easing: ease })}em` : undefined,
+                    // palavra por palavra, revelada da esquerda para a direita
+                    clipPath: `inset(-20% ${(1 - v) * 100}% -20% -2%)`,
                   }}
                 >
                   {w.replace(/\*/g, "")}
