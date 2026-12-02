@@ -132,6 +132,51 @@ footer p{max-width:760px;margin:6px auto}
   .pain,.who{grid-template-columns:1fr}
   .guar{flex-direction:column;text-align:center}
 }
+
+/* ===== melhorias v2 ===== */
+.trust{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:800;color:#cfe0d6}
+.trust span{display:flex;align-items:center;gap:6px}
+.trust svg{width:16px;height:16px}
+.pain div{display:flex;gap:12px;align-items:center}
+.pain div:before{content:"";flex:0 0 24px;height:24px;border-radius:50%;background:#fbe3df url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%23c0392b' stroke-width='3.2' stroke-linecap='round' d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/14px no-repeat}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-34px;position:relative;z-index:2}
+.stats div{background:#fff;border-radius:14px;padding:16px 10px;text-align:center;box-shadow:0 10px 26px rgba(31,77,58,.15)}
+.stats b{display:block;font-family:"Playfair Display";font-size:34px;color:var(--green);line-height:1}
+.stats span{font-size:13px;font-weight:800;color:var(--muted)}
+.budget{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.budget img{border-radius:16px;box-shadow:0 16px 40px rgba(31,77,58,.18)}
+.bigprice{font-family:"Playfair Display";font-size:56px;color:var(--green);line-height:1;margin:8px 0}
+.bigprice small{font-family:Nunito;font-size:18px;color:var(--muted);font-weight:800}
+.budget ul{padding-left:20px;margin:14px 0 0}.budget li{margin:7px 0}
+.bonus{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bon{background:#fff;border:2px solid var(--gold);border-radius:18px;padding:24px 20px 20px;position:relative;text-align:center}
+.bon .gift{width:58px;height:58px;margin:0 auto 10px}
+.bon .lbl{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:12px;font-weight:900;letter-spacing:.1em;padding:4px 12px;border-radius:20px;white-space:nowrap}
+.bon h3{margin:0 0 6px;color:var(--green)}
+.bon p{margin:0;color:var(--muted);font-size:15px}
+.bon .free{display:inline-block;margin-top:10px;font-weight:900;color:#2f8a43;font-size:14px}
+.bon .free s{color:var(--muted);font-weight:700;margin-right:6px}
+.guar{gap:34px;padding:34px;border:2px solid #efe2c2;background:linear-gradient(135deg,#fffaf0,#fff)}
+.seal7{flex:0 0 190px;width:190px;height:auto;filter:drop-shadow(0 12px 18px rgba(120,80,0,.28))}
+.guar h3{font-size:28px}
+.guar ul{list-style:none;padding:0;margin:14px 0 0}
+.guar li{padding-left:28px;position:relative;margin:7px 0;font-weight:700;color:var(--ink)}
+.guar li:before{content:"";position:absolute;left:0;top:3px;width:19px;height:19px;border-radius:50%;background:#2fb35a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='3.4' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,253,249,.97);border-top:1px solid var(--line);padding:10px 14px;display:none;box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+.sticky a{display:block;background:linear-gradient(180deg,#2fb35a,#1f8f45);color:#fff;text-align:center;font-weight:900;text-decoration:none;padding:14px;border-radius:12px;font-size:17px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+.card .save{display:inline-block;background:#fdecea;color:var(--red);font-weight:900;font-size:14px;border-radius:8px;padding:4px 10px;margin:8px 0 4px}
+@media (max-width:820px){
+  .stats{grid-template-columns:1fr 1fr;margin-top:-26px}
+  .budget,.bonus{grid-template-columns:1fr}
+  .gal{grid-template-columns:repeat(3,1fr);gap:8px}
+  .gal figcaption{font-size:12px;padding:18px 7px 7px}
+  .seal7{flex-basis:auto;width:170px}
+  .sticky.show{display:block}
+  .guar ul{text-align:left;display:inline-block}
+  body{padding-bottom:76px}
+}
 </style>
 </head>
 <body>
@@ -152,6 +197,11 @@ footer p{max-width:760px;margin:6px auto}
         <li>Treinos em casa com desenho e vídeo</li>
       </ul>
       <a class="btn" href="#oferta">QUERO MEU GUIA AGORA<small>Acesso imediato no seu celular</small></a>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#2fb35a" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Compra segura</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#2fb35a" stroke-width="2.4"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Acesso imediato</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#2fb35a" stroke-width="2.4"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>7 dias de garantia</span>
+      </div>
     </div>
     <div class="mock">
       <div class="book" role="img" aria-label="Capa do Guia para perder 10 quilos"></div>
@@ -160,6 +210,13 @@ footer p{max-width:760px;margin:6px auto}
     </div>
   </div>
 </header>
+
+<div class="wrap"><div class="stats reveal">
+  <div><b>24</b><span>dias de cardápio</span></div>
+  <div><b>30</b><span>receitas com foto</span></div>
+  <div><b>13</b><span>exercícios com vídeo</span></div>
+  <div><b>64</b><span>páginas</span></div>
+</div></div>
 
 <!-- ================= DOR ================= -->
 <section>
@@ -184,12 +241,12 @@ footer p{max-width:760px;margin:6px auto}
     <h2>O que você recebe</h2>
     <p class="sub">Um guia de 64 páginas, em PDF, para abrir no celular ou imprimir.</p>
     <div class="items">
-      <div class="item"><div class="ph" style="background-image:url(img/dia.jpg)"></div><div class="tx"><h3><span class="num">1</span>Cardápio de 24 dias</h3><p>Uma página para cada dia, com as 6 refeições, o horário e a foto de cada prato.</p></div></div>
-      <div class="item"><div class="ph" style="background-image:url(img/receitas.jpg)"></div><div class="tx"><h3><span class="num">2</span>30 receitas baratas</h3><p>Cuscuz com ovo, arroz com frango, carne de panela, panqueca de banana... Passo a passo e com foto.</p></div></div>
-      <div class="item"><div class="ph" style="background-image:url(img/compras.jpg)"></div><div class="tx"><h3><span class="num">3</span>Lista de compras com preços</h3><p>O que comprar, quanto comprar e quanto custa. Comida de mercado de bairro e de feira.</p></div></div>
-      <div class="item"><div class="ph" style="background-image:url(img/exercicios.jpg)"></div><div class="tx"><h3><span class="num">4</span>Treinos em casa</h3><p>Sem academia e sem aparelhos. Cada exercício tem desenho e vídeo para você fazer junto.</p></div></div>
-      <div class="item"><div class="ph" style="background-image:url(img/meta.jpg)"></div><div class="tx"><h3><span class="num">5</span>O caminho até os 10 kg</h3><p>O plano para continuar depois do Natal e chegar aos 10 quilos sem efeito sanfona.</p></div></div>
-      <div class="item"><div class="ph" style="background-image:url(img/p616354.jpg)"></div><div class="tx"><h3><span class="num">6</span>Ceia de Natal leve</h3><p>Como aproveitar a festa com a família sem estragar tudo o que você conquistou.</p></div></div>
+      <div class="item reveal"><div class="ph" style="background-image:url(img/dia.jpg)"></div><div class="tx"><h3><span class="num">1</span>Cardápio de 24 dias</h3><p>Uma página para cada dia, com as 6 refeições, o horário e a foto de cada prato.</p></div></div>
+      <div class="item reveal"><div class="ph" style="background-image:url(img/receitas.jpg)"></div><div class="tx"><h3><span class="num">2</span>30 receitas baratas</h3><p>Cuscuz com ovo, arroz com frango, carne de panela, panqueca de banana... Passo a passo e com foto.</p></div></div>
+      <div class="item reveal"><div class="ph" style="background-image:url(img/compras.jpg)"></div><div class="tx"><h3><span class="num">3</span>Lista de compras com preços</h3><p>O que comprar, quanto comprar e quanto custa. Comida de mercado de bairro e de feira.</p></div></div>
+      <div class="item reveal"><div class="ph" style="background-image:url(img/exercicios.jpg)"></div><div class="tx"><h3><span class="num">4</span>Treinos em casa</h3><p>Sem academia e sem aparelhos. Cada exercício tem desenho e vídeo para você fazer junto.</p></div></div>
+      <div class="item reveal"><div class="ph" style="background-image:url(img/meta.jpg)"></div><div class="tx"><h3><span class="num">5</span>O caminho até os 10 kg</h3><p>O plano para continuar depois do Natal e chegar aos 10 quilos sem efeito sanfona.</p></div></div>
+      <div class="item reveal"><div class="ph" style="background-image:url(img/p616354.jpg)"></div><div class="tx"><h3><span class="num">6</span>Ceia de Natal leve</h3><p>Como aproveitar a festa com a família sem estragar tudo o que você conquistou.</p></div></div>
     </div>
     <a class="btn" href="#oferta">QUERO COMEÇAR HOJE<small>Acesso imediato no seu celular</small></a>
   </div>
@@ -220,21 +277,48 @@ footer p{max-width:760px;margin:6px auto}
     <h2>Como funciona</h2>
     <p class="sub">Simples assim. Todo dia.</p>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Faça as compras</h3><p>Leve a lista pronta ao mercado. Ela já diz quanto você vai gastar.</p></div>
-      <div class="step"><div class="n">2</div><h3>Abra a página do dia</h3><p>Coma o que está na página: café, lanche, almoço, café da tarde, jantar e ceia.</p></div>
-      <div class="step"><div class="n">3</div><h3>Faça o treino</h3><p>De 20 a 40 minutos em casa, seguindo o desenho e o vídeo de cada exercício.</p></div>
+      <div class="step reveal"><div class="n">1</div><h3>Faça as compras</h3><p>Leve a lista pronta ao mercado. Ela já diz quanto você vai gastar.</p></div>
+      <div class="step reveal"><div class="n">2</div><h3>Abra a página do dia</h3><p>Coma o que está na página: café, lanche, almoço, café da tarde, jantar e ceia.</p></div>
+      <div class="step reveal"><div class="n">3</div><h3>Faça o treino</h3><p>De 20 a 40 minutos em casa, seguindo o desenho e o vídeo de cada exercício.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUANTO CUSTA COMER BEM ================= -->
+<section style="background:var(--cream)">
+  <div class="wrap budget">
+    <img class="reveal" src="img/compras.jpg" alt="Página da lista de compras com preços">
+    <div class="reveal">
+      <span class="tag" style="color:var(--red);border-color:#f0c9c3;background:#fff">Cabe no bolso</span>
+      <h2 style="text-align:left;margin-top:12px">Comer bem não precisa ser caro</h2>
+      <div class="bigprice">R$ 155 <small>por semana, para 1 pessoa</small></div>
+      <p style="color:var(--muted);margin:0">É o que custa, em média, a compra da semana do guia: perto do preço de uma cesta básica no mês. E a lista já vem pronta, com quantidade e preço.</p>
+      <ul><li>Nada de quinoa, salmão ou suplemento</li><li>Ovo, frango, arroz, feijão, cuscuz e legumes de feira</li><li>Dicas para gastar ainda menos</li></ul>
     </div>
   </div>
 </section>
 
 <!-- ================= PARA QUEM ================= -->
-<section style="background:var(--cream)">
+<section>
   <div class="wrap">
     <h2>Para quem é este guia</h2>
     <p class="sub">Seja sincera com você.</p>
     <div class="who">
       <div class="yes"><h3 style="color:#2f8a43">É para você se…</h3><ul><li>Quer emagrecer sem passar fome</li><li>Quer gastar pouco com comida</li><li>Precisa de alguém dizendo o que fazer em cada dia</li><li>Pode treinar 30 minutos em casa</li></ul></div>
       <div class="no"><h3 style="color:var(--red)">Não é para você se…</h3><ul><li>Procura remédio ou fórmula mágica</li><li>Quer perder 10 kg em uma semana</li><li>Está grávida ou amamentando</li><li>Tem menos de 18 anos</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BÔNUS ================= -->
+<section style="background:var(--cream)">
+  <div class="wrap">
+    <h2>E ainda leva 3 presentes</h2>
+    <p class="sub">Comprando hoje, você recebe junto, sem pagar nada a mais.</p>
+    <div class="bonus">
+      <div class="bon reveal"><span class="lbl">BÔNUS 1</span><svg class="gift" viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="32" rx="4" fill="#1f4d3a"/><rect x="4" y="18" width="56" height="12" rx="3" fill="#2f6b4f"/><rect x="28" y="18" width="8" height="40" fill="#e0b04a"/><path d="M32 18c-4-10-16-12-16-4 0 5 10 4 16 4zM32 18c4-10 16-12 16-4 0 5-10 4-16 4z" fill="none" stroke="#e0b04a" stroke-width="4" stroke-linejoin="round"/></svg><h3>Ceia de Natal leve</h3><p>O plano para o dia 24: o que comer, o prato certo e a receita do frango assado de Natal.</p><span class="free"><s>R$ 19,90</s>GRÁTIS</span></div>
+      <div class="bon reveal"><span class="lbl">BÔNUS 2</span><svg class="gift" viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="32" rx="4" fill="#1f4d3a"/><rect x="4" y="18" width="56" height="12" rx="3" fill="#2f6b4f"/><rect x="28" y="18" width="8" height="40" fill="#e0b04a"/><path d="M32 18c-4-10-16-12-16-4 0 5 10 4 16 4zM32 18c4-10 16-12 16-4 0 5-10 4-16 4z" fill="none" stroke="#e0b04a" stroke-width="4" stroke-linejoin="round"/></svg><h3>Plano até os 10 kg</h3><p>O passo a passo para continuar em janeiro, fevereiro e março, sem efeito sanfona.</p><span class="free"><s>R$ 19,90</s>GRÁTIS</span></div>
+      <div class="bon reveal"><span class="lbl">BÔNUS 3</span><svg class="gift" viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="32" rx="4" fill="#1f4d3a"/><rect x="4" y="18" width="56" height="12" rx="3" fill="#2f6b4f"/><rect x="28" y="18" width="8" height="40" fill="#e0b04a"/><path d="M32 18c-4-10-16-12-16-4 0 5 10 4 16 4zM32 18c4-10 16-12 16-4 0 5-10 4-16 4z" fill="none" stroke="#e0b04a" stroke-width="4" stroke-linejoin="round"/></svg><h3>Tabela de progresso</h3><p>Para anotar peso e medidas e marcar os hábitos de cada dia. Ver a evolução anima muito.</p><span class="free"><s>R$ 9,90</s>GRÁTIS</span></div>
     </div>
   </div>
 </section>
@@ -273,6 +357,7 @@ footer p{max-width:760px;margin:6px auto}
       </ul>
       <!-- TROQUE OS PREÇOS AQUI -->
       <div class="from">De R$ 97,00</div>
+      <div class="save">Economize R$ 69,10 hoje</div>
       <div class="price"><small>R$</small>27<small>,90</small></div>
       <div class="parc">ou 3x de R$ 9,98</div>
       <!-- TROQUE O LINK DO CHECKOUT AQUI (Hotmart, Kiwify, Eduzz...) -->
@@ -285,9 +370,25 @@ footer p{max-width:760px;margin:6px auto}
 <!-- ================= GARANTIA ================= -->
 <section>
   <div class="wrap">
-    <div class="guar">
-      <div class="badge"><b>7</b>DIAS DE<br>GARANTIA</div>
-      <div><h3>Risco zero para você</h3><p>Você tem 7 dias para ver o guia por dentro. Se não gostar, é só pedir o dinheiro de volta e você recebe 100%, sem perguntas.</p></div>
+    <div class="guar reveal">
+      <svg class="seal7" viewBox="0 0 220 250" role="img" aria-label="Selo de garantia de 7 dias">
+<defs>
+<linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc8a"/><stop offset=".45" stop-color="#e0b04a"/><stop offset=".75" stop-color="#b8862a"/><stop offset="1" stop-color="#f0cf75"/></linearGradient>
+<linearGradient id="r7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d94436"/><stop offset="1" stop-color="#a52a1f"/></linearGradient>
+<path id="arc7" d="M 110 110 m -64 0 a 64 64 0 1 1 128 0 a 64 64 0 1 1 -128 0"/>
+</defs>
+<path d="M62 175 L44 244 L70 230 L84 252 L100 190 Z" fill="url(#r7)"/>
+<path d="M158 175 L176 244 L150 230 L136 252 L120 190 Z" fill="url(#r7)"/>
+<polygon points="110.0,10.0 118.0,18.4 127.4,11.5 133.8,21.1 144.2,16.0 148.9,26.6 160.0,23.4 162.8,34.6 174.3,33.4 175.1,44.9 186.6,45.7 185.4,57.2 196.6,60.0 193.4,71.1 204.0,75.8 198.9,86.2 208.5,92.6 201.6,102.0 210.0,110.0 201.6,118.0 208.5,127.4 198.9,133.8 204.0,144.2 193.4,148.9 196.6,160.0 185.4,162.8 186.6,174.3 175.1,175.1 174.3,186.6 162.8,185.4 160.0,196.6 148.9,193.4 144.2,204.0 133.8,198.9 127.4,208.5 118.0,201.6 110.0,210.0 102.0,201.6 92.6,208.5 86.2,198.9 75.8,204.0 71.1,193.4 60.0,196.6 57.2,185.4 45.7,186.6 44.9,175.1 33.4,174.3 34.6,162.8 23.4,160.0 26.6,148.9 16.0,144.2 21.1,133.8 11.5,127.4 18.4,118.0 10.0,110.0 18.4,102.0 11.5,92.6 21.1,86.2 16.0,75.8 26.6,71.1 23.4,60.0 34.6,57.2 33.4,45.7 44.9,44.9 45.7,33.4 57.2,34.6 60.0,23.4 71.1,26.6 75.8,16.0 86.2,21.1 92.6,11.5 102.0,18.4" fill="url(#g7)"/>
+<circle cx="110" cy="110" r="84" fill="#1f4d3a"/>
+<circle cx="110" cy="110" r="78" fill="none" stroke="#e0b04a" stroke-width="1.5" stroke-dasharray="2 3"/>
+<circle cx="110" cy="110" r="52" fill="none" stroke="#e0b04a" stroke-width="1.2"/>
+<text font-family="Nunito,Arial" font-weight="900" font-size="12.5" letter-spacing="2.6" fill="#f3d79c"><textPath href="#arc7" startOffset="0">GARANTIA INCONDICIONAL ★ RISCO ZERO ★</textPath></text>
+<text x="110" y="122" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="800" font-size="62" fill="#fff">7</text>
+<text x="110" y="143" text-anchor="middle" font-family="Nunito,Arial" font-weight="900" font-size="15" letter-spacing="3" fill="#f3d79c">DIAS</text>
+</svg>
+      <div><h3>Garantia incondicional de 7 dias</h3><p>Compre, baixe e veja o guia por dentro. Se por qualquer motivo você não gostar, é só pedir o reembolso dentro de 7 dias e recebe 100% do dinheiro de volta.</p>
+      <ul><li>Sem perguntas e sem burocracia</li><li>Você pede direto pela plataforma de pagamento</li><li>O risco é todo nosso</li></ul></div>
     </div>
   </div>
 </section>
@@ -316,12 +417,25 @@ footer p{max-width:760px;margin:6px auto}
   <p>Este site não faz parte do Facebook, Instagram ou Google e não é endossado por eles.</p>
 </footer>
 
+<div class="sticky" id="sticky"><a href="#oferta">QUERO MEU GUIA AGORA</a></div>
+
 <script>
 (function(){
   var hoje=new Date(), natal=new Date(hoje.getFullYear(),11,25);
   if(hoje>natal) natal=new Date(hoje.getFullYear()+1,11,25);
   var d=Math.ceil((natal-hoje)/86400000);
   document.getElementById('dias').textContent=d;
+})();
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+  var st=document.getElementById('sticky'),hero=document.querySelector('.hero'),of=document.getElementById('oferta');
+  window.addEventListener('scroll',function(){
+    var past=hero.getBoundingClientRect().bottom<0, atOffer=of.getBoundingClientRect().top<innerHeight&&of.getBoundingClientRect().bottom>0;
+    st.classList.toggle('show',past&&!atOffer);
+  },{passive:true});
 })();
 </script>
 </body>
