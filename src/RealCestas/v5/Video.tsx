@@ -94,14 +94,14 @@ const Floor: React.FC<{ y: number; w: number; o?: number }> = ({ y, w, o = 1 }) 
 );
 
 // ---------------- iPhone (proporção real) ----------------
-const K = 0.84; // escala da tela
+const K = 0.6; // escala da tela
 const STATUS = 150; // altura da barra de status (coordenadas da página)
 const SCR_W = SW * K; // ~759
 const SCR_H = (SH + STATUS) * K; // ~1646  → 2,17:1 como um iPhone
-const BEZ = 14;
+const BEZ = 11;
 const PH_W = SCR_W + BEZ * 2;
 const PH_X = 540 - PH_W / 2;
-const PH_Y = 330;
+const PH_Y = 400;
 
 const Hand: React.FC<{ x: number; y: number; press: number; o: number }> = ({ x, y, press, o }) => (
   <svg
@@ -194,7 +194,7 @@ const IPhone: React.FC<{ f: number }> = ({ f }) => {
           top: PH_Y,
           width: PH_W,
           height: SCR_H + BEZ * 2,
-          borderRadius: 128,
+          borderRadius: PH_W * 0.163,
           padding: BEZ,
           background: "linear-gradient(135deg,#8e8e93 0%,#3a3a3c 18%,#1c1c1e 50%,#3a3a3c 82%,#8e8e93 100%)",
           boxShadow: "0 80px 120px -30px rgba(0,0,0,.35), 0 30px 50px -20px rgba(0,0,0,.25), inset 0 0 0 2px rgba(255,255,255,.18)",
@@ -204,10 +204,10 @@ const IPhone: React.FC<{ f: number }> = ({ f }) => {
         }}
       >
         {/* botões laterais */}
-        <div style={{ position: "absolute", left: -6, top: 300, width: 6, height: 90, borderRadius: 3, background: "#2c2c2e" }} />
-        <div style={{ position: "absolute", left: -6, top: 430, width: 6, height: 150, borderRadius: 3, background: "#2c2c2e" }} />
-        <div style={{ position: "absolute", right: -6, top: 420, width: 6, height: 200, borderRadius: 3, background: "#2c2c2e" }} />
-        <div style={{ position: "relative", width: SCR_W, height: SCR_H, borderRadius: 114, overflow: "hidden", background: "#000" }}>
+        <div style={{ position: "absolute", left: -5, top: 215, width: 5, height: 64, borderRadius: 3, background: "#2c2c2e" }} />
+        <div style={{ position: "absolute", left: -5, top: 307, width: 5, height: 107, borderRadius: 3, background: "#2c2c2e" }} />
+        <div style={{ position: "absolute", right: -5, top: 300, width: 5, height: 143, borderRadius: 3, background: "#2c2c2e" }} />
+        <div style={{ position: "relative", width: SCR_W, height: SCR_H, borderRadius: SCR_W * 0.15, overflow: "hidden", background: "#000" }}>
           <div style={{ position: "absolute", width: SW, height: SH + STATUS, scale: K, transformOrigin: "0 0", background: "#fff" }}>
             <Sequence from={393} layout="none">
               <PhoneContent />
@@ -323,6 +323,7 @@ export const RealCestasV5: React.FC = () => {
 
       {/* 5/6 — site e WhatsApp no iPhone */}
       <Win f={f} a={386} b={926}>
+        <Floor y={PH_Y + SCR_H + BEZ * 2 - 10} w={PH_W + 140} o={lin(f, 400, 430, 0, 1) * lin(f, 906, 922, 1, 0)} />
         <IPhone f={f} />
         {/* véu branco no topo para o título ficar legível sobre o celular */}
         <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 330, background: "linear-gradient(#f5f5f7 60%,rgba(245,245,247,0))", opacity: lin(f, 392, 410, 0, 1) * lin(f, 916, 926, 1, 0) }} />
