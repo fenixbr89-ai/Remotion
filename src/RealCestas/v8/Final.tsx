@@ -31,5 +31,12 @@ export const RealCestasFinal: React.FC = () => (
       <RealCestasV8 />
     </FrameMap.Provider>
     <Audio src={staticFile("audio/narracao_v8.wav")} />
+    {/* Trilha: baixa por baixo da voz, sobe no fim e some suavemente */}
+    <Audio
+      src={staticFile("audio/trilha.wav")}
+      volume={(f) =>
+        interpolate(f, [0, 12, 1146, 1160, FINAL_FRAMES - 30, FINAL_FRAMES], [0, 0.14, 0.14, 0.32, 0.32, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+      }
+    />
   </AbsoluteFill>
 );
