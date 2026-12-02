@@ -148,13 +148,14 @@ const Ornaments: React.FC<{ f: number }> = ({ f }) => (
 );
 
 /** Cartão de informação (vidro claro/escuro), entra do desfoque subindo. */
-const Info: React.FC<{ f: number; at: number; out: number; top: number; dark?: boolean; icon: string; title: string; sub?: string; right?: React.ReactNode }> = ({
+const Info: React.FC<{ f: number; at: number; out: number; top: number; dark?: boolean; icon: string; img?: string; title: string; sub?: string; right?: React.ReactNode }> = ({
   f,
   at,
   out,
   top,
   dark,
   icon,
+  img,
   title,
   sub,
   right,
@@ -184,9 +185,13 @@ const Info: React.FC<{ f: number; at: number; out: number; top: number; dark?: b
         filter: v < 0.99 ? `blur(${(1 - v) * 10}px)` : undefined,
       }}
     >
+      {img ? (
+        <Img src={staticFile(img)} style={{ width: 92, height: 92, borderRadius: 20, flex: "none", objectFit: "cover", boxShadow: "0 8px 16px -8px rgba(0,0,0,.35)" }} />
+      ) : (
       <div style={{ width: 76, height: 76, borderRadius: 22, flex: "none", background: dark ? "#fff" : "linear-gradient(160deg,#ff9a5c,#F26A2B)", color: dark ? OR : "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, fontWeight: 800 }}>
         {icon}
       </div>
+      )}
       <div style={{ flex: 1 }}>
         <div style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-0.03em", color: dark ? "#fff" : INK }}>{title}</div>
         {sub ? <div style={{ fontSize: 26, fontWeight: 500, color: dark ? "rgba(255,255,255,.8)" : GREY, marginTop: 2 }}>{sub}</div> : null}
@@ -293,12 +298,12 @@ export const RealCestasV8: React.FC = () => {
 
         {/* ---------- 6. produtos selecionados ---------- */}
         {[
-          ["🎄", "Panetones e chocotones", 452],
-          ["🍷", "Vinhos e espumantes", 460],
-          ["🍫", "Chocolates e doces", 468],
-          ["🥜", "Snacks e salgados", 476],
+          ["img/prod_panetone.jpg", "Panetones e chocotones", 452],
+          ["img/prod_vinho.jpg", "Vinhos e espumantes", 460],
+          ["img/prod_chocolate.jpg", "Chocolates e doces", 468],
+          ["img/prod_snacks.jpg", "Snacks e salgados", 476],
         ].map(([ic, t, at], i) => (
-          <Info key={t as string} f={f} at={at as number} out={490} top={1200 + i * 124} icon={ic as string} title={t as string} right={<div style={{ width: 46, height: 46, borderRadius: "50%", background: OR, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, fontWeight: 800 }}>✓</div>} />
+          <Info key={t as string} f={f} at={at as number} out={490} top={1180 + i * 140} icon="" img={ic as string} title={t as string} right={<div style={{ width: 46, height: 46, borderRadius: "50%", background: OR, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, fontWeight: 800 }}>✓</div>} />
         ))}
         <Cap
           top={290}
