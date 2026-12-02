@@ -6,7 +6,7 @@ import { colors, fonts } from "../theme";
 
 // O site é desenhado em 904x1604 e ampliado para ocupar o quadro inteiro (1080x1920)
 export const SW = 904;
-export const SH = 1604;
+export const SH = 1810; // proporção real de iPhone (com a barra de status acima)
 const SCALE = 1080 / SW;
 
 export const TopBar: React.FC = () => (

@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Sequence, staticFile } from "remotion";
 import { Audio } from "@remotion/media";
 import { SCENES } from "./theme";
-import { RealCestasV4 } from "./v4/Video";
+import { RealCestasV5 } from "./v5/Video";
 
 // Início (em frames) de cada bloco, para posicionar os efeitos sonoros
 const order = Object.keys(SCENES) as (keyof typeof SCENES)[];
@@ -24,8 +24,8 @@ const Sfx: React.FC<{ src: string; at: number; volume?: number; dur?: number }> 
 export const RealCestasNatal: React.FC = () => {
   const s = start;
   return (
-    <AbsoluteFill style={{ background: "#fff" }}>
-      <RealCestasV4 />
+    <AbsoluteFill style={{ background: "#f5f5f7" }}>
+      <RealCestasV5 />
 
       {/* Narração */}
       <Audio src={staticFile("audio/narracao.wav")} />
