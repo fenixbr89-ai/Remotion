@@ -13,6 +13,7 @@ export const fonts = {
   script: local("Great Vibes", "GreatVibes.woff2", "400"),
   serif: local("Cormorant SC", "CormorantSC.woff2", "600"),
   site: local("Montserrat", "Montserrat.woff2", "100 900"),
+  inter: local("Inter Tight", "InterTight.woff2", "100 900"),
 };
 
 export const colors = {

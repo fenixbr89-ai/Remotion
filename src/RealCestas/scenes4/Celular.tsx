@@ -77,7 +77,7 @@ const Touch: React.FC<{ path: [number, number, number][]; taps: number[] }> = ({
 };
 
 /** Tela do WhatsApp (tema claro), em coordenadas da tela 904x1604. */
-const Chat: React.FC<{ at: number }> = ({ at }) => {
+export const Chat: React.FC<{ at: number }> = ({ at }) => {
   const frame = useCurrentFrame();
   const pop = (s: number, origin: string): React.CSSProperties => ({
     opacity: prog(frame, s, 4),
