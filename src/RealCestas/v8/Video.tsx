@@ -57,8 +57,9 @@ const Cap: React.FC<{ lines: L[]; top: number; out?: number }> = ({ lines, top, 
         return (
           <div key={li} style={{ fontSize: l.size, fontWeight: l.weight ?? 700, letterSpacing: l.size > 70 ? "-0.045em" : "-0.02em", lineHeight: 1.12, color: l.color, whiteSpace: "nowrap" }}>
             {words.map((w, wi) => {
-              const s = l.at + wi * 6;
-              const v = ip(f, [s, s + 8], [0, 1]);
+              const step = out === undefined ? 9 : Math.min(9, Math.max(3, (out - l.at - 14) / words.length));
+              const s = l.at + wi * step;
+              const v = ip(f, [s, s + 12], [0, 1]);
               const hi = w.startsWith("*");
               return (
                 <span
@@ -166,8 +167,8 @@ const ORBIT = [
 ];
 const Orbit: React.FC<{ f: number }> = ({ f }) => {
   if (f < 116 || f >= 237) return null;
-  const rot = ip(f, [118, 150, 192, 200, 220], [0, 0, 120, 120, 240]);
-  const speed = Math.abs(rot - ip(f - 1, [118, 150, 192, 200, 220], [0, 0, 120, 120, 240]));
+  const rot = ip(f, [118, 150, 192, 198, 226], [0, 0, 120, 120, 240]);
+  const speed = Math.abs(rot - ip(f - 1, [118, 150, 192, 198, 226], [0, 0, 120, 120, 240]));
   const on = ip(f, [118, 140], [0, 1]);
   const R = 560;
   const items = ORBIT.map((it, i) => {
@@ -192,8 +193,8 @@ const Orbit: React.FC<{ f: number }> = ({ f }) => {
               top: cy - h / 2,
               width: w,
               height: h,
-              opacity: on * (0.25 + 0.75 * it.k),
-              filter: `${SHADOW}${it.k < 0.97 || speed > 0.5 ? ` blur(${(1 - it.k) * 9 + speed * 0.9}px)` : ""}`,
+              opacity: on * Math.max(0, (it.k - 0.25) / 0.75) ** 1.5,
+              filter: `${SHADOW}${it.k < 0.97 || speed > 0.5 ? ` blur(${(1 - it.k) * 6 + speed * 0.25}px)` : ""}`,
               transform: `perspective(1800px) rotateY(${-Math.sin(((it.i * 120 - rot) * Math.PI) / 180) * 35}deg)`,
             }}
           >
@@ -330,9 +331,6 @@ const A = { trio: 1099 / 2000, verde: 1152 / 1100, verm: 1163 / 1100, bau: 826 /
 export const RealCestasV8: React.FC = () => {
   const f = useF();
   const orange = ip(f, BG.map((k) => k[0]), BG.map((k) => k[1]));
-  // câmera: deriva lenta + pulsos de desfoque/zoom nas passagens
-  const pulses = [126, 168, 210, 248, 306, 376, 500, 600, 700, 802];
-  const bump = pulses.reduce((a, p) => Math.max(a, Math.max(0, 1 - Math.abs(f - p) / 12)), 0);
   const camScale = 1;
   const camRot = 0;
 
@@ -348,7 +346,7 @@ export const RealCestasV8: React.FC = () => {
       <AbsoluteFill style={{ opacity: orange, background: "radial-gradient(90% 60% at 50% 38%,#ff8a3d 0%,#F26A2B 52%,#d9531a 100%)" }} />
 
       <Ornaments f={f} />
-      <AbsoluteFill style={{ scale: camScale, rotate: `${camRot}deg`, filter: bump > 0.05 ? `blur(${bump * 3}px)` : undefined }}>
+      <AbsoluteFill style={{ scale: camScale, rotate: `${camRot}deg`, filter: undefined }}>
         {/* ---------- 1. Neste Natal ---------- */}
         <Cap
           top={280}
@@ -372,7 +370,7 @@ export const RealCestasV8: React.FC = () => {
         {/* ---------- 3. clientes (a caixa cresce e vira o baú) ---------- */}
         <Cap top={300} out={238} lines={[{ t: "e os seus", size: 54, weight: 500, color: GREY, at: 210 }, { t: "*clientes*", size: 132, color: INK, accent: RED, at: 216 }]} />
         {/* o baú encolhe até virar o símbolo da logo */}
-        <Obj src="img/18extravaganza.png" aspect={A.bau} keys={[[236, 540, 1060, 980, 0], [237, 540, 1060, 980, 1], [238, 540, 1060, 980, 1], [258, 186, 880, 170, 0, 0, 4]]} />
+        <Obj src="img/18extravaganza.png" aspect={A.bau} keys={[[236, 540, 1070, 980, 0], [237, 540, 1070, 980, 1], [240, 540, 1066, 980, 1], [258, 186, 880, 170, 0, 0, 4]]} />
         <Floor y={1330} w={940} o={ip(f, [210, 222, 236, 250], [0, 1, 1, 0])} />
 
         {/* ---------- 4. Conheça a Real Cestas → mergulho no símbolo ---------- */}
