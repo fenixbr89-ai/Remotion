@@ -74,7 +74,7 @@ export const Head: React.FC<{ text: string; at: number; out?: number; size: numb
                   marginRight: "0.24em",
                   color: hi,
                   opacity: lin(f, s, s + 14, 0, 1) * (1 - o),
-                  translate: `0px ${lin(f, s, s + 18, size * 0.35, 0) - o * size * 0.25}px`,
+                  translate: `${lin(f, s, s + 18, size * 0.55, 0) - o * size * 0.3}px ${lin(f, s, s + 18, size * 0.08, 0)}px`,
                   filter: b > 0.2 ? `blur(${b}px)` : undefined,
                 }}
               >
