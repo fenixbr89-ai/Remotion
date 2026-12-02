@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Sequence, interpolate, staticFile } from "remotion";
+import { AbsoluteFill, interpolate, staticFile } from "remotion";
 import { Audio } from "@remotion/media";
 import { FrameMap, RealCestasV8 } from "./Video";
 
@@ -25,25 +25,11 @@ export const FINAL_FRAMES = 1180;
 const map = (f: number) =>
   interpolate(f, SYNC.map((s) => s[0]), SYNC.map((s) => s[1]), { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
-const Sfx: React.FC<{ src: string; at: number; volume: number; dur?: number }> = ({ src, at, volume, dur = 45 }) => (
-  <Sequence from={at} durationInFrames={dur} layout="none">
-    <Audio src={staticFile(`sfx/${src}`)} volume={volume} />
-  </Sequence>
-);
-
 export const RealCestasFinal: React.FC = () => (
   <AbsoluteFill>
     <FrameMap.Provider value={map}>
       <RealCestasV8 />
     </FrameMap.Provider>
     <Audio src={staticFile("audio/narracao_v8.wav")} />
-    <Sfx src="glassy.mp3" at={6} volume={0.18} />
-    <Sfx src="swipe.mp3" at={130} volume={0.12} dur={25} />
-    <Sfx src="swipe.mp3" at={168} volume={0.12} dur={25} />
-    <Sfx src="swipe.mp3" at={216} volume={0.12} dur={25} />
-    <Sfx src="positive.mp3" at={282} volume={0.2} />
-    <Sfx src="swipe.mp3" at={330} volume={0.12} dur={25} />
-    <Sfx src="msg.mp3" at={725} volume={0.22} dur={40} />
-    <Sfx src="twinkle.mp3" at={1020} volume={0.18} dur={80} />
   </AbsoluteFill>
 );
