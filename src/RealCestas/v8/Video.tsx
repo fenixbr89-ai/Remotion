@@ -214,7 +214,7 @@ export const RealCestasV8: React.FC = () => {
         <Cap top={740} out={290} lines={[{ t: "conheça a", size: 58, weight: 500, color: GREY, at: 248 }]} />
 
         {/* ---------- 5. 14 cestas → 4 cestas baú (o trio vira o baú) ---------- */}
-        <Cap top={370} out={368} lines={[ { t: "cestas de Natal", size: 108, color: "#fff", accent: CREAM, at: 330 }]} />
+        <Cap top={370} out={368} lines={[ { t: "Cestas de Natal", size: 108, color: "#fff", accent: CREAM, at: 330 }]} />
         <div
           style={{
             position: "absolute",
@@ -234,7 +234,7 @@ export const RealCestasV8: React.FC = () => {
           {Math.round(ip(f, [320, 350], [0, 14]))}
         </div>
         <Obj src="img/mock_tres.png" aspect={A.trio} keys={[[310, 540, 1100, 1300, 0, 0, 16], [332, 540, 1080, 960, 1, 0, 0], [368, 540, 1080, 990, 1], [388, 540, 1060, 900, 0, 0, 8]]} />
-        <Cap top={300} out={408} lines={[{ t: "e", size: 54, weight: 500, color: "#fff", at: 380 }, { t: "*4* cestas baú", size: 118, color: "#fff", accent: CREAM, at: 384 }]} />
+        <Cap top={300} out={408} lines={[{ t: "e 4 modelos de", size: 54, weight: 500, color: "#fff", at: 380 }, { t: "baú artesanal", size: 112, color: "#fff", accent: CREAM, at: 388 }]} />
         {/* o mesmo baú fica; a câmera aproxima e depois atravessa */}
         <Obj src="img/16premium.png" aspect={A.bau} keys={[[370, 540, 1060, 900, 0, 0, 8], [388, 540, 1060, 980, 1, 0, 0], [424, 540, 1050, 1000, 1], [446, 540, 860, 860, 1], [494, 540, 850, 900, 1], [514, 540, 900, 2600, 0, 0, 18]]} />
         <Floor y={1330} w={940} o={ip(f, [326, 340, 424, 446], [0, 1, 1, 0])} />
