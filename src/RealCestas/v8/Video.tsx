@@ -53,26 +53,43 @@ const Cap: React.FC<{ lines: L[]; top: number; out?: number }> = ({ lines, top, 
       }}
     >
       {(() => {
-        // palavra por palavra: cada palavra desliza de lado para dentro de uma "janela", revelando o texto
+        // revelação suave: uma máscara com borda esfumada percorre a linha da esquerda para a direita
+        // enquanto o texto desliza de leve para o lugar (sem cortar letras)
         let t = lines[0].at;
-        const totalWords = lines.reduce((n, l) => n + l.t.split(" ").length, 0);
-        const step = out === undefined ? 6 : Math.min(6, Math.max(2.5, (out - lines[0].at - 16) / totalWords));
+        const dur = (l: L) => Math.max(12, Math.min(22, l.t.length * 0.9));
         return lines.map((l, li) => {
-          const words = l.t.split(" ");
-          t = Math.max(l.at, t);
+          const st = Math.max(l.at, t);
+          const d = out === undefined ? dur(l) : Math.min(dur(l), Math.max(8, (out - st - 6) / (lines.length - li)));
+          t = st + d * 0.7;
+          const p = interpolate(f, [st, st + d], [0, 1], { ...clamp, easing: Easing.bezier(0.33, 0, 0.2, 1) });
+          const edge = p * 130 - 15; // posição da borda da máscara (%)
+          const mask = `linear-gradient(90deg, #000 ${edge - 15}%, transparent ${edge + 15}%)`;
+          const parts = l.t.split(/(\*[^*]+\*)/);
           return (
-            <div key={li} style={{ fontSize: l.size, fontWeight: l.weight ?? 700, letterSpacing: l.size > 70 ? "-0.045em" : "-0.02em", lineHeight: 1.12, color: l.color, whiteSpace: "nowrap" }}>
-              {words.map((w, wi) => {
-                const st = t;
-                t += step;
-                const v = interpolate(f, [st, st + 14], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) });
-                const hi = w.startsWith("*");
-                return (
-                  <span key={wi} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", marginRight: "0.24em", paddingBottom: "0.08em" }}>
-                    <span style={{ display: "inline-block", translate: `${(v - 1) * 105}% 0px`, color: hi ? l.accent ?? OR : undefined }}>{w.replace(/\*/g, "")}</span>
+            <div
+              key={li}
+              style={{
+                fontSize: l.size,
+                fontWeight: l.weight ?? 700,
+                letterSpacing: l.size > 70 ? "-0.045em" : "-0.02em",
+                lineHeight: 1.12,
+                color: l.color,
+                whiteSpace: "nowrap",
+                padding: "0 0.15em",
+                WebkitMaskImage: p >= 1 ? undefined : mask,
+                maskImage: p >= 1 ? undefined : mask,
+                translate: `${(1 - p) * -40}px 0px`,
+              }}
+            >
+              {parts.map((part, k) =>
+                part.startsWith("*") ? (
+                  <span key={k} style={{ color: l.accent ?? OR }}>
+                    {part.slice(1, -1)}
                   </span>
-                );
-              })}
+                ) : (
+                  <span key={k}>{part}</span>
+                ),
+              )}
             </div>
           );
         });
