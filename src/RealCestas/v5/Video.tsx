@@ -29,7 +29,7 @@ export const soft = (f: number, at: number, out?: number, dur = 18, rise = 40): 
 };
 
 /** Título estilo Apple: palavra por palavra, subindo do desfoque. *x* = laranja, _x_ = vermelho. */
-export const Head: React.FC<{ text: string; at: number; out?: number; size: number; top: number; color?: string; weight?: number }> = ({
+export const Head: React.FC<{ text: string; at: number; out?: number; size: number; top: number; color?: string; weight?: number; accent?: string; accent2?: string }> = ({
   text,
   at,
   out,
@@ -37,6 +37,8 @@ export const Head: React.FC<{ text: string; at: number; out?: number; size: numb
   top,
   color = INK,
   weight = 700,
+  accent = OR,
+  accent2 = RED,
 }) => {
   const f = useCurrentFrame();
   let n = 0;
@@ -61,7 +63,7 @@ export const Head: React.FC<{ text: string; at: number; out?: number; size: numb
           {line.split(" ").map((w, wi) => {
             const s = at + n++ * 3;
             const o = out === undefined ? 0 : lin(f, out + wi, out + wi + 12, 0, 1, eIn);
-            const hi = w.startsWith("*") ? OR : w.startsWith("_") ? RED : undefined;
+            const hi = w.startsWith("*") ? accent : w.startsWith("_") ? accent2 : undefined;
             const clean = w.replace(/[*_]/g, "");
             const b = lin(f, s, s + 18, 14, 0) + o * 14;
             return (

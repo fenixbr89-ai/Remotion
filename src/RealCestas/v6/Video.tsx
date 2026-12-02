@@ -7,7 +7,12 @@ import { Floor, GREY, Head, INK, OR, Win, clamp, eInOut, lin, soft } from "../v5
 // Tempos provisórios (30fps) — serão ajustados quando a nova narração chegar.
 export const V6_FRAMES = 960;
 
-const GREEN = "#1fa855";
+const CREAM = "#ffe2c6";
+const SOFTW = "rgba(255,255,255,.86)";
+// Cenas em fundo laranja (cor da marca) alternando com cenas claras
+const ORANGE_KEYS: [number, number][] = [
+  [0, 0], [112, 0], [124, 1], [228, 1], [240, 0], [298, 0], [310, 1], [414, 1], [426, 0], [498, 0], [510, 1], [598, 1], [610, 0], [800, 0], [812, 1],
+];
 
 const Card: React.FC<{ src: string; w: number; h: number; style?: React.CSSProperties; cover?: boolean }> = ({ src, w, h, style, cover = true }) => (
   <div
@@ -60,8 +65,10 @@ export const RealCestasV6: React.FC = () => {
   const draw = lin(f, 540, 562, 0, 1, eInOut);
   const strip = lin(f, 312, 410, 0, 1, Easing.bezier(0.33, 0, 0.25, 1));
 
+  const orange = interpolate(f, ORANGE_KEYS.map((k) => k[0]), ORANGE_KEYS.map((k) => k[1]), { ...clamp, easing: eInOut });
   return (
     <AbsoluteFill style={{ background: "radial-gradient(90% 60% at 50% 45%,#ffffff 0%,#f5f5f7 60%,#ececf0 100%)" }}>
+      <AbsoluteFill style={{ opacity: orange, background: "radial-gradient(90% 60% at 50% 35%,#ff8a3d 0%,#F26A2B 50%,#d9531a 100%)" }} />
       {/* 1 — Neste Natal, presenteie quem faz parte da sua história */}
       <Win f={f} a={0} b={116}>
         <Head text={"Neste _Natal,_"} at={6} out={104} size={120} top={260} />
@@ -74,9 +81,9 @@ export const RealCestasV6: React.FC = () => {
 
       {/* 1b — a família, os colaboradores e os clientes */}
       <Win f={f} a={118} b={232}>
-        <Head text="A sua _família._" at={120} out={148} size={110} top={280} />
-        <Head text="Seus _colaboradores._" at={154} out={186} size={100} top={280} />
-        <Head text="E os seus _clientes._" at={194} out={222} size={104} top={280} />
+        <Head text="A sua _família._" at={120} out={148} size={110} top={280} color="#fff" accent={CREAM} accent2={CREAM} />
+        <Head text="Seus _colaboradores._" at={154} out={186} size={100} top={280} color="#fff" accent={CREAM} accent2={CREAM} />
+        <Head text="E os seus _clientes._" at={194} out={222} size={104} top={280} color="#fff" accent={CREAM} accent2={CREAM} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 620, height: 900, ...soft(f, 118, 222, 20, 80) }}>
           {[
             { src: "img/mock_verde.png", cover: false },
@@ -106,8 +113,8 @@ export const RealCestasV6: React.FC = () => {
 
       {/* 3 — São 14 cestas de Natal e 4 cestas baú */}
       <Win f={f} a={304} b={420}>
-        <Head text={"*14* cestas de Natal"} at={308} out={372} size={104} top={250} />
-        <Head text={"e *4* cestas baú."} at={376} out={412} size={110} top={250} />
+        <Head text={"*14* cestas de Natal"} at={308} out={372} size={104} top={250} color="#fff" accent={CREAM} accent2={CREAM} />
+        <Head text={"e *4* cestas baú."} at={376} out={412} size={110} top={250} color="#fff" accent={CREAM} accent2={CREAM} />
         {/* faixa com as 14 cestas, passando */}
         <div style={{ position: "absolute", top: 560, left: 0, display: "flex", gap: 40, translate: `${540 - 260 - strip * (13 * 560)}px 0px`, ...soft(f, 306, 370, 18, 60) }}>
           {NATAL.map((n) => (
@@ -147,7 +154,7 @@ export const RealCestasV6: React.FC = () => {
             fontWeight: 800,
             fontSize: 420,
             letterSpacing: "-0.06em",
-            color: "#e6e6ea",
+            color: "rgba(255,255,255,.2)",
             filter: "blur(10px)",
             whiteSpace: "nowrap",
             opacity: lin(f, 506, 524, 0, 1) * lin(f, 590, 602, 1, 0),
@@ -155,16 +162,16 @@ export const RealCestasV6: React.FC = () => {
         >
           poucos minutos
         </div>
-        <Head text={"Aqui, você faz\nseu pedido em"} at={508} out={592} size={96} top={560} />
+        <Head text={"Aqui, você faz\nseu pedido em"} at={508} out={592} size={96} top={560} color="#fff" accent={CREAM} accent2={CREAM} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 800, display: "flex", justifyContent: "center" }}>
           <div style={{ position: "relative", ...soft(f, 530, 592, 14, 30) }}>
             <svg viewBox="0 0 700 150" width={700} height={150} style={{ position: "absolute", left: -10, top: -6, overflow: "visible" }}>
-              <rect x="4" y="4" width="692" height="142" rx="71" fill="none" stroke={OR} strokeWidth={6} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
+              <rect x="4" y="4" width="692" height="142" rx="71" fill="none" stroke="#fff" strokeWidth={6} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
             </svg>
-            <div style={{ fontFamily: fonts.inter, fontWeight: 700, fontSize: 96, letterSpacing: "-0.045em", color: OR, padding: "4px 50px 24px" }}>poucos minutos</div>
+            <div style={{ fontFamily: fonts.inter, fontWeight: 700, fontSize: 96, letterSpacing: "-0.045em", color: "#fff", padding: "4px 50px 24px" }}>poucos minutos</div>
           </div>
         </div>
-        <Head text={"direto pelo WhatsApp."} at={566} out={592} size={64} top={1010} weight={600} color={GREEN} />
+        <Head text={"direto pelo WhatsApp."} at={566} out={592} size={64} top={1010} weight={600} color={SOFTW} />
       </Win>
 
       {/* 5 — E a nossa equipe prepara uma proposta exclusiva para você */}
@@ -195,11 +202,13 @@ export const RealCestasV6: React.FC = () => {
       {/* 7 — Acesse realcestas.com.br e faça já o seu pedido */}
       <Win f={f} a={804} b={1000}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 520, display: "flex", justifyContent: "center", ...soft(f, 806, undefined, 20, 30) }}>
-          <Img src={staticFile("img/logo_v.png")} style={{ width: 300 }} />
+          <div style={{ background: "#fff", borderRadius: 48, padding: "40px 52px", boxShadow: "0 30px 60px -20px rgba(120,40,0,.45)" }}>
+            <Img src={staticFile("img/logo_v.png")} style={{ width: 260, display: "block" }} />
+          </div>
         </div>
-        <Head text="Acesse" at={814} size={60} top={900} weight={600} color={GREY} />
-        <Head text="realcestas.com.br" at={822} size={104} top={980} />
-        <Head text="e faça já o seu pedido." at={846} size={60} top={1120} weight={600} color={GREY} />
+        <Head text="Acesse" at={814} size={60} top={900} weight={600} color={SOFTW} />
+        <Head text="realcestas.com.br" at={822} size={104} top={980} color="#fff" />
+        <Head text="e faça já o seu pedido." at={846} size={60} top={1120} weight={600} color={SOFTW} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 1300, textAlign: "center", ...soft(f, 870, undefined, 18, 20) }}>
           <span
             style={{
@@ -210,8 +219,8 @@ export const RealCestasV6: React.FC = () => {
               fontWeight: 600,
               fontSize: 42,
               letterSpacing: "-0.02em",
-              color: "#fff",
-              background: OR,
+              color: OR,
+              background: "#fff",
               padding: "24px 50px",
               borderRadius: 999,
             }}
