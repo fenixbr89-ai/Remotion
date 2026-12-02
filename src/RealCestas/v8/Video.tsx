@@ -214,7 +214,7 @@ export const RealCestasV8: React.FC = () => {
         <Cap top={740} out={290} lines={[{ t: "conheça a", size: 58, weight: 500, color: GREY, at: 248 }]} />
 
         {/* ---------- 5. 14 cestas → 4 cestas baú (o trio vira o baú) ---------- */}
-        <Cap top={370} out={368} lines={[ { t: "Cestas de Natal", size: 108, color: "#fff", accent: CREAM, at: 330 }]} />
+        <Cap top={370} out={368} lines={[{ t: "modelos de", size: 54, weight: 500, color: "#fff", at: 330 }, { t: "Cesta de Natal", size: 108, color: "#fff", accent: CREAM, at: 336 }]} />
         <div
           style={{
             position: "absolute",
@@ -234,7 +234,7 @@ export const RealCestasV8: React.FC = () => {
           {Math.round(ip(f, [320, 350], [0, 14]))}
         </div>
         <Obj src="img/mock_tres.png" aspect={A.trio} keys={[[310, 540, 1100, 1300, 0, 0, 16], [332, 540, 1080, 960, 1, 0, 0], [368, 540, 1080, 990, 1], [388, 540, 1060, 900, 0, 0, 8]]} />
-        <Cap top={300} out={408} lines={[{ t: "e 4 modelos de", size: 54, weight: 500, color: "#fff", at: 380 }, { t: "baú artesanal", size: 112, color: "#fff", accent: CREAM, at: 388 }]} />
+        <Cap top={300} out={408} lines={[{ t: "e 4 modelos de", size: 54, weight: 500, color: "#fff", at: 380 }, { t: "Baú Artesanal", size: 112, color: "#fff", accent: CREAM, at: 388 }]} />
         {/* o mesmo baú fica; a câmera aproxima e depois atravessa */}
         <Obj src="img/16premium.png" aspect={A.bau} keys={[[370, 540, 1060, 900, 0, 0, 8], [388, 540, 1060, 980, 1, 0, 0], [424, 540, 1050, 1000, 1], [446, 540, 860, 860, 1], [494, 540, 850, 900, 1], [514, 540, 900, 2600, 0, 0, 18]]} />
         <Floor y={1330} w={940} o={ip(f, [326, 340, 424, 446], [0, 1, 1, 0])} />
@@ -286,7 +286,7 @@ export const RealCestasV8: React.FC = () => {
           f={f}
           at={548}
           out={586}
-          top={1080}
+          top={1160}
           dark
           icon="⏱"
           title="Pedido em andamento"
@@ -297,7 +297,7 @@ export const RealCestasV8: React.FC = () => {
             </div>
           }
         />
-        <Cap top={930} out={586} lines={[{ t: "direto pelo WhatsApp", size: 56, weight: 500, color: "rgba(255,255,255,.9)", at: 540 }]} />
+        <Cap top={930} out={586} lines={[{ t: "direto pelo WhatsApp", size: 56, weight: 500, color: "rgba(255,255,255,.9)", at: 540 }, { t: "(11) 92746-9715", size: 84, color: "#fff", at: 548 }]} />
 
         {/* ---------- 8. proposta exclusiva ---------- */}
         <div style={{ position: "absolute", left: 0, right: 0, top: 0, translate: `0px ${ip(f, [660, 676, 688, 700], [-260, 0, 0, -260])}px` }}>
@@ -333,8 +333,9 @@ export const RealCestasV8: React.FC = () => {
           top={520}
           out={792}
           lines={[
-            { t: "há mais de 26 anos", size: 54, weight: 500, color: GREY, at: 716 },
-            { t: "alimentando *histórias*", size: 96, color: INK, at: 722 },
+            { t: "Há mais de 26 anos", size: 54, weight: 600, color: OR, at: 716 },
+            { t: "Transformando o *Natal*", size: 84, color: "#0F4677", at: 722 },
+            { t: "de milhares de *famílias!*", size: 84, color: "#0F4677", at: 738 },
           ]}
         />
         <Obj src="img/mock_tres.png" aspect={A.trio} keys={[[704, 540, 1260, 860, 0, 0, 12], [726, 540, 1160, 920, 1, 0, 0], [792, 540, 1150, 950, 1], [816, 540, 1400, 900, 0, 0, 12]]} />
