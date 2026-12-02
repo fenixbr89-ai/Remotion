@@ -79,7 +79,7 @@ const Obj: React.FC<{ src: string; keys: K[]; shadow?: boolean; aspect: number }
   const ry = g(5);
   const bl = g(6);
   return (
-    <div style={{ position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h, opacity: op, transform: `perspective(1800px) rotateY(${ry}deg)` }}>
+    <div style={{ position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h, opacity: op, transform: `perspective(1800px) rotateY(${ry + Math.sin(f / 45) * 6}deg) rotateX(${Math.cos(f / 60) * 3}deg)` }}>
       <Img src={staticFile(src)} style={{ width: "100%", height: "100%", filter: `${shadow ? SHADOW : ""}${bl > 0.2 ? ` blur(${bl}px)` : ""}` || undefined }} />
     </div>
   );
@@ -87,6 +87,106 @@ const Obj: React.FC<{ src: string; keys: K[]; shadow?: boolean; aspect: number }
 
 const Floor: React.FC<{ y: number; w: number; o: number }> = ({ y, w, o }) =>
   o > 0.01 ? <div style={{ position: "absolute", left: 540 - w / 2, top: y, width: w, height: 80, borderRadius: "50%", background: "radial-gradient(closest-side,rgba(60,20,0,.28),rgba(60,20,0,0))", opacity: o }} /> : null;
+
+// Luzes de Natal desfocadas (ambiente) — atrás de tudo
+const Lights: React.FC<{ f: number; orange: number }> = ({ f, orange }) => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    {new Array(16).fill(0).map((_, i) => {
+      const r = 30 + ((i * 37) % 70);
+      const x = (i * 263) % 1080;
+      const y = ((i * 431 + f * (0.25 + (i % 5) * 0.08)) % 2100) - 100;
+      const c = orange > 0.5 ? "255,236,200" : i % 3 === 0 ? "242,106,43" : "217,174,91";
+      return (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: x - r,
+            top: 1920 - y - r,
+            width: r * 2,
+            height: r * 2,
+            borderRadius: "50%",
+            background: `radial-gradient(circle,rgba(${c},.55) 0%,rgba(${c},.15) 55%,rgba(${c},0) 72%)`,
+            opacity: 0.35 + 0.35 * Math.sin(f / 25 + i),
+          }}
+        />
+      );
+    })}
+  </AbsoluteFill>
+);
+
+/** Camadas de profundidade: cestas desfocadas na frente e no fundo, com parallax. */
+const Depth: React.FC<{ f: number; cam: number; on: number; items: { src: string; x: number; y: number; w: number; blur: number; z: number; aspect: number }[] }> = ({ f, cam, on, items }) =>
+  on > 0.01 ? (
+    <>
+      {items.map((it, i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: it.x - it.w / 2 + Math.sin(f / 70 + i) * 12 * it.z,
+            top: it.y - (it.w * it.aspect) / 2 + Math.cos(f / 80 + i) * 10 * it.z,
+            width: it.w,
+            opacity: on * (it.z > 1 ? 0.9 : 0.55),
+            filter: `blur(${it.blur}px)`,
+            scale: 1 + (cam - 1) * it.z * 2,
+            rotate: `${Math.sin(f / 90 + i) * 4}deg`,
+          }}
+        >
+          <Img src={staticFile(it.src)} style={{ width: "100%" }} />
+        </div>
+      ))}
+    </>
+  ) : null;
+
+/** Cartão de informação (vidro claro/escuro), entra do desfoque subindo. */
+const Info: React.FC<{ f: number; at: number; out: number; top: number; dark?: boolean; icon: string; title: string; sub?: string; right?: React.ReactNode }> = ({
+  f,
+  at,
+  out,
+  top,
+  dark,
+  icon,
+  title,
+  sub,
+  right,
+}) => {
+  const o2 = Math.max(out, at + 17);
+  const v = ip(f, [at, at + 16, o2, o2 + 12], [0, 1, 1, 0]);
+  if (v <= 0.01) return null;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 140,
+        width: 800,
+        top,
+        display: "flex",
+        alignItems: "center",
+        gap: 24,
+        padding: "22px 28px",
+        borderRadius: 30,
+        background: dark ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.92)",
+        border: dark ? "1.5px solid rgba(255,255,255,.35)" : "1.5px solid rgba(0,0,0,.05)",
+        boxShadow: "0 30px 60px -30px rgba(60,20,0,.35)",
+        backdropFilter: "blur(10px)",
+        fontFamily: fonts.inter,
+        opacity: v,
+        translate: `0px ${(1 - v) * 30}px`,
+        filter: v < 0.99 ? `blur(${(1 - v) * 10}px)` : undefined,
+      }}
+    >
+      <div style={{ width: 76, height: 76, borderRadius: 22, flex: "none", background: dark ? "#fff" : "linear-gradient(160deg,#ff9a5c,#F26A2B)", color: dark ? OR : "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, fontWeight: 800 }}>
+        {icon}
+      </div>
+      <div style={{ flex: 1 }}>
+        <div style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-0.03em", color: dark ? "#fff" : INK }}>{title}</div>
+        {sub ? <div style={{ fontSize: 26, fontWeight: 500, color: dark ? "rgba(255,255,255,.8)" : GREY, marginTop: 2 }}>{sub}</div> : null}
+      </div>
+      {right}
+    </div>
+  );
+};
 
 const A = { trio: 1099 / 2000, verde: 1152 / 1100, verm: 1163 / 1100, bau: 826 / 1258, logoH: 488 / 3308, logoV: 625 / 634 };
 
@@ -110,7 +210,36 @@ export const RealCestasV8: React.FC = () => {
       <AbsoluteFill style={{ background: "radial-gradient(90% 60% at 50% 45%,#ffffff 0%,#f5f5f7 60%,#ececf0 100%)" }} />
       <AbsoluteFill style={{ opacity: orange, background: "radial-gradient(90% 60% at 50% 38%,#ff8a3d 0%,#F26A2B 52%,#d9531a 100%)" }} />
 
+      <Lights f={f} orange={orange} />
       <AbsoluteFill style={{ scale: camScale, rotate: `${camRot}deg`, filter: bump > 0.05 ? `blur(${bump * 3}px)` : undefined }}>
+        {/* profundidade: cestas desfocadas no fundo (z<1) e na frente (z>1) */}
+        <Depth
+          f={f}
+          cam={camScale}
+          on={ip(f, [20, 50, 100, 120], [0, 1, 1, 0])}
+          items={[
+            { src: "img/mock_verde.png", x: 60, y: 560, w: 260, blur: 8, z: 0.6, aspect: A.verde },
+            { src: "img/mock_vermelha.png", x: 1040, y: 1520, w: 360, blur: 14, z: 1.6, aspect: A.verm },
+          ]}
+        />
+        <Depth
+          f={f}
+          cam={camScale}
+          on={ip(f, [320, 340, 470, 490], [0, 1, 1, 0])}
+          items={[
+            { src: "img/17prestigio.png", x: 40, y: 1620, w: 420, blur: 16, z: 1.7, aspect: A.bau },
+            { src: "img/mock_verde.png", x: 1010, y: 620, w: 220, blur: 8, z: 0.6, aspect: A.verde },
+          ]}
+        />
+        <Depth
+          f={f}
+          cam={camScale}
+          on={ip(f, [716, 736, 786, 800], [0, 1, 1, 0])}
+          items={[
+            { src: "img/mock_vermelha.png", x: 40, y: 760, w: 240, blur: 9, z: 0.6, aspect: A.verm },
+            { src: "img/15luxo.png", x: 1030, y: 1650, w: 420, blur: 16, z: 1.7, aspect: A.bau },
+          ]}
+        />
         {/* ---------- 1. Neste Natal ---------- */}
         <Cap
           top={280}
@@ -156,14 +285,41 @@ export const RealCestasV8: React.FC = () => {
         <Cap top={740} out={290} lines={[{ t: "conheça a", size: 58, weight: 500, color: GREY, at: 248 }]} />
 
         {/* ---------- 5. 14 cestas → 4 cestas baú (o trio vira o baú) ---------- */}
-        <Cap top={300} out={368} lines={[{ t: "são", size: 54, weight: 500, color: "#fff", at: 318 }, { t: "*14* cestas de Natal", size: 108, color: "#fff", accent: CREAM, at: 322 }]} />
+        <Cap top={370} out={368} lines={[ { t: "cestas de Natal", size: 108, color: "#fff", accent: CREAM, at: 330 }]} />
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: 120,
+            textAlign: "center",
+            fontFamily: fonts.inter,
+            fontWeight: 800,
+            fontSize: 220,
+            letterSpacing: "-0.06em",
+            color: "#fff",
+            opacity: ip(f, [318, 330, 366, 378], [0, 1, 1, 0]),
+            filter: f > 366 ? `blur(${ip(f, [366, 378], [0, 12])}px)` : undefined,
+          }}
+        >
+          {Math.round(ip(f, [320, 350], [0, 14]))}
+        </div>
         <Obj src="img/mock_tres.png" aspect={A.trio} keys={[[310, 540, 1100, 1300, 0, 0, 16], [332, 540, 1080, 960, 1, 0, 0], [368, 540, 1080, 990, 1], [388, 540, 1060, 900, 0, 0, 8]]} />
         <Cap top={300} out={408} lines={[{ t: "e", size: 54, weight: 500, color: "#fff", at: 380 }, { t: "*4* cestas baú", size: 118, color: "#fff", accent: CREAM, at: 384 }]} />
         {/* o mesmo baú fica; a câmera aproxima e depois atravessa */}
-        <Obj src="img/16premium.png" aspect={A.bau} keys={[[370, 540, 1060, 900, 0, 0, 8], [388, 540, 1060, 980, 1, 0, 0], [494, 540, 1050, 1120, 1], [514, 540, 1000, 2600, 0, 0, 18]]} />
-        <Floor y={1330} w={940} o={ip(f, [326, 340, 488, 500], [0, 1, 1, 0])} />
+        <Obj src="img/16premium.png" aspect={A.bau} keys={[[370, 540, 1060, 900, 0, 0, 8], [388, 540, 1060, 980, 1, 0, 0], [424, 540, 1050, 1000, 1], [446, 540, 860, 860, 1], [494, 540, 850, 900, 1], [514, 540, 900, 2600, 0, 0, 18]]} />
+        <Floor y={1330} w={940} o={ip(f, [326, 340, 424, 446], [0, 1, 1, 0])} />
+        <Floor y={1100} w={820} o={ip(f, [430, 446, 488, 500], [0, 1, 1, 0])} />
 
         {/* ---------- 6. produtos selecionados ---------- */}
+        {[
+          ["🎄", "Panetones e chocotones", 452],
+          ["🍷", "Vinhos e espumantes", 460],
+          ["🍫", "Chocolates e doces", 468],
+          ["🥜", "Snacks e salgados", 476],
+        ].map(([ic, t, at], i) => (
+          <Info key={t as string} f={f} at={at as number} out={490} top={1200 + i * 124} icon={ic as string} title={t as string} right={<div style={{ width: 46, height: 46, borderRadius: "50%", background: OR, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, fontWeight: 800 }}>✓</div>} />
+        ))}
         <Cap
           top={290}
           out={490}
@@ -197,9 +353,27 @@ export const RealCestasV8: React.FC = () => {
             Olá! Quero um orçamento de Cestas de Natal 🎄
           </div>
         </div>
+        <Info
+          f={f}
+          at={548}
+          out={586}
+          top={1080}
+          dark
+          icon="⏱"
+          title="Pedido em andamento"
+          sub={`${Math.min(100, Math.round(ip(f, [552, 584], [0, 100])))}% concluído`}
+          right={
+            <div style={{ width: 170, height: 14, borderRadius: 7, background: "rgba(255,255,255,.25)", overflow: "hidden" }}>
+              <div style={{ width: `${ip(f, [552, 584], [0, 100])}%`, height: "100%", background: "#fff", borderRadius: 7 }} />
+            </div>
+          }
+        />
         <Cap top={930} out={586} lines={[{ t: "direto pelo WhatsApp", size: 56, weight: 500, color: "rgba(255,255,255,.9)", at: 540 }]} />
 
         {/* ---------- 8. proposta exclusiva ---------- */}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 0, translate: `0px ${ip(f, [660, 676, 688, 700], [-260, 0, 0, -260])}px` }}>
+          <Info f={f} at={660} out={688} top={1360} icon="✓" title="Proposta enviada" sub="Real Cestas · WhatsApp · agora" />
+        </div>
         <Cap top={300} out={688} lines={[{ t: "nossa equipe prepara", size: 54, weight: 500, color: GREY, at: 616 }, { t: "uma proposta *exclusiva*", size: 92, color: INK, at: 622 }]} />
         <div
           style={{
