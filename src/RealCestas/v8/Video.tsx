@@ -1,5 +1,5 @@
 import React, { createContext, useContext } from "react";
-import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame } from "remotion";
 
 import { fonts } from "../theme";
 
@@ -97,33 +97,53 @@ const Obj: React.FC<{ src: string; keys: K[]; shadow?: boolean; aspect: number }
 const Floor: React.FC<{ y: number; w: number; o: number }> = ({ y, w, o }) =>
   o > 0.01 ? <div style={{ position: "absolute", left: 540 - w / 2, top: y, width: w, height: 80, borderRadius: "50%", background: "radial-gradient(closest-side,rgba(60,20,0,.28),rgba(60,20,0,0))", opacity: o }} /> : null;
 
-// Bolas de Natal desfocadas no fundo (toque natalino), paradas
-const BALLS = [
-  { x: -40, y: 180, r: 120, c: "#b3121f", b: 14 },
-  { x: 990, y: 120, r: 80, c: "#d9ae5b", b: 10 },
-  { x: 1060, y: 760, r: 140, c: "#b3121f", b: 18 },
-  { x: 30, y: 1500, r: 150, c: "#d9ae5b", b: 18 },
-  { x: 960, y: 1760, r: 110, c: "#b3121f", b: 12 },
-  { x: 110, y: 1260, r: 60, c: "#d9ae5b", b: 8 },
+// Bolas de Natal desfocadas no fundo (toque natalino): pequenas, só nas bordas,
+// em posições sorteadas diferentes para cada cena, paradas.
+const SCENE_CUTS = [0, 124, 200, 248, 316, 384, 430, 500, 600, 700, 800, 960];
+const ZONES = [
+  // [xMin, xMax, yMin, yMax] — cantos e bordas, longe dos textos e das cestas
+  [20, 110, 60, 260],
+  [970, 1060, 60, 260],
+  [20, 100, 1460, 1880],
+  [980, 1060, 1460, 1880],
+  [180, 300, 1760, 1890],
+  [780, 900, 1760, 1890],
 ];
-const Ornaments: React.FC = () => (
+const COLORS = ["#b3121f", "#d9ae5b", "#b3121f", "#d9ae5b", "#ffffff"];
+const ballsFor = (scene: number) => {
+  const n = 4 + Math.floor(random(`n${scene}`) * 2);
+  const zones = [...ZONES].sort((p, q) => random(`z${scene}${p[0]}${p[2]}`) - random(`z${scene}${q[0]}${q[2]}`)).slice(0, n);
+  return zones.map((z, i) => ({
+    x: z[0] + random(`x${scene}${i}`) * (z[1] - z[0]),
+    y: z[2] + random(`y${scene}${i}`) * (z[3] - z[2]),
+    r: 22 + random(`r${scene}${i}`) * 26,
+    c: COLORS[Math.floor(random(`c${scene}${i}`) * COLORS.length)],
+    b: 4 + random(`b${scene}${i}`) * 6,
+  }));
+};
+const Ornaments: React.FC<{ f: number }> = ({ f }) => (
   <AbsoluteFill style={{ pointerEvents: "none" }}>
-    {BALLS.map((o, i) => (
-      <div key={i} style={{ position: "absolute", left: o.x - o.r, top: o.y - o.r * 1.25, filter: `blur(${o.b}px)`, opacity: 0.85 }}>
-        <svg width={o.r * 2} height={o.r * 2.3} viewBox="0 0 200 230">
-          <defs>
-            <radialGradient id={`orn${i}`} cx="35%" cy="40%" r="70%">
-              <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
-              <stop offset="0.18" stopColor={o.c} />
-              <stop offset="1" stopColor="#000" stopOpacity="0.55" />
-            </radialGradient>
-          </defs>
-          <rect x="82" y="2" width="36" height="26" rx="5" fill="#c9a04a" />
-          <circle cx="100" cy="130" r="98" fill={o.c} />
-          <circle cx="100" cy="130" r="98" fill={`url(#orn${i})`} />
-        </svg>
-      </div>
-    ))}
+    {SCENE_CUTS.slice(0, -1).map((a0, si) => {
+      const b0 = SCENE_CUTS[si + 1];
+      const v = interpolate(f, [a0 - 6, a0 + 10, b0 - 6, b0 + 10], [si === 0 ? 1 : 0, 1, 1, si === SCENE_CUTS.length - 2 ? 1 : 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      if (v <= 0.01) return null;
+      return ballsFor(si).map((o, i) => (
+        <div key={`${si}-${i}`} style={{ position: "absolute", left: o.x - o.r, top: o.y - o.r * 1.25, filter: `blur(${o.b}px)`, opacity: 0.8 * v }}>
+          <svg width={o.r * 2} height={o.r * 2.3} viewBox="0 0 200 230">
+            <defs>
+              <radialGradient id={`orn${si}-${i}`} cx="35%" cy="40%" r="70%">
+                <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
+                <stop offset="0.18" stopColor={o.c} />
+                <stop offset="1" stopColor="#000" stopOpacity="0.5" />
+              </radialGradient>
+            </defs>
+            <rect x="82" y="2" width="36" height="26" rx="5" fill="#c9a04a" />
+            <circle cx="100" cy="130" r="98" fill={o.c} />
+            <circle cx="100" cy="130" r="98" fill={`url(#orn${si}-${i})`} />
+          </svg>
+        </div>
+      ));
+    })}
   </AbsoluteFill>
 );
 
@@ -198,7 +218,7 @@ export const RealCestasV8: React.FC = () => {
       <AbsoluteFill style={{ background: "radial-gradient(90% 60% at 50% 45%,#ffffff 0%,#f5f5f7 60%,#ececf0 100%)" }} />
       <AbsoluteFill style={{ opacity: orange, background: "radial-gradient(90% 60% at 50% 38%,#ff8a3d 0%,#F26A2B 52%,#d9531a 100%)" }} />
 
-      <Ornaments />
+      <Ornaments f={f} />
       <AbsoluteFill style={{ scale: camScale, rotate: `${camRot}deg`, filter: bump > 0.05 ? `blur(${bump * 3}px)` : undefined }}>
         {/* ---------- 1. Neste Natal ---------- */}
         <Cap
