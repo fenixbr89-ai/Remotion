@@ -116,7 +116,7 @@ const Lights: React.FC<{ f: number; orange: number }> = ({ f, orange }) => (
 );
 
 /** Camadas de profundidade: cestas desfocadas na frente e no fundo, com parallax. */
-const Depth: React.FC<{ f: number; cam: number; on: number; items: { src: string; x: number; y: number; w: number; blur: number; z: number; aspect: number }[] }> = ({ f, cam, on, items }) =>
+const Depth: React.FC<{ f: number; cam: number; on: number; items: { src: string; x: number; y: number; w: number; blur: number; z: number; aspect: number }[] }> = ({ cam, on, items }) =>
   on > 0.01 ? (
     <>
       {items.map((it, i) => (
