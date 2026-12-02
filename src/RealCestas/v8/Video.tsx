@@ -147,6 +147,54 @@ const Ornaments: React.FC<{ f: number }> = ({ f }) => (
   </AbsoluteFill>
 );
 
+
+/** Família → colaboradores → clientes: as caixas giram num círculo em 3D;
+ * a próxima entra pelo lado, vindo de trás, enquanto a atual sai pelo outro lado. */
+const ORBIT = [
+  { src: "img/mock_verde.png", w: 620, aspect: 1152 / 1100 },
+  { src: "img/mock_vermelha.png", w: 620, aspect: 1163 / 1100 },
+  { src: "img/18extravaganza.png", w: 980, aspect: 826 / 1258 },
+];
+const Orbit: React.FC<{ f: number }> = ({ f }) => {
+  if (f < 116 || f >= 237) return null;
+  const rot = ip(f, [118, 150, 192, 200, 220], [0, 0, 120, 120, 240]);
+  const on = ip(f, [118, 140], [0, 1]);
+  const R = 560;
+  const items = ORBIT.map((it, i) => {
+    const th = ((i * 120 - rot) * Math.PI) / 180;
+    const z = Math.cos(th);
+    const k = (z + 1) / 2; // 1 = frente, 0 = atrás
+    return { ...it, i, x: 540 + R * Math.sin(th), k, z };
+  }).sort((a, b) => a.z - b.z);
+  return (
+    <>
+      {items.map((it) => {
+        const sc = 0.42 + 0.58 * it.k;
+        const w = it.w * sc;
+        const h = w * it.aspect;
+        const cy = 1070 - (1 - it.k) * 150;
+        return (
+          <div
+            key={it.src}
+            style={{
+              position: "absolute",
+              left: it.x - w / 2,
+              top: cy - h / 2,
+              width: w,
+              height: h,
+              opacity: on * (0.25 + 0.75 * it.k),
+              filter: `${SHADOW}${it.k < 0.97 ? ` blur(${(1 - it.k) * 9}px)` : ""}`,
+              transform: `perspective(1800px) rotateY(${-Math.sin(((it.i * 120 - rot) * Math.PI) / 180) * 35}deg)`,
+            }}
+          >
+            <Img src={staticFile(it.src)} style={{ width: "100%", height: "100%" }} />
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
 /** Cartão de informação (vidro claro/escuro), entra do desfoque subindo. */
 const Info: React.FC<{ f: number; at: number; out: number; top: number; dark?: boolean; icon: string; img?: string; title: string; sub?: string; right?: React.ReactNode }> = ({
   f,
@@ -252,15 +300,14 @@ export const RealCestasV8: React.FC = () => {
 
         {/* ---------- 2. família → colaboradores (a caixa gira e vira a outra) ---------- */}
         <Cap top={300} out={160} lines={[{ t: "a sua", size: 54, weight: 500, color: "#fff", at: 128 }, { t: "*família*", size: 132, color: "#fff", accent: CREAM, at: 134 }]} />
-        <Obj src="img/mock_verde.png" aspect={A.verde} keys={[[118, 560, 1090, 380, 0, 0, 10], [140, 540, 1080, 620, 1, 0, 0], [150, 540, 1080, 620, 1, 0], [190, 540, 1160, 1500, 0, 0, 18]]} />
+        <Orbit f={f} />
         <Cap top={300} out={198} lines={[{ t: "seus", size: 54, weight: 500, color: "#fff", at: 168 }, { t: "*colaboradores*", size: 118, color: "#fff", accent: CREAM, at: 172 }]} />
-        <Obj src="img/mock_vermelha.png" aspect={A.verm} keys={[[150, 540, 1050, 300, 0, 0, 10], [192, 540, 1080, 640, 1, 0, 0], [198, 540, 1080, 640, 1, 0], [218, 540, 1060, 980, 0, 0, 8]]} />
         <Floor y={1360} w={680} o={ip(f, [128, 140, 200, 214], [0, 1, 1, 0])} />
 
         {/* ---------- 3. clientes (a caixa cresce e vira o baú) ---------- */}
         <Cap top={300} out={238} lines={[{ t: "e os seus", size: 54, weight: 500, color: GREY, at: 210 }, { t: "*clientes*", size: 132, color: INK, accent: RED, at: 216 }]} />
         {/* o baú encolhe até virar o símbolo da logo */}
-        <Obj src="img/18extravaganza.png" aspect={A.bau} keys={[[200, 540, 1070, 700, 0, 0, 8], [218, 540, 1060, 980, 1, 0, 0], [238, 540, 1060, 980, 1], [258, 186, 880, 170, 0, 0, 4]]} />
+        <Obj src="img/18extravaganza.png" aspect={A.bau} keys={[[236, 540, 1060, 980, 0], [237, 540, 1060, 980, 1], [238, 540, 1060, 980, 1], [258, 186, 880, 170, 0, 0, 4]]} />
         <Floor y={1330} w={940} o={ip(f, [210, 222, 236, 250], [0, 1, 1, 0])} />
 
         {/* ---------- 4. Conheça a Real Cestas → mergulho no símbolo ---------- */}
