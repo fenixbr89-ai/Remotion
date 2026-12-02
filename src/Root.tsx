@@ -3,6 +3,7 @@ import { HelloWorld } from "./HelloWorld";
 import { RealCestasNatal } from "./RealCestas/RealCestasNatal";
 import { TOTAL_FRAMES } from "./RealCestas/theme";
 import { RealCestasV6, V6_FRAMES } from "./RealCestas/v6/Video";
+import { RealCestasV7, V7_FRAMES } from "./RealCestas/v7/Video";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -37,6 +38,14 @@ export const RemotionRoot: React.FC = () => {
           }}
         />
       </Folder>
+      <Composition
+        id="RealCestasV7"
+        component={RealCestasV7}
+        durationInFrames={V7_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="RealCestasV6"
         component={RealCestasV6}
