@@ -138,7 +138,7 @@ export function setAeroporto() {
   pl.add(face);
   for (const s of [-1, 1]) pl.add(at(cyl(0.02, 0.02, 2, '#6A7080'), 1.3 * s, 1.4, 0));
   pl.position.set(-0.6, 4.35, -2.2);
-  scene.add(pl);
+  // placa removida a pedido do cliente
 
   // painel de voos (direita)
   const painelTex = canvasTex(800, 520, (ctx, w, h) => {
