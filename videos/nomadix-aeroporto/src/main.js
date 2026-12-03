@@ -13,7 +13,7 @@ import { COR, canvasTex, lerp, ease, easeOut, prog, spring, clamp } from './lib.
 const W = 540, H = 960, DPR = 2;
 
 async function init() {
-  await Promise.all(['800 40px Poppins', '600 40px Poppins', '900 40px Poppins', '700 30px Inter', '500 30px Inter', '800 30px Inter', '600 30px Inter'].map((f) => document.fonts.load(f)));
+  await Promise.all(['800 40px Poppins', '600 40px Poppins', '900 40px Poppins', '700 30px Inter', '500 30px Inter', '800 30px Inter', '600 30px Inter', "800 40px 'Nomadix Display'"].map((f) => document.fonts.load(f)));
   const logoImg = await new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = 'assets/logo-simbolo.png'; });
 
   const canvas = document.getElementById('gl');
@@ -155,7 +155,7 @@ async function init() {
   // falas: palavras com * ficam em verde; [a, b] = janela da fala dentro da cena
   // ordem das cenas: [id, duração, chave da fala, texto (* = verde)]
   const ROTEIRO = [
-    ['c01', 3.0], 
+    ['c01', 2.2],
     ['c02', 2.7, 'o02', '*Chegamos! Finalmente, hein?'],
     ['n01', 2.3, 'n01', 'Nem *acredito, cara!'],
     ['n02', 2.7, 'n02', 'Bora pedir um Uber pro *hotel?'],
@@ -181,7 +181,7 @@ async function init() {
   for (const [id, D, key, t] of ROTEIRO) if (key) FALAS[key] = { t, a: 0.3, b: D - 0.45 };
   for (const k in FALAS) {
     const f = FALAS[k];
-    f.w = f.t.split(' ').map((x) => ({ txt: x.replace('*', ''), hl: x.startsWith('*') }));
+    f.w = f.t.split(' ').map((x) => ({ txt: x.replace('*', '').replace(/^\.\.\./, '').replace(/(\.\.\.|[,:;])$/, ''), hl: x.startsWith('*') }));
     const tot = f.w.reduce((a, w) => a + w.txt.length + 2, 0);
     let acc2 = f.a;
     f.w.forEach((w) => { w.ini = acc2; acc2 += ((w.txt.length + 2) / tot) * (f.b - f.a); w.fim = acc2; });
@@ -233,8 +233,8 @@ async function init() {
       const S = sets.pista, av = S.aviao;
       const p = ease(u / D);
       const pl = clamp(u / D);
-      const x = lerp(-20, 4, pl);
-      const alt = 5.2 * Math.pow(1 - pl, 1.4);
+      const x = lerp(-12, 4, pl);
+      const alt = 2.6 * Math.pow(clamp(1 - pl / 0.75), 1.6);
       av.position.set(x, 1.55 + alt, 0);
       av.rotation.set(0, 0, 0.02 + 0.08 * clamp(alt / 2));
       olhar([x + 1.2, lerp(1.3, 1.1, p), lerp(36, 33, p)], [x + 0.4, 3.6 + alt * 0.7, 0], 30);
@@ -632,8 +632,9 @@ async function init() {
       leo.root.position.y = -0.04; davi.root.position.y = -0.04;
       S.cidade.position.x = -u * 6;
       const r = Math.sin(u * 2.2) * 0.03;
-      leo.pose({ sentado: true, armR: [-0.4, 0, 0.9], armL: ARM.rest(-1), headRot: [-0.05, 0.25, 0.05 + r], look: [0.4, 0], smile: 1, lid: 0.1 + blink(u), brow: 0.5 });
-      davi.pose({ sentado: true, armR: ARM.celular(1), armL: ARM.rest(-1), headRot: [-0.05, -0.15, -0.04 - r], look: [-0.2, 0], smile: 1, lid: 0.15 + blink(u, 1.4), brow: 0.4 });
+      leo.pose({ sentado: true, armR: [-0.35, 0, 0.12], armL: [-0.35, 0, -0.12], headRot: [-0.05, 0.25, 0.05 + r], look: [0.4, 0], smile: 1, lid: 0.1 + blink(u), brow: 0.5 });
+      davi.pose({ sentado: true, armR: ARM.celular(1), armL: [-0.35, 0, -0.12], headRot: [-0.05, -0.15, -0.04 - r], look: [-0.2, 0], smile: 1, lid: 0.15 + blink(u, 1.4), brow: 0.4 });
+      for (const c of [leo, davi]) { c.P.legL.visible = c.P.legR.visible = false; }
       segura(celLeo, false); segura(celDavi, true, 1.0, 0, 0);
       celDavi.userData.setTela(tOk);
       const p = ease(u / D);
@@ -670,6 +671,7 @@ async function init() {
     if (fatura.parent) fatura.parent.remove(fatura);
     leoCasa.root.visible = true;
     leo.root.visible = davi.root.visible = true;
+    for (const c of [leo, davi]) { c.P.legL.visible = c.P.legR.visible = true; }
     leo.root.position.y = davi.root.position.y = 0;
     sets.aero.placa.visible = true;
     celLeo.scale.setScalar(1); celDavi.scale.setScalar(1);

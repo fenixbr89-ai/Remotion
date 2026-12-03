@@ -1,6 +1,6 @@
 import subprocess
 ids=['c01','c02','n01','n02','c03','n03','n04','c04','n05','n06','n07','c05','c06','c07','n08','n09','n10','n11','n12','c09','n13']
-D=[3.0,2.7,2.3,2.7,3.6,3.6,3.6,3.8,2.4,4.4,4.6,3.2,3.8,3.6,5.0,2.8,2.6,3.2,5.0,3.0,4.6]
+D=[2.2,2.7,2.3,2.7,3.6,3.6,3.6,3.8,2.4,4.4,4.6,3.2,3.8,3.6,5.0,2.8,2.6,3.2,5.0,3.0,4.6]
 trans=['smoothup','smoothleft','smoothright','smoothleft','circleopen','fadeblack','smoothleft','smoothright','zoomin','circleopen','fade','smoothup','smoothleft','zoomin','smoothright','smoothleft','smoothright','zoomin','smoothup','circleopen']
 T=0.5
 inp=[]; 

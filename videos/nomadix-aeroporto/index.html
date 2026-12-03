@@ -11,6 +11,10 @@
 @font-face { font-family: Inter; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2); }
 @font-face { font-family: Inter; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2); }
 @font-face { font-family: Inter; font-weight: 800; src: url(assets/fonts/inter-latin-800-normal.woff2); }
+@font-face { font-family: 'Nomadix Display'; font-weight: 600; src: url(assets/fonts/InterDisplay-SemiBold.otf); }
+@font-face { font-family: 'Nomadix Display'; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+@font-face { font-family: 'Nomadix Display'; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+@font-face { font-family: 'Nomadix Display'; font-weight: 900; src: url(assets/fonts/InterDisplay-Black.otf); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 540px; height: 960px; overflow: hidden; background: #000; }
 #palco { position: relative; width: 540px; height: 960px; overflow: hidden; font-family: Inter, sans-serif; }
@@ -26,14 +30,14 @@ html, body { width: 540px; height: 960px; overflow: hidden; background: #000; }
 
 /* etiqueta do personagem */
 .pill { position: absolute; display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: #fff; border-radius: 20px;
-  font: 800 12.5px Poppins; color: #0B1230; letter-spacing: .04em; box-shadow: 0 5px 14px rgba(10,20,60,.18); white-space: nowrap; transform: translate(-50%,-100%); }
+  font: 800 12.5px 'Nomadix Display'; color: #0B1230; letter-spacing: .05em; box-shadow: 0 5px 14px rgba(10,20,60,.18); white-space: nowrap; transform: translate(-50%,-100%); }
 .pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #00D775; }
 
 /* legenda palavra a palavra */
 .leg { position: absolute; left: 50%; top: 640px; transform: translateX(-50%); white-space: nowrap; text-align: center;
-  font: 900 44px Poppins; color: #fff; letter-spacing: -0.01em;
-  -webkit-text-stroke: 9px #0B1230; paint-order: stroke fill; text-shadow: 0 6px 0 #0B1230, 0 10px 18px rgba(0,0,0,.25); }
-.leg.v { color: #19E58C; }
+  font: 800 46px 'Nomadix Display'; color: #0B1230; letter-spacing: -0.035em;
+  -webkit-text-stroke: 10px #FFFFFF; paint-order: stroke fill; filter: drop-shadow(0 8px 16px rgba(10,30,90,.28)); }
+.leg.v { color: #1F4FE8; }
 
 .card { position: absolute; background: #fff; border-radius: 18px; box-shadow: 0 16px 40px rgba(10,20,60,.22); display: flex; align-items: center; gap: 12px; padding: 13px 16px; }
 .card .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; }
@@ -67,23 +71,23 @@ html, body { width: 540px; height: 960px; overflow: hidden; background: #000; }
   background: linear-gradient(90deg,#00D775,#17B6C8 55%,#2F6BFF); display: grid; place-items: center; font: 800 19px Poppins; color: #fff;
   box-shadow: 0 14px 30px rgba(0,20,90,.4), inset 0 2px 0 rgba(255,255,255,.35); }
 
-.tag { position: absolute; left: 50%; top: 236px; transform: translateX(-50%); padding: 7px 14px; border-radius: 20px; background: #0B1230; color: #fff; font: 800 12.5px Poppins; letter-spacing: .06em; }
+.tag { position: absolute; left: 50%; top: 236px; transform: translateX(-50%); padding: 7px 14px; border-radius: 20px; background: #0B1230; color: #fff; font: 800 12.5px 'Nomadix Display'; letter-spacing: .06em; }
 .dest { position: absolute; right: 26px; width: 228px; background: #fff; border-radius: 16px; box-shadow: 0 12px 30px rgba(10,20,60,.2); display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
 .dest .f { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 800 11px Inter; color: #fff; }
 .dest h4 { font: 800 14px Inter; color: #0B1230; }
 .dest p { font: 600 11px Inter; color: #00B864; margin-top: 1px; }
-.big { position: absolute; right: 26px; padding: 10px 16px; border-radius: 18px; background: linear-gradient(90deg,#00D775,#2F6BFF); color: #fff; font: 900 24px Poppins; letter-spacing: -0.02em; box-shadow: 0 12px 30px rgba(10,40,140,.3); }
+.big { position: absolute; right: 26px; padding: 10px 16px; border-radius: 18px; background: linear-gradient(90deg,#00D775,#2F6BFF); color: #fff; font: 800 24px 'Nomadix Display'; letter-spacing: -0.03em; box-shadow: 0 12px 30px rgba(10,40,140,.3); }
 .big small { font: 700 13px Poppins; display: block; margin-top: -4px; letter-spacing: 0; }
 #on13 .topo { position: absolute; top: 112px; left: 0; right: 0; text-align: center; }
 #on13 .marca { display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px 10px 14px; background: #fff; border-radius: 40px; box-shadow: 0 14px 34px rgba(0,20,80,.25); }
 #on13 .marca img { width: 44px; }
 #on13 .marca b { font: 800 30px Poppins; color: #0B1230; letter-spacing: -0.03em; }
 #on13 .marca b i { font-style: normal; color: #00C46B; }
-#on13 .frase { margin-top: 14px; font: 900 27px Poppins; color: #fff; letter-spacing: -0.02em; line-height: 1.1;
-  -webkit-text-stroke: 7px #0B1230; paint-order: stroke fill; text-shadow: 0 5px 0 #0B1230; }
-#on13 .frase em { font-style: normal; color: #19E58C; }
+#on13 .frase { margin-top: 14px; font: 800 30px 'Nomadix Display'; color: #0B1230; letter-spacing: -0.035em; line-height: 1.05;
+  -webkit-text-stroke: 8px #fff; paint-order: stroke fill; filter: drop-shadow(0 8px 16px rgba(10,30,90,.3)); }
+#on13 .frase em { font-style: normal; color: #1F4FE8; }
 #on13 .url { position: absolute; top: 690px; left: 50%; margin-left: -150px; width: 300px; height: 54px; border-radius: 30px; background: linear-gradient(90deg,#00D775,#17B6C8 55%,#2F6BFF);
-  display: grid; place-items: center; color: #fff; font: 800 18px Poppins; box-shadow: 0 14px 30px rgba(0,20,90,.35), inset 0 2px 0 rgba(255,255,255,.35); }
+  display: grid; place-items: center; color: #fff; font: 800 19px 'Nomadix Display'; box-shadow: 0 14px 30px rgba(0,20,90,.35), inset 0 2px 0 rgba(255,255,255,.35); }
 </style>
 </head>
 <body>
