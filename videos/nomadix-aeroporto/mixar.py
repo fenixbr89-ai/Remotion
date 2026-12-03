@@ -2,8 +2,8 @@
 import subprocess
 B = 'audio/pouso_parte.wav'
 fc = (
-    "[0:a]afade=t=in:d=0.3,afade=t=out:st=4.2:d=1.5,"
-    "volume='if(lt(t,2.4),3.5,if(lt(t,3.2),3.5-(t-2.4)/0.8*2.3,1.2))':eval=frame,"
+    "[0:a]afade=t=in:d=0.3,afade=t=out:st=1.7:d=0.8,atrim=0:2.5,"
+    "volume=3.5,"
     "aresample=48000,aformat=channel_layouts=stereo[bg];"
     "[1:a][bg]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[o]"
 )
