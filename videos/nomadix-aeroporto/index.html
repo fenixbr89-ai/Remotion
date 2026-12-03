@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Poppins; font-weight: 600; src: url(assets/fonts/poppins-latin-600-normal.woff2); }
+@font-face { font-family: Poppins; font-weight: 700; src: url(assets/fonts/poppins-latin-700-normal.woff2); }
+@font-face { font-family: Poppins; font-weight: 800; src: url(assets/fonts/poppins-latin-800-normal.woff2); }
+@font-face { font-family: Poppins; font-weight: 900; src: url(assets/fonts/poppins-latin-900-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 800; src: url(assets/fonts/inter-latin-800-normal.woff2); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 540px; height: 960px; overflow: hidden; background: #000; }
+#palco { position: relative; width: 540px; height: 960px; overflow: hidden; font-family: Inter, sans-serif; }
+#gl { position: absolute; inset: 0; width: 540px; height: 960px; }
+.ov { position: absolute; inset: 0; display: none; pointer-events: none; }
+
+/* logo pequeno no topo */
+.logo { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px;
+  padding: 6px 13px 6px 9px; background: rgba(255,255,255,.92); border-radius: 30px; box-shadow: 0 6px 18px rgba(10,30,90,.14); }
+.logo img { width: 24px; height: 21px; }
+.logo b { font: 800 15px Poppins; color: #0B1230; letter-spacing: -0.02em; }
+.logo b i { font-style: normal; background: linear-gradient(90deg,#00D775,#0A4FF0); -webkit-background-clip: text; color: transparent; }
+
+/* etiqueta do personagem */
+.pill { position: absolute; display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: #fff; border-radius: 20px;
+  font: 800 12.5px Poppins; color: #0B1230; letter-spacing: .04em; box-shadow: 0 5px 14px rgba(10,20,60,.18); white-space: nowrap; transform: translate(-50%,-100%); }
+.pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #00D775; }
+
+/* legenda palavra a palavra */
+.leg { position: absolute; left: 50%; top: 640px; transform: translateX(-50%); white-space: nowrap; text-align: center;
+  font: 900 44px Poppins; color: #fff; letter-spacing: -0.01em;
+  -webkit-text-stroke: 9px #0B1230; paint-order: stroke fill; text-shadow: 0 6px 0 #0B1230, 0 10px 18px rgba(0,0,0,.25); }
+.leg.v { color: #19E58C; }
+
+.card { position: absolute; background: #fff; border-radius: 18px; box-shadow: 0 16px 40px rgba(10,20,60,.22); display: flex; align-items: center; gap: 12px; padding: 13px 16px; }
+.card .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.card h4 { font: 800 15px Inter; color: #0B1230; letter-spacing: -0.01em; }
+.card p { font: 500 12px Inter; color: #6B7080; margin-top: 2px; }
+
+.balao { position: absolute; top: 250px; right: 22px; width: 330px; height: 250px; }
+.balao .nuvem { position: absolute; inset: 0; border-radius: 120px / 100px; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 7px #fff, 0 18px 40px rgba(10,20,60,.25); }
+.balao canvas { width: 330px; height: 250px; display: block; }
+.balao .b1, .balao .b2 { position: absolute; background: #fff; border-radius: 50%; box-shadow: 0 8px 18px rgba(10,20,60,.2); }
+.balao .b1 { width: 30px; height: 30px; left: 40px; bottom: -34px; }
+.balao .b2 { width: 17px; height: 17px; left: 22px; bottom: -62px; }
+
+.selo { position: absolute; left: 50%; display: flex; align-items: center; gap: 8px; padding: 9px 16px 9px 10px; background: #fff; border-radius: 30px;
+  font: 700 15px Inter; color: #0B1230; box-shadow: 0 10px 26px rgba(10,20,60,.18); white-space: nowrap; }
+.selo span { width: 22px; height: 22px; border-radius: 50%; background: #00D775; display: grid; place-items: center; }
+.selo svg { width: 13px; height: 13px; }
+
+/* final */
+#o10 .topo { position: absolute; top: 120px; left: 0; right: 0; text-align: center; color: #fff; }
+#o10 .icone { width: 110px; height: 110px; margin: 0 auto; background: #fff; border-radius: 30px; display: grid; place-items: center;
+  box-shadow: 0 18px 40px rgba(0,10,60,.35); }
+#o10 .icone img { width: 74px; }
+#o10 .marca { font: 800 38px Poppins; letter-spacing: -0.03em; margin-top: 14px; }
+#o10 .marca i { font-style: normal; color: #19E58C; }
+#o10 .sub { font: 500 13px Inter; opacity: .8; letter-spacing: .02em; margin-top: -2px; }
+#o10 .frase { font: 800 23px Poppins; letter-spacing: -0.02em; line-height: 1.15; margin-top: 18px; }
+#o10 .frase em { font-style: normal; color: #19E58C; }
+#o10 .btn { position: absolute; top: 672px; left: 50%; margin-left: -130px; width: 260px; height: 58px; border-radius: 30px;
+  background: linear-gradient(90deg,#00D775,#17B6C8 55%,#2F6BFF); display: grid; place-items: center; font: 800 19px Poppins; color: #fff;
+  box-shadow: 0 14px 30px rgba(0,20,90,.4), inset 0 2px 0 rgba(255,255,255,.35); }
+</style>
+</head>
+<body>
+<div id="palco">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+
+  <div class="ov" id="o01">
+    <div class="logo"><img src="assets/logo-simbolo.png"><b>Nomadi<i>x</i></b></div>
+  </div>
+
+  <div class="ov" id="o02">
+    <div class="logo"><img src="assets/logo-simbolo.png"><b>Nomadi<i>x</i></b></div>
+    <div class="pill p-leo">LÉO</div>
+    <div class="pill p-davi">DAVI</div>
+    <div class="leg v">Chegamos!</div>
+  </div>
+
+  <div class="ov" id="o03">
+    <div class="logo"><img src="assets/logo-simbolo.png"><b>Nomadi<i>x</i></b></div>
+    <div class="pill p-davi">DAVI</div>
+    <div class="card" style="top:520px; left:40px; width:270px;">
+      <div class="ic" style="background:#FFE9E9">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3 2.5 20h19L12 3z" fill="#E5484D" stroke="#E5484D" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="1.4" fill="#fff"/></svg>
+      </div>
+      <div><h4>Roaming internacional</h4><p>tarifas extras na sua fatura</p></div>
+    </div>
+    <div class="leg">roaming...</div>
+  </div>
+
+  <div class="ov" id="o04">
+    <div class="logo"><img src="assets/logo-simbolo.png"><b>Nomadi<i>x</i></b></div>
+    <div class="pill p-leo">LÉO</div>
+    <div class="leg v">Nomadix?</div>
+  </div>
+
+  <div class="ov" id="o05">
+    <div class="logo"><img src="assets/logo-simbolo.png"><b>Nomadi<i>x</i></b></div>
+    <div class="pill p-leo">LÉO</div>
+    <div class="balao"><div class="nuvem"><canvas id="balao-gl" width="660" height="500"></canvas></div><div class="b1"></div><div class="b2"></div></div>
+    <div class="leg">instala <span style="color:#19E58C">em casa</span></div>
+  </div>
+
+  <div class="ov" id="o06">
+    <div class="logo"><img src="assets/logo-simbolo.png"><b>Nomadi<i>x</i></b></div>
+    <div class="leg v">conectado</div>
+  </div>
+
+  <div class="ov" id="o07">
+    <div class="logo"><img src="assets/logo-simbolo.png"><b>Nomadi<i>x</i></b></div>
+    <div class="selo" style="top:236px; margin-left:-150px"><span><svg viewBox="0 0 14 14"><path d="M3 7.3 5.8 10 11 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>sem chip físico</div>
+    <div class="selo" style="top:302px; margin-left:-40px"><span><svg viewBox="0 0 14 14"><path d="M3 7.3 5.8 10 11 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>sem roaming</div>
+    <div class="selo" style="top:354px; margin-left:-130px"><span><svg viewBox="0 0 14 14"><path d="M3 7.3 5.8 10 11 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>EUA, Europa e América Latina</div>
+    <div class="leg v">sem roaming</div>
+  </div>
+
+  <div class="ov" id="o08">
+    <div class="logo"><img src="assets/logo-simbolo.png"><b>Nomadi<i>x</i></b></div>
+    <div class="pill p-davi">DAVI</div>
+    <div class="leg v">Sério?!</div>
+  </div>
+
+  <div class="ov" id="o09">
+    <div class="logo"><img src="assets/logo-simbolo.png"><b>Nomadi<i>x</i></b></div>
+    <div class="card" style="top:250px; left:50%; margin-left:-140px; width:280px;">
+      <div class="ic" style="background:#0B1230">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 16V12l2-5h10l2 5v4" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="4" y="12" width="16" height="5" rx="2" fill="#fff"/><circle cx="8" cy="18" r="1.6" fill="#0B1230" stroke="#fff"/><circle cx="16" cy="18" r="1.6" fill="#0B1230" stroke="#fff"/></svg>
+      </div>
+      <div><h4>Seu motorista chegou</h4><p>corrida confirmada · 4G/5G ativo</p></div>
+    </div>
+  </div>
+
+  <div class="ov" id="o10">
+    <div class="topo">
+      <div class="icone anim"><img src="assets/logo-simbolo.png"></div>
+      <div class="anim"><div class="marca">Nomadi<i>x</i></div><div class="sub">eSIM · Internet sem fronteiras</div></div>
+      <div class="frase anim">instale em casa,<br><em>pouse conectado.</em></div>
+    </div>
+    <div class="btn anim">Simule seu plano</div>
+  </div>
+</div>
+<script src="bundle.js"></script>
+</body>
+</html>
