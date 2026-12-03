@@ -1,7 +1,7 @@
 import subprocess
-ids=['c01','c02','c03','c04','c05','c06','c07','c08','c09','c10']
-D=[3.0, 3.3, 3.8, 3.8, 3.8, 2.9, 4.3, 3.1, 3.0, 4.2]
-trans=['smoothup','zoomin','smoothleft','fade','circleopen','smoothright','fadeblack','smoothup','circleopen']
+ids=['c01','c02','n01','n02','c03','n03','n04','c04','n05','n06','n07','c05','c06','c07','n08','n09','n10','n11','n12','c09','n13']
+D=[3.0,2.7,2.3,2.7,3.6,3.6,3.6,3.8,2.4,4.4,4.6,3.2,3.8,3.6,5.0,2.8,2.6,3.2,5.0,3.0,4.6]
+trans=['smoothup','smoothleft','smoothright','smoothleft','circleopen','fadeblack','smoothleft','smoothright','zoomin','circleopen','fade','smoothup','smoothleft','zoomin','smoothright','smoothleft','smoothright','zoomin','smoothup','circleopen']
 T=0.5
 inp=[]; 
 for i in ids: inp+=['-i',f'cenas/{i}.mp4']
