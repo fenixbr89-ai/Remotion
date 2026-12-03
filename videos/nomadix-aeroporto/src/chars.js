@@ -165,14 +165,14 @@ export function makeChar(o) {
     walk: 0, walkAmp: 0, bob: 0,
     armL: [0, 0, -0.1], armR: [0, 0, 0.1],
     headRot: [0, 0, 0], torsoRot: [0, 0, 0],
-    look: [0, 0], lid: 0.12, brow: 0, browTilt: 0, mouthOpen: 0, smile: 1,
+    look: [0, 0], lid: 0.12, sentado: false, brow: 0, browTilt: 0, mouthOpen: 0, smile: 1,
   };
 
   function pose(p = {}) {
     const s = Object.assign({}, st, p);
     const w = s.walk, A = s.walkAmp;
-    P.legL.rotation.x = Math.sin(w) * 0.55 * A;
-    P.legR.rotation.x = -Math.sin(w) * 0.55 * A;
+    P.legL.rotation.x = Math.sin(w) * 0.55 * A - (s.sentado ? 1.5 : 0);
+    P.legR.rotation.x = -Math.sin(w) * 0.55 * A - (s.sentado ? 1.5 : 0);
     hips.position.y = 0.64 + Math.abs(Math.cos(w)) * 0.035 * A + s.bob;
     P.armL.rotation.set(s.armL[0] - Math.sin(w) * 0.45 * A, s.armL[1], s.armL[2]);
     P.armR.rotation.set(s.armR[0] + Math.sin(w) * 0.45 * A, s.armR[1], s.armR[2]);

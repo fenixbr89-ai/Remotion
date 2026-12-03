@@ -365,3 +365,142 @@ export function makeNuvem(s = 1) {
   g.scale.setScalar(s);
   return g;
 }
+
+// ---------- tela do site (escolher destino e dias) ----------
+export function telaSite(logo) {
+  return canvasTex(540, 1100, (ctx, w, h) => {
+    ctx.fillStyle = '#F4F6FB';
+    ctx.fillRect(0, 0, w, h);
+    statusBar(ctx, w, 4);
+    // topo azul-escuro
+    ctx.fillStyle = '#121A4A';
+    roundRect(ctx, 0, 80, w, 330, 0);
+    ctx.fill();
+    if (logo) ctx.drawImage(logo, 36, 110, 52, 46);
+    ctx.fillStyle = '#fff';
+    ctx.font = '800 34px Poppins';
+    ctx.fillText('Nomadix', 98, 146);
+    ctx.textAlign = 'center';
+    ctx.font = '700 40px Poppins';
+    ctx.fillText('Para onde', w / 2, 230);
+    ctx.fillText('você vai?', w / 2, 280);
+    // busca
+    ctx.fillStyle = '#fff';
+    roundRect(ctx, 36, 318, w - 72, 70, 35);
+    ctx.fill();
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#0B1230';
+    ctx.font = '600 28px Inter';
+    ctx.fillText('Europa', 80, 362);
+    ctx.fillStyle = '#0B1230';
+    roundRect(ctx, w - 120, 326, 76, 54, 27);
+    ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(w - 86, 350, 11, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(w - 78, 358); ctx.lineTo(w - 68, 368); ctx.stroke();
+    // dias
+    ctx.fillStyle = '#6B7080';
+    ctx.font = '700 24px Inter';
+    ctx.fillText('Quantos dias?', 40, 460);
+    ['5 dias', '7 dias', '15 dias'].forEach((d, i) => {
+      const x = 40 + i * 156;
+      ctx.fillStyle = i === 1 ? COR.verde : '#fff';
+      roundRect(ctx, x, 482, 140, 60, 30);
+      ctx.fill();
+      ctx.fillStyle = i === 1 ? '#fff' : '#0B1230';
+      ctx.font = '700 25px Inter';
+      ctx.textAlign = 'center';
+      ctx.fillText(d, x + 70, 521);
+      ctx.textAlign = 'left';
+    });
+    // card do plano
+    ctx.fillStyle = '#fff';
+    ctx.shadowColor = 'rgba(20,40,120,.14)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 8;
+    roundRect(ctx, 36, 580, w - 72, 210, 30);
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = '#1E4FD8';
+    ctx.beginPath(); ctx.arc(100, 650, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFD43B';
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; ctx.beginPath(); ctx.arc(100 + Math.cos(a) * 20, 650 + Math.sin(a) * 20, 3.5, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = '#0B1230';
+    ctx.font = '700 32px Inter';
+    ctx.fillText('eSIM Europa', 152, 646);
+    ctx.fillStyle = COR.verde;
+    ctx.font = '600 24px Inter';
+    ctx.fillText('41 países cobertos', 152, 682);
+    const g = ctx.createLinearGradient(60, 0, w - 60, 0);
+    g.addColorStop(0, COR.verde); g.addColorStop(1, COR.azul);
+    ctx.fillStyle = g;
+    roundRect(ctx, 60, 712, w - 120, 58, 29);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = '700 26px Inter';
+    ctx.textAlign = 'center';
+    ctx.fillText('Escolher plano', w / 2, 750);
+  });
+}
+
+// ---------- fatura (papel) ----------
+export function makeFatura() {
+  const tex = canvasTex(600, 820, (ctx, w, h) => {
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#0B1230';
+    ctx.font = '800 56px Poppins';
+    ctx.fillText('FATURA', 44, 92);
+    ctx.fillStyle = '#9AA0AE';
+    ctx.font = '600 24px Inter';
+    ctx.fillText('Operadora · celular', 46, 132);
+    const linhas = ['Roaming internacional', 'Roaming internacional', 'Roaming internacional', 'Dados no exterior', 'Ligações no exterior'];
+    linhas.forEach((l, i) => {
+      const y = 210 + i * 70;
+      ctx.fillStyle = '#F2F3F7';
+      ctx.fillRect(40, y - 40, w - 80, 56);
+      ctx.fillStyle = '#0B1230';
+      ctx.font = '600 26px Inter';
+      ctx.fillText(l, 60, y);
+      ctx.fillStyle = '#E5484D';
+      ctx.font = '800 26px Inter';
+      ctx.textAlign = 'right';
+      ctx.fillText('R$ $$$', w - 60, y);
+      ctx.textAlign = 'left';
+    });
+    ctx.fillStyle = '#FFE9E9';
+    ctx.fillRect(40, 580, w - 80, 170);
+    ctx.fillStyle = '#E5484D';
+    ctx.font = '700 28px Inter';
+    ctx.fillText('TOTAL A PAGAR', 66, 630);
+    ctx.font = '900 86px Poppins';
+    ctx.fillText('R$ $$$$!', 62, 724);
+  });
+  const g = new THREE.Group();
+  const papel = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.82), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, side: THREE.DoubleSide }));
+  papel.castShadow = true;
+  g.add(papel);
+  return g;
+}
+
+// ---------- quiosque de chip (genérico) ----------
+export function makeQuiosque() {
+  const g = new THREE.Group();
+  g.add(at(rbox(3.2, 1.1, 0.9, 0.12, '#FFFFFF', { coat: 0.5 }), 0, 0.55, 0));
+  g.add(at(rbox(3.25, 0.12, 0.95, 0.05, '#E5484D'), 0, 1.12, 0));
+  g.add(at(rbox(3.4, 2.4, 0.2, 0.08, '#F7F2EA'), 0, 1.6, -1.2));
+  const placaTex = canvasTex(1024, 256, (ctx, w, h) => {
+    ctx.fillStyle = '#E5484D';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#fff';
+    ctx.font = '900 110px Poppins';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.fillText('CHIP · SIM CARD', w / 2, h / 2 + 6);
+  });
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.8), new THREE.MeshBasicMaterial({ map: placaTex, toneMapped: false }));
+  pl.position.set(0, 2.75, -1.08);
+  g.add(pl);
+  g.add(at(rbox(3.3, 0.9, 0.16, 0.06, '#E5484D'), 0, 2.75, -1.17));
+  // cartelas de chip na parede
+  for (let i = 0; i < 6; i++) g.add(at(rbox(0.3, 0.42, 0.04, 0.03, ['#FFD43B', '#4DA3FF', '#7ED957'][i % 3]), -1.2 + i * 0.48, 1.75, -1.08));
+  return g;
+}

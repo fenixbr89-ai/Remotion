@@ -15,6 +15,7 @@ await page.goto('http://127.0.0.1:8765/index.html');
 await page.waitForFunction(() => window.READY || window.ERRO, null, { timeout: 120000 });
 const erro = await page.evaluate(() => window.ERRO);
 if (erro) { console.log(erro); process.exit(1); }
+await page.evaluate(() => (window.KEYFRAME = true));
 const scenes = await page.evaluate(() => window.SCENES);
 for (let i = 0; i < scenes.length; i++) {
   const s = scenes[i];

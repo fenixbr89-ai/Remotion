@@ -66,6 +66,24 @@ html, body { width: 540px; height: 960px; overflow: hidden; background: #000; }
 #o10 .btn { position: absolute; top: 672px; left: 50%; margin-left: -130px; width: 260px; height: 58px; border-radius: 30px;
   background: linear-gradient(90deg,#00D775,#17B6C8 55%,#2F6BFF); display: grid; place-items: center; font: 800 19px Poppins; color: #fff;
   box-shadow: 0 14px 30px rgba(0,20,90,.4), inset 0 2px 0 rgba(255,255,255,.35); }
+
+.tag { position: absolute; left: 50%; top: 236px; transform: translateX(-50%); padding: 7px 14px; border-radius: 20px; background: #0B1230; color: #fff; font: 800 12.5px Poppins; letter-spacing: .06em; }
+.dest { position: absolute; right: 26px; width: 228px; background: #fff; border-radius: 16px; box-shadow: 0 12px 30px rgba(10,20,60,.2); display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.dest .f { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 800 11px Inter; color: #fff; }
+.dest h4 { font: 800 14px Inter; color: #0B1230; }
+.dest p { font: 600 11px Inter; color: #00B864; margin-top: 1px; }
+.big { position: absolute; right: 26px; padding: 10px 16px; border-radius: 18px; background: linear-gradient(90deg,#00D775,#2F6BFF); color: #fff; font: 900 24px Poppins; letter-spacing: -0.02em; box-shadow: 0 12px 30px rgba(10,40,140,.3); }
+.big small { font: 700 13px Poppins; display: block; margin-top: -4px; letter-spacing: 0; }
+#on13 .topo { position: absolute; top: 112px; left: 0; right: 0; text-align: center; }
+#on13 .marca { display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px 10px 14px; background: #fff; border-radius: 40px; box-shadow: 0 14px 34px rgba(0,20,80,.25); }
+#on13 .marca img { width: 44px; }
+#on13 .marca b { font: 800 30px Poppins; color: #0B1230; letter-spacing: -0.03em; }
+#on13 .marca b i { font-style: normal; color: #00C46B; }
+#on13 .frase { margin-top: 14px; font: 900 27px Poppins; color: #fff; letter-spacing: -0.02em; line-height: 1.1;
+  -webkit-text-stroke: 7px #0B1230; paint-order: stroke fill; text-shadow: 0 5px 0 #0B1230; }
+#on13 .frase em { font-style: normal; color: #19E58C; }
+#on13 .url { position: absolute; top: 690px; left: 50%; margin-left: -150px; width: 300px; height: 54px; border-radius: 30px; background: linear-gradient(90deg,#00D775,#17B6C8 55%,#2F6BFF);
+  display: grid; place-items: center; color: #fff; font: 800 18px Poppins; box-shadow: 0 14px 30px rgba(0,20,90,.35), inset 0 2px 0 rgba(255,255,255,.35); }
 </style>
 </head>
 <body>
@@ -108,10 +126,10 @@ html, body { width: 540px; height: 960px; overflow: hidden; background: #000; }
   </div>
 
   <div class="ov" id="o07">
-    <div class="selo" style="top:236px; margin-left:-150px"><span><svg viewBox="0 0 14 14"><path d="M3 7.3 5.8 10 11 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>sem chip físico</div>
-    <div class="selo" style="top:302px; margin-left:-40px"><span><svg viewBox="0 0 14 14"><path d="M3 7.3 5.8 10 11 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>sem roaming</div>
-    <div class="selo" style="top:354px; margin-left:-130px"><span><svg viewBox="0 0 14 14"><path d="M3 7.3 5.8 10 11 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>EUA, Europa e América Latina</div>
-    <div class="leg v">sem roaming</div>
+    <div class="selo" style="top:236px; margin-left:-150px"><span><svg viewBox="0 0 14 14"><path d="M3 7.3 5.8 10 11 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>sem fila</div>
+    <div class="selo" style="top:302px; margin-left:-40px"><span><svg viewBox="0 0 14 14"><path d="M3 7.3 5.8 10 11 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>sem trocar chip</div>
+    <div class="selo" style="top:354px; margin-left:-130px"><span><svg viewBox="0 0 14 14"><path d="M3 7.3 5.8 10 11 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>sem susto na fatura</div>
+    <div class="leg v">sem trocar chip</div>
   </div>
 
   <div class="ov" id="o08">
@@ -128,6 +146,76 @@ html, body { width: 540px; height: 960px; overflow: hidden; background: #000; }
     </div>
   </div>
 
+  <div class="ov" id="on01">
+    <div class="pill">DAVI</div>
+    <div class="leg"></div>
+  </div>
+  <div class="ov" id="on02">
+    <div class="pill">LÉO</div>
+    <div class="leg"></div>
+  </div>
+  <div class="ov" id="on03">
+    <div class="tag">NA ÚLTIMA VIAGEM...</div>
+    <div class="pill" style="display:none">DAVI</div>
+    <div class="leg"></div>
+  </div>
+  <div class="ov" id="on04">
+    <div class="pill">DAVI</div>
+    <div class="leg"></div>
+  </div>
+  <div class="ov" id="on05">
+    <div class="pill">DAVI</div>
+    <div class="leg"></div>
+  </div>
+  <div class="ov" id="on06">
+    <div class="pill">LÉO</div>
+    <div class="card" style="top:270px; right:24px; width:236px;">
+      <div class="ic" style="background:linear-gradient(135deg,#00D775,#2F6BFF)">
+        <svg viewBox="0 0 24 24" width="24" height="24"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="8.5" y="9" width="7" height="7" rx="1.5" fill="#fff"/></svg>
+      </div>
+      <div><h4>eSIM = chip digital</h4><p>sem trocar o seu chip</p></div>
+    </div>
+    <div class="leg"></div>
+  </div>
+  <div class="ov" id="on08">
+    <div class="pill">LÉO</div>
+    <div class="big dest" style="top:262px; display:block; width:auto; background:linear-gradient(90deg,#00D775,#2F6BFF); color:#fff">+190 destinos</div>
+    <div class="dest" style="top:322px"><div class="f" style="background:#1E4FD8">EU</div><div><h4>eSIM Europa</h4><p>41 países cobertos</p></div></div>
+    <div class="dest" style="top:384px"><div class="f" style="background:#E5484D">US</div><div><h4>eSIM USA</h4><p>Estados Unidos</p></div></div>
+    <div class="dest" style="top:446px"><div class="f" style="background:#00B864">LA</div><div><h4>eSIM América Latina</h4><p>19 países cobertos</p></div></div>
+    <div class="dest" style="top:508px; width:auto; padding:8px 14px"><div class="f" style="background:#0B1230; width:30px; height:30px">5G</div><div><h4>Conexão 5G</h4></div></div>
+    <div class="leg"></div>
+  </div>
+  <div class="ov" id="on09">
+    <div class="pill">DAVI</div>
+    <div class="leg"></div>
+  </div>
+  <div class="ov" id="on10">
+    <div class="pill">LÉO</div>
+    <div class="card" style="top:470px; left:26px; width:250px;">
+      <div class="ic" style="background:#E6FBF1">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 5h16v10H9l-5 4z" fill="#00C46B" stroke="#00C46B" stroke-width="1.5" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.2" fill="#fff"/><circle cx="12" cy="10" r="1.2" fill="#fff"/><circle cx="15" cy="10" r="1.2" fill="#fff"/></svg>
+      </div>
+      <div><h4>Suporte em português</h4><p>atendimento pra você viajar tranquilo</p></div>
+    </div>
+    <div class="leg"></div>
+  </div>
+  <div class="ov" id="on11">
+    <div class="pill">DAVI</div>
+    <div class="leg"></div>
+  </div>
+  <div class="ov" id="on12">
+    <div class="pill p-leo">LÉO</div>
+    <div class="pill p-davi">DAVI</div>
+    <div class="leg"></div>
+  </div>
+  <div class="ov" id="on13">
+    <div class="topo">
+      <div class="marca anim"><img src="assets/logo-simbolo.png"><b>Nomadi<i>x</i></b></div>
+      <div class="frase anim">seu eSIM pra<br><em>viajar conectado.</em></div>
+    </div>
+    <div class="url anim">nomadix.gtsim.com.br</div>
+  </div>
   <div class="ov" id="o10">
     <div class="topo">
       <div class="icone anim"><img src="assets/logo-simbolo.png"></div>

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { rbox, sphere, cyl, at, mat, canvasTex, roundRect, COR, mulberry32 } from './lib.js';
-import { makePlane, makePlanta, makeNuvem, makeCar } from './props.js';
+import { makePlane, makePlanta, makeNuvem, makeCar, makeQuiosque } from './props.js';
 
 function luzes(scene, o = {}) {
   const hemi = new THREE.HemisphereLight(o.ceu || '#EAF2FF', o.chao || '#E9DCCB', o.hemi ?? 1.1);
@@ -216,6 +216,9 @@ export function setAeroporto() {
   portal.position.set(-3.6, 0, -4.4);
   scene.add(portal);
 
+  const quiosque = makeQuiosque();
+  quiosque.position.set(9.5, 0, -3.3);
+  scene.add(quiosque);
   return { scene, L, placa: pl };
 }
 
@@ -372,4 +375,56 @@ export function setFinal() {
   const ped = at(cyl(2.3, 2.4, 0.3, '#FFFFFF', { coat: 0.6, rough: 0.35 }), 0, 0.15, 0);
   scene.add(ped);
   return { scene, L };
+}
+
+
+// ================= DENTRO DO CARRO (banco de trás, cidade passando) =================
+export function setInterior() {
+  const scene = new THREE.Scene();
+  scene.background = ceuTex('#5DA5FF', '#FFE9CF');
+  const L = luzes(scene, { solPos: [2, 6, 6], sombraBox: 4, solI: 2.2, hemi: 1.0, sol: '#FFEBD2' });
+  const banco = new THREE.Group();
+  banco.add(at(rbox(2.6, 0.32, 0.9, 0.14, '#2C3140', { rough: 0.8 }), 0, 0.45, 0));
+  banco.add(at(rbox(2.6, 1.1, 0.3, 0.14, '#2C3140', { rough: 0.8 }), 0, 1.05, -0.45));
+  for (const x of [-0.6, 0.6]) banco.add(at(rbox(0.42, 0.28, 0.2, 0.08, '#363C4E'), x, 1.72, -0.48));
+  scene.add(banco);
+  // bancos da frente (primeiro plano, escondem as pernas)
+  for (const x of [-1.1, 1.1]) {
+    scene.add(at(rbox(1.0, 1.1, 0.32, 0.16, '#3A4052', { rough: 0.8 }), x, 0.6, 2.0));
+    scene.add(at(rbox(0.48, 0.3, 0.22, 0.1, '#3A4052', { rough: 0.8 }), x, 1.38, 2.0));
+    scene.add(at(cyl(0.025, 0.025, 0.2, '#9AA3B5', { metal: 0.6 }), x - 0.12, 1.2, 2.0));
+    scene.add(at(cyl(0.025, 0.025, 0.2, '#9AA3B5', { metal: 0.6 }), x + 0.12, 1.2, 2.0));
+  }
+  const piso = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), mat('#1F2330', { rough: 0.9, coat: 0 }));
+  piso.rotation.x = -Math.PI / 2;
+  piso.position.y = 0.05;
+  scene.add(piso);
+  // moldura do vidro traseiro
+  const cor = '#1C2030';
+  scene.add(at(rbox(3.4, 0.25, 0.2, 0.06, cor), 0, 2.55, -0.9));
+  scene.add(at(rbox(0.3, 1.4, 0.2, 0.06, cor), -1.6, 1.9, -0.9));
+  scene.add(at(rbox(0.3, 1.4, 0.2, 0.06, cor), 1.6, 1.9, -0.9));
+  scene.add(at(rbox(3.4, 0.2, 0.25, 0.06, cor), 0, 1.6, -0.75));
+  scene.add(at(rbox(4, 0.3, 4, 0.06, '#232736'), 0, 2.78, 0.4));
+  // cidade lá fora
+  const cidade = new THREE.Group();
+  const rnd = mulberry32(11);
+  const cores = ['#F2C9A0', '#E8E2D6', '#BFD4EE', '#F7D37A', '#E9A88E', '#CFE6D2'];
+  for (let i = 0; i < 40; i++) {
+    const w = 1.5 + rnd() * 2.5, h = 3 + rnd() * 9;
+    const p = new THREE.Group();
+    p.add(at(rbox(w, h, 2.5, 0.15, cores[i % cores.length], { rough: 0.85 }), 0, h / 2, 0));
+    for (let j = 1; j < h - 0.8; j += 1.3) for (let k = -w / 2 + 0.5; k < w / 2 - 0.3; k += 0.8) p.add(at(rbox(0.4, 0.6, 0.05, 0.05, '#5C86C9', { rough: 0.2, coat: 1 }), k, j, 1.27));
+    p.position.set(-40 + i * 3.4, -1.5, -14 - rnd() * 6);
+    cidade.add(p);
+  }
+  for (let i = 0; i < 20; i++) {
+    const a = new THREE.Group();
+    a.add(at(cyl(0.15, 0.18, 1.6, '#8A5A36'), 0, 0.8, 0));
+    a.add(at(sphere(0.9, '#46A866', { rough: 0.8 }), 0, 2.1, 0));
+    a.position.set(-40 + i * 6.5, -1.5, -8);
+    cidade.add(a);
+  }
+  scene.add(cidade);
+  return { scene, L, cidade };
 }
