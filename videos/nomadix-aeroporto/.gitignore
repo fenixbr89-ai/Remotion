@@ -5,3 +5,5 @@ test_prancha.jpg
 ref/
 bundle.js
 cenas/
+log*.txt
+*.mp4
