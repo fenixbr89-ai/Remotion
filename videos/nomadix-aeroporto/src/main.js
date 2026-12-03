@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import TIMING from './timing.json';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
@@ -178,15 +179,16 @@ async function init() {
     ['n13', 4.6],
   ];
   const FALAS = {};
-  for (const [id, D, key, t] of ROTEIRO) if (key) FALAS[key] = { t, a: 0.3, b: D - 0.45 };
-  for (const k in FALAS) {
-    const f = FALAS[k];
-    f.w = f.t.split(' ').map((x) => ({ txt: x.replace('*', '').replace(/^\.\.\./, '').replace(/(\.\.\.|[,:;])$/, ''), hl: x.startsWith('*') }));
-    const tot = f.w.reduce((a, w) => a + w.txt.length + 2, 0);
-    let acc2 = f.a;
-    f.w.forEach((w) => { w.ini = acc2; acc2 += ((w.txt.length + 2) / tot) * (f.b - f.a); w.fim = acc2; });
+  // durações e tempos das palavras medidos na narração (sync.py -> timing.json)
+  const DURN = Object.fromEntries(TIMING.cenas);
+  ROTEIRO.forEach((r) => { if (DURN[r[0]]) r[1] = DURN[r[0]]; });
+  for (const [id, D, key, t] of ROTEIRO) if (key) {
+    const tm = TIMING.falas[key];
+    FALAS[key] = { t: tm.t, a: tm.a, b: tm.b, spans: tm.spans };
+    const f = FALAS[key];
+    f.w = f.t.split(' ').map((x, i) => ({ txt: x.replace(/\*/g, '').replace(/^\.\.\./, '').replace(/(\.\.\.|[,:;])$/, ''), hl: x.startsWith('*'), ini: tm.w[i][0], fim: tm.w[i][1] }));
   }
-  const falando = (id, u) => { const f = FALAS[id]; return f && u >= f.a && u <= f.b; };
+  const falando = (id, u) => { const f = FALAS[id]; return f && f.spans.some(([a, b]) => u >= a && u <= b); };
   function legenda(id, u, key = id) {
     const el = $(id).querySelector('.leg');
     const f = FALAS[key];
@@ -630,7 +632,7 @@ async function init() {
       moveTo(leo, S.scene); moveTo(davi, S.scene);
       place(leo, -0.62, 0.05, 0); place(davi, 0.62, 0.05, 0);
       leo.root.position.y = -0.04; davi.root.position.y = -0.04;
-      S.cidade.position.x = -u * 6;
+      S.cidade.position.x = -u * 3;
       const r = Math.sin(u * 2.2) * 0.03;
       leo.pose({ sentado: true, armR: [-0.35, 0, 0.12], armL: [-0.35, 0, -0.12], headRot: [-0.05, 0.25, 0.05 + r], look: [0.4, 0], smile: 1, lid: 0.1 + blink(u), brow: 0.5 });
       davi.pose({ sentado: true, armR: ARM.celular(1), armL: [-0.35, 0, -0.12], headRot: [-0.05, -0.15, -0.04 - r], look: [-0.2, 0], smile: 1, lid: 0.15 + blink(u, 1.4), brow: 0.4 });
@@ -642,7 +644,8 @@ async function init() {
       draw('interior', { focus: 8.0, aperture: 0.01, maxblur: 0.01 });
       celDavi.userData.setTela(tRoam);
       mostra('on13');
-      $('on13').querySelectorAll('.anim').forEach((e, i) => pop(e, u, 0.4 + i * 0.3));
+      const L = TIMING.falas.n13;
+      $('on13').querySelectorAll('.anim').forEach((e, i) => pop(e, u, [L.logo, L.frase, L.url][Math.min(i, 2)] + (i > 2 ? (i - 2) * 0.3 : 0)));
     },
     // 10. final antigo
     c10(u, D) {
