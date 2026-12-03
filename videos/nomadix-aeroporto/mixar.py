@@ -1,15 +1,9 @@
-# Som de fundo de pouso (audio/pouso_original.wav) sob a narração e mux no vídeo final.
+# Som do avião (audio/pouso_parte.wav, 5,7 s) no começo, sob a narração, e mux no vídeo final.
 import subprocess
-B = 'audio/pouso_original.wav'
-FIM = 61.5      # começa a sumir quando saem do aeroporto (cena do carro)
+B = 'audio/pouso_parte.wav'
 fc = (
-    "[0:a]atrim=16.3:26.6,asetpts=PTS-STARTPTS[a];"            # toque na pista + reverso
-    "[0:a]atrim=1:26.6,asetpts=PTS-STARTPTS[b1];"
-    "[0:a]atrim=1:26.6,asetpts=PTS-STARTPTS[b2];"
-    "[0:a]atrim=1:26.6,asetpts=PTS-STARTPTS[b3];"
-    "[a][b1]acrossfade=d=2[x1];[x1][b2]acrossfade=d=2[x2];[x2][b3]acrossfade=d=2,"
-    f"atrim=0:{FIM+2.5},afade=t=in:d=0.4,afade=t=out:st={FIM}:d=2.5,"
-    "volume='if(lt(t,2.4),4,if(lt(t,3.4),4-(t-2.4)*3.2,0.8))':eval=frame,"
+    "[0:a]afade=t=in:d=0.3,afade=t=out:st=4.2:d=1.5,"
+    "volume='if(lt(t,2.4),3.5,if(lt(t,3.2),3.5-(t-2.4)/0.8*2.3,1.2))':eval=frame,"
     "aresample=48000,aformat=channel_layouts=stereo[bg];"
     "[1:a][bg]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[o]"
 )
