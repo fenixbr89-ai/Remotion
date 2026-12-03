@@ -5,7 +5,8 @@ import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 const ids = process.argv[2].split(',');
 const FPS = 30, TAIL = 0.5;
-mkdirSync('cenas', { recursive: true });
+const HQ = !!process.env.HQ, DIR = HQ ? 'cenas_hq' : 'cenas';
+mkdirSync(DIR, { recursive: true });
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
 page.on('pageerror', (e) => console.log('[pageerror]', e.message));
@@ -15,12 +16,12 @@ const scenes = await page.evaluate(() => window.SCENES);
 for (const id of ids) {
   const s = scenes.find((x) => x.id === id);
   const n = Math.round((s.end - s.start + (id === 'c10' ? 0 : TAIL)) * FPS);
-  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', `cenas/${id}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-crf', HQ ? '8' : '17', '-preset', HQ ? 'slow' : 'medium', '-pix_fmt', 'yuv420p', `${DIR}/${id}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now();
   for (let f = 0; f < n; f++) {
     // tempo local da cena (u pode passar do fim: a câmera continua andando)
     await page.evaluate(([id, st, u]) => window.setTimeScene(id, u), [id, s.start, f / FPS]);
-    const buf = await page.screenshot({ type: 'jpeg', quality: 93 });
+    const buf = await (HQ ? page.screenshot({ type: 'png' }) : page.screenshot({ type: 'jpeg', quality: 93 }));
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
   }
   ff.stdin.end();
