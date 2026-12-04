@@ -135,6 +135,14 @@ footer p{max-width:520px;margin:0 auto 10px}
 .rv .act{display:flex;gap:18px;color:var(--mut);font-size:13px;margin-top:10px}
 .src{text-align:center;color:var(--mut);font-size:12.5px;margin:-8px 0 18px}
 </style>
+<script>
+/* Sempre abrir o site no topo (o celular guardava a posição da última visita) */
+if('scrollRestoration' in history){history.scrollRestoration='manual';}
+if(location.hash){history.replaceState(null,'',location.pathname+location.search);}
+window.scrollTo(0,0);
+window.addEventListener('load',function(){window.scrollTo(0,0);});
+window.addEventListener('pageshow',function(e){if(e.persisted){window.scrollTo(0,0);}});
+</script>
 </head>
 <body>
 
