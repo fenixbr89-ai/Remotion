@@ -17,105 +17,96 @@ const MOTO = staticFile("driver-shopping/moto-jef150.png");
 
 type P = { dur: number };
 
-// 1. Gancho: a moto como um sonho, em silhueta, ganhando foco
+// 1. Gancho: botão 3D de "sonho" já na tela desde o primeiro quadro
 export const C01Sonho: React.FC<P> = ({ dur }) => {
   const f = useCurrentFrame();
   return (
-    <Cena fundo="escuro" entrada="nenhuma" dur={dur} brilhoY={38}>
+    <Cena fundo="escuro" entrada="nenhuma" dur={dur} brilhoY={40}>
       <div
         style={{
-          width: 900,
-          height: 562,
-          position: "relative",
-          scale: ip(f, [0, dur], [0.94, 1.04], Easing.inOut(Easing.sin)),
+          scale: ip(f, [0, 22], [0.82, 1], mola),
+          rotate: `${ip(f, [0, 30], [-10, 0]) + Math.sin(f / 26) * 2}deg`,
+          translate: `0px ${Math.sin(f / 22) * 10}px`,
         }}
       >
-        <Img
-          src={MOTO}
-          style={{
-            width: "100%",
-            position: "absolute",
-            filter: `brightness(0) drop-shadow(0 0 2px ${AMARELO}) drop-shadow(0 0 30px rgba(251,182,1,0.55)) blur(${ip(f, [0, 40], [16, 0])}px)`,
-            opacity: ip(f, [0, 20], [0, 1]),
-          }}
-        />
+        <Botao tam={300} icone="brilho" />
       </div>
       <Titulo
         l1="já pensou em realizar o sonho"
         l2="da moto própria?"
-        inicio={8}
+        inicio={0}
         fundo="escuro"
       />
     </Cena>
   );
 };
 
-// 2. Sem entradas mirabolantes: cards de "entrada" se afastam e um X entra
+// 2. Sem entradas mirabolantes: um card de "entrada" e um X que entra no canto
 export const C02Entrada: React.FC<P> = ({ dur }) => {
   const f = useCurrentFrame();
-  const cards = [-1, 0, 1];
   return (
     <Cena fundo="escuro" entrada="zoom" dur={dur} semente={1}>
-      <div style={{ width: 820, height: 420, position: "relative" }}>
-        {cards.map((c, i) => {
-          const l = f - 4 - i * 4;
-          const desfoque = ip(f, [34, 52], [0, 10]);
-          return (
-            <Vidro
-              key={c}
+      <div
+        style={{
+          position: "relative",
+          opacity: ip(f, [4, 14], [0, 1]),
+          translate: `0px ${ip(f, [4, 26], [70, 0])}px`,
+        }}
+      >
+        <Vidro
+          style={{
+            width: 620,
+            padding: "54px 60px 60px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 26,
+          }}
+        >
+          <div
+            style={{
+              fontFamily: FONTE,
+              fontWeight: 700,
+              fontSize: 34,
+              color: "rgba(255,255,255,0.55)",
+              letterSpacing: "0.08em",
+            }}
+          >
+            ENTRADA
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+            <span
               style={{
-                position: "absolute",
-                left: 170 + c * 150,
-                top: 40 + Math.abs(c) * 30,
-                width: 480,
-                height: 300,
-                rotate: `${c * 9}deg`,
-                opacity: ip(l, [0, 12], [0, 1]) * ip(f, [34, 52], [1, 0.45]),
-                translate: `0px ${ip(l, [0, 18], [80, 0])}px`,
-                filter: `blur(${desfoque}px)`,
-                padding: "48px 52px",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                zIndex: c === 0 ? 2 : 1,
+                fontFamily: FONTE,
+                fontWeight: 800,
+                fontSize: 96,
+                color: "#FFF",
+                letterSpacing: "-0.04em",
+                opacity: ip(f, [34, 50], [1, 0.35]),
               }}
             >
-              <div
-                style={{
-                  fontFamily: FONTE,
-                  fontWeight: 700,
-                  fontSize: 34,
-                  color: "rgba(255,255,255,0.55)",
-                  letterSpacing: "0.08em",
-                }}
-              >
-                ENTRADA
-              </div>
-              <div
-                style={{
-                  fontFamily: FONTE,
-                  fontWeight: 800,
-                  fontSize: 110,
-                  color: "#FFFFFF",
-                  letterSpacing: "-0.04em",
-                }}
-              >
-                R$ •••••
-              </div>
-            </Vidro>
-          );
-        })}
+              R$
+            </span>
+            <div
+              style={{
+                flex: 1,
+                height: 64,
+                borderRadius: 20,
+                background: "rgba(255,255,255,0.14)",
+                opacity: ip(f, [34, 50], [1, 0.35]),
+              }}
+            />
+          </div>
+        </Vidro>
         <div
           style={{
             position: "absolute",
-            left: 410 - 110,
-            top: 210 - 110,
-            zIndex: 5,
-            scale: ip(f, [36, 54], [0, 1], mola),
-            rotate: `${ip(f, [36, 54], [-25, 0])}deg`,
+            right: -60,
+            top: -70,
+            scale: ip(f, [34, 52], [0, 1], mola),
+            rotate: `${ip(f, [34, 54], [-25, 8])}deg`,
           }}
         >
-          <Botao tam={220} icone="x" />
+          <Botao tam={170} icone="x" />
         </div>
       </div>
       <Titulo
