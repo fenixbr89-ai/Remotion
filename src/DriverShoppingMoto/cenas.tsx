@@ -33,7 +33,7 @@ export const C01Sonho: React.FC<P> = ({ dur }) => {
       </div>
       <Titulo
         l1="já pensou em realizar o sonho"
-        l2="da moto própria?"
+        l2="da moto própria"
         inicio={0}
         fundo="escuro"
       />
@@ -111,7 +111,7 @@ export const C02Entrada: React.FC<P> = ({ dur }) => {
       </div>
       <Titulo
         l1="sem precisar dar"
-        l2="entradas absurdas"
+        l2="entradas absurdas?"
         inicio={10}
         fundo="escuro"
       />
