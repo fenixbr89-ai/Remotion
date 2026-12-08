@@ -41,7 +41,7 @@ export const C01Sonho: React.FC<P> = ({ dur }) => {
   );
 };
 
-// 2. Sem entradas mirabolantes: um card de "entrada" e um X que entra no canto
+// 2. Sem entradas absurdas: um card de "entrada" e um X que entra no canto
 export const C02Entrada: React.FC<P> = ({ dur }) => {
   const f = useCurrentFrame();
   return (
@@ -111,7 +111,7 @@ export const C02Entrada: React.FC<P> = ({ dur }) => {
       </div>
       <Titulo
         l1="sem precisar dar"
-        l2="entradas mirabolantes"
+        l2="entradas absurdas"
         inicio={10}
         fundo="escuro"
       />
