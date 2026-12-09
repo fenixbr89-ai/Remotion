@@ -18,8 +18,8 @@ import {
 
 // Início de cada cena, em segundos, encaixado nas pausas da narração
 // (narracao.wav). Cada cena começa logo depois que a frase anterior termina.
-const INICIOS_S = [0, 2.48, 4.91, 7.77, 10.25, 11.52, 14.03, 18.8, 21.84, 24.12, 26.07];
-const FIM_S = 29.6;
+const INICIOS_S = [0, 2.21, 4.94, 7.8, 10.43, 11.66, 14.52, 18.89, 22.01, 24.44, 26.63];
+const FIM_S = 30.3;
 const FPS = 30;
 const LISTA: { nome: string; C: React.FC<{ dur: number }> }[] = [
   { nome: "sonho", C: C01Sonho },
