@@ -257,13 +257,17 @@ export const Desfocados: React.FC<{ fundo: Fundo; semente?: number }> = ({
 };
 
 // ---------- Texto palavra por palavra ----------
+// Janela da fala da cena (em frames, relativos ao início da cena). Quando
+// existe, cada palavra entra no tempo aproximado em que é falada.
+export const FalaContext = React.createContext<{ ini: number; fim: number } | null>(null);
+
 export const Linha: React.FC<{
   texto: string;
-  inicio: number;
+  inicios: number[];
   cor: string;
   peso: number;
   tam: number;
-}> = ({ texto, inicio, cor, peso, tam }) => {
+}> = ({ texto, inicios, cor, peso, tam }) => {
   const f = useCurrentFrame();
   const palavras = texto.split(" ");
   return (
@@ -282,15 +286,15 @@ export const Linha: React.FC<{
       }}
     >
       {palavras.map((p, i) => {
-        const l = f - inicio - i * 3;
+        const l = f - inicios[i];
         return (
           <span
             key={i}
             style={{
               display: "inline-block",
-              opacity: ip(l, [0, 12], [0, 1]),
-              filter: `blur(${ip(l, [0, 14], [14, 0])}px)`,
-              translate: `0px ${ip(l, [0, 16], [22, 0])}px`,
+              opacity: ip(l, [0, 9], [0, 1]),
+              filter: `blur(${ip(l, [0, 11], [14, 0])}px)`,
+              translate: `0px ${ip(l, [0, 13], [22, 0])}px`,
             }}
           >
             {p}
@@ -301,6 +305,25 @@ export const Linha: React.FC<{
   );
 };
 
+// Palavras distribuídas na janela da fala, pelo tamanho de cada palavra
+// (palavra longa leva mais tempo para ser dita). Entra 3 frames antes da voz.
+const temposDaFala = (palavras: string[], ini: number, fim: number) => {
+  // Números são ditos por extenso ("oitenta e dois e cinquenta"): pesam mais.
+  const pesos = palavras.map((p) => {
+    const digitos = p.replace(/\D/g, "").length;
+    if (digitos) return digitos * 4 + 2;
+    if (p === "R$") return 3;
+    return p.replace(/[^\p{L}]/gu, "").length + 2;
+  });
+  const total = pesos.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  return pesos.map((w) => {
+    const t = ini + (acc / total) * (fim - ini) - 3;
+    acc += w;
+    return t;
+  });
+};
+
 export const Titulo: React.FC<{
   l1: string;
   l2: string;
@@ -308,19 +331,24 @@ export const Titulo: React.FC<{
   fundo: Fundo;
 }> = ({ l1, l2, inicio, fundo }) => {
   const escuro = fundo === "escuro";
-  const n1 = l1.split(" ").length;
+  const fala = React.useContext(FalaContext);
+  const p1 = l1.split(" ");
+  const p2 = l2.split(" ");
+  const tempos = fala
+    ? temposDaFala([...p1, ...p2], fala.ini, fala.fim)
+    : [...p1.map((_, i) => inicio + i * 3), ...p2.map((_, i) => inicio + p1.length * 3 + 4 + i * 3)];
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
       <Linha
         texto={l1}
-        inicio={inicio}
+        inicios={tempos.slice(0, p1.length)}
         cor={escuro ? "#FFFFFF" : "#1A1406"}
         peso={500}
         tam={70}
       />
       <Linha
         texto={l2}
-        inicio={inicio + n1 * 3 + 4}
+        inicios={tempos.slice(p1.length)}
         cor={escuro ? AMARELO : "#0A0A0A"}
         peso={800}
         tam={92}
