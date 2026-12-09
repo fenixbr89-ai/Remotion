@@ -221,7 +221,7 @@ export const C05Trabalho: React.FC<P> = ({ dur }) => {
           );
         })}
       </div>
-      <Titulo l1="pra trabalhar" l2="com você" inicio={16} fundo="escuro" />
+      <Titulo l1="pra trabalhar" l2="com você" inicio={6} fundo="escuro" />
     </Cena>
   );
 };
@@ -364,7 +364,7 @@ export const C07Preco1: React.FC<P> = ({ dur }) => {
 // 8. Depois: o número rola de 82,50 para 55,00 no mesmo card
 export const C08Preco2: React.FC<P> = ({ dur }) => {
   const f = useCurrentFrame();
-  const troca = ip(f, [14, 36], [0, 1], Easing.bezier(0.65, 0, 0.35, 1));
+  const troca = ip(f, [36, 58], [0, 1], Easing.bezier(0.65, 0, 0.35, 1));
   return (
     <Cena fundo="escuro" entrada="fade" dur={dur} semente={6}>
       <CardPreco

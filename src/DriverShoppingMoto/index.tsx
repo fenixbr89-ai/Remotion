@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Sequence } from "remotion";
+import { AbsoluteFill, Sequence, staticFile } from "remotion";
+import { Audio } from "@remotion/media";
 import { TRANSICAO } from "./Cena";
 import {
   C01Sonho,
@@ -15,26 +16,34 @@ import {
   C11Whats,
 } from "./cenas";
 
-// Tabela de cenas (duração em frames a 30 fps). Quando chegar a narração,
-// ajustar as durações para cada cena começar logo depois da frase anterior.
-export const CENAS: { nome: string; dur: number; C: React.FC<{ dur: number }> }[] = [
-  { nome: "sonho", dur: 96, C: C01Sonho },
-  { nome: "entrada", dur: 96, C: C02Entrada },
-  { nome: "driver", dur: 96, C: C03Driver },
-  { nome: "moto", dur: 100, C: C04Moto },
-  { nome: "trabalho", dur: 84, C: C05Trabalho },
-  { nome: "caucao", dur: 96, C: C06Caucao },
-  { nome: "preco1", dur: 100, C: C07Preco1 },
-  { nome: "preco2", dur: 96, C: C08Preco2 },
-  { nome: "plano", dur: 96, C: C09Plano },
-  { nome: "sua", dur: 90, C: C10Sua },
-  { nome: "whats", dur: 130, C: C11Whats },
+// Início de cada cena, em segundos, encaixado nas pausas da narração
+// (narracao.wav). Cada cena começa logo depois que a frase anterior termina.
+const INICIOS_S = [0, 2.48, 4.91, 7.77, 10.25, 11.52, 14.03, 18.8, 21.84, 24.12, 26.07];
+const FIM_S = 29.6;
+const FPS = 30;
+const LISTA: { nome: string; C: React.FC<{ dur: number }> }[] = [
+  { nome: "sonho", C: C01Sonho },
+  { nome: "entrada", C: C02Entrada },
+  { nome: "driver", C: C03Driver },
+  { nome: "moto", C: C04Moto },
+  { nome: "trabalho", C: C05Trabalho },
+  { nome: "caucao", C: C06Caucao },
+  { nome: "preco1", C: C07Preco1 },
+  { nome: "preco2", C: C08Preco2 },
+  { nome: "plano", C: C09Plano },
+  { nome: "sua", C: C10Sua },
+  { nome: "whats", C: C11Whats },
 ];
+const quadro = (s: number) => Math.round(s * FPS);
+export const CENAS = LISTA.map((c, i) => ({
+  ...c,
+  dur:
+    i < LISTA.length - 1
+      ? quadro(INICIOS_S[i + 1]) - quadro(INICIOS_S[i]) + TRANSICAO
+      : quadro(FIM_S) - quadro(INICIOS_S[i]),
+}));
 
-export const inicios = CENAS.reduce<number[]>((acc, c, i) => {
-  acc.push(i === 0 ? 0 : acc[i - 1] + CENAS[i - 1].dur - TRANSICAO);
-  return acc;
-}, []);
+export const inicios = INICIOS_S.map(quadro);
 
 export const DURACAO_TOTAL =
   inicios[inicios.length - 1] + CENAS[CENAS.length - 1].dur;
@@ -46,5 +55,6 @@ export const DriverShoppingMoto: React.FC = () => (
         <C dur={dur} />
       </Sequence>
     ))}
+    <Audio src={staticFile("driver-shopping/narracao.wav")} />
   </AbsoluteFill>
 );
