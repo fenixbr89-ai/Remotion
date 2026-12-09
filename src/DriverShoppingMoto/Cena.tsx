@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Easing, useCurrentFrame } from "remotion";
-import { Desfocados, FundoCena, Fundo, ip, LogoTopo } from "./ui";
+import { Desfocados, FundoCena, Fundo, ip } from "./ui";
 
 export type Entrada = "nenhuma" | "zoom" | "circulo" | "afasta" | "fade";
 export const TRANSICAO = 18; // frames de sobreposição entre cenas
@@ -65,7 +65,6 @@ export const Cena: React.FC<{
           {children}
         </AbsoluteFill>
       </AbsoluteFill>
-      <LogoTopo />
     </AbsoluteFill>
   );
 };
