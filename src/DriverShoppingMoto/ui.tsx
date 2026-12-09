@@ -10,7 +10,7 @@ import {
   useCurrentFrame,
 } from "remotion";
 
-// Cores exatas da logo Driver Shopping
+// Cores da marca (amarelo da logo)
 export const AMARELO = "#FBB601";
 export const AMARELO_CLARO = "#FDC703";
 export const PRETO = "#0A0A0A";
@@ -208,7 +208,7 @@ export const BotaoLogo: React.FC<{ tam: number; style?: React.CSSProperties }> =
 }) => (
   <Botao tam={tam} variante="escuro" style={style}>
     <Img
-      src={staticFile("driver-shopping/logo-ds.png")}
+      src={staticFile("driver-shopping/logo-loca-driver.png")}
       style={{ width: tam * 0.84, mixBlendMode: "lighten" }}
     />
   </Botao>

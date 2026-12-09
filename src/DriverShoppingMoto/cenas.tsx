@@ -119,7 +119,7 @@ export const C02Entrada: React.FC<P> = ({ dur }) => {
   );
 };
 
-// 3. Driver Shopping (fundo amarelo, entra em círculo)
+// 3. Loca Driver (fundo amarelo, entra em círculo)
 export const C03Driver: React.FC<P> = ({ dur }) => {
   const f = useCurrentFrame();
   return (
@@ -134,7 +134,7 @@ export const C03Driver: React.FC<P> = ({ dur }) => {
         <BotaoLogo tam={330} />
       </div>
       <Titulo
-        l1="aqui na Driver Shopping"
+        l1="aqui na Loca Driver"
         l2="você aluga a sua moto"
         inicio={14}
         fundo="amarelo"
