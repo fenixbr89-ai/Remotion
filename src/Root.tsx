@@ -1,5 +1,7 @@
 import { Composition, Folder } from "remotion";
 import { HelloWorld } from "./HelloWorld";
+import { KitReel } from "./KitReel/KitReel";
+import { FPS, H, T, W } from "./KitReel/theme";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -8,6 +10,14 @@ import { Title } from "./HelloWorld/Title";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="KitReel"
+        component={KitReel}
+        durationInFrames={T.total}
+        fps={FPS}
+        width={W}
+        height={H}
+      />
       <Folder name="Elements">
         <Composition
           id="Logo"
