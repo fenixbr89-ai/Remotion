@@ -1,9 +1,9 @@
 import React from "react";
-import { Easing, interpolate } from "remotion";
+import { Easing, Img, interpolate, staticFile } from "remotion";
 import { CALM, clamp, flyOut, lerp, mixColor, motionStyle, slideIn, sp, SNAPPY } from "./anim";
 import { TextMorph, WordRotate } from "./Morph";
 import { Phrase, WordIn } from "./Phrase";
-import { BLUE, BLUE_LINE, BLUE_SOFT, FONT, GRAY_LINE, INK, MUTED, T, W, WHITE } from "./theme";
+import { BLUE, BLUE_LINE, FONT, GRAY_LINE, INK, MUTED, T, W, WHITE } from "./theme";
 
 const blurCss = (b: number) => (b > 0.05 ? `blur(${b.toFixed(2)}px)` : undefined);
 const rgbToHex = (rgb: string) =>
@@ -173,7 +173,12 @@ export const SceneError: React.FC<{ frame: number }> = ({ frame }) => {
   const m = morph3(frame);
   const mPrev = morph3(frame - 1);
   const bar = slideIn(frame, T.t2Cover - 16, { dy: 140 });
-  const press = interpolate(frame, [T.s3Click, T.s3Click + 6, T.s3Click + 16], [1, 0.86, 1], clamp);
+  const press =
+    interpolate(frame, [T.s3Click - 14, T.s3Click - 4], [1, 1.14], { ...clamp, easing: Easing.out(Easing.cubic) }) *
+    interpolate(frame, [T.s3Click, T.s3Click + 5, T.s3Click + 16], [1, 0.9 / 1.14, 1 / 1.14], {
+      ...clamp,
+      easing: Easing.inOut(Easing.sin),
+    });
   const springs = ERRORS.map((_, i) => sp(frame, cascadeAt(T.s3Cards, i), SNAPPY));
   const springsPrev = ERRORS.map((_, i) => sp(frame - 1, cascadeAt(T.s3Cards, i), SNAPPY));
   // central de notificações: o card mais novo entra no topo e empurra os outros para baixo
@@ -296,7 +301,7 @@ export const SceneError: React.FC<{ frame: number }> = ({ frame }) => {
 /* ============ 4 e 5. Badge KIT: impacto, Word Rotate, Scroll Morph Hero ============ */
 
 const BADGE_TOP: Box = { cx: 540, cy: 610, w: 240, h: 240, r: 60 };
-const BADGE_GIANT: Box = { cx: 540, cy: 960, w: 1240, h: 2080, r: 0 };
+const BADGE_GIANT: Box = { cx: 540, cy: 900, w: 1400, h: 2500, r: 0 };
 export const HEADER_BADGE: Box = { cx: 152, cy: 340, w: 108, h: 108, r: 30 };
 
 const badgeBox = (frame: number): Box => {
@@ -392,13 +397,13 @@ export const SceneTurn: React.FC<{ frame: number }> = ({ frame }) => {
 /* ============ 5. Conteúdo do kit ============ */
 
 const ITEMS = [
-  { n: "01", t: "Skill starter", s: "Regras de direção" },
-  { n: "02", t: "12 prompts", s: "Copiar e colar" },
-  { n: "03", t: "10 roteiros", s: "Prontos para adaptar" },
-  { n: "04", t: "10 legendas", s: "Prontas para postar" },
-  { n: "05", t: "Exemplo comentado", s: "Cena a cena" },
-  { n: "06", t: "Checklist", s: "Antes de entregar" },
-  { n: "07", t: "17 sons originais", s: "WAV e MP3" },
+  { n: "skill", t: "Skill starter", s: "Regras de direção" },
+  { n: "prompts", t: "12 prompts", s: "Copiar e colar" },
+  { n: "roteiros", t: "10 roteiros", s: "Prontos para adaptar" },
+  { n: "legendas", t: "10 legendas", s: "Prontas para postar" },
+  { n: "exemplo", t: "Exemplo comentado", s: "Cena a cena" },
+  { n: "checklist", t: "Checklist", s: "Antes de entregar" },
+  { n: "sons", t: "17 sons originais", s: "WAV e MP3" },
 ];
 const LIST_TOP = 470;
 const CARD_H = 124;
@@ -462,17 +467,16 @@ export const SceneContents: React.FC<{ frame: number }> = ({ frame }) => (
               width: 82,
               height: 82,
               borderRadius: 22,
-              background: mixColor(BLUE_SOFT, "#3A7BE3", hl),
+              background: WHITE,
+              border: `2px solid ${BLUE_LINE}`,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 32,
-              fontWeight: 800,
-              color: mixColor(BLUE, WHITE, hl),
               flexShrink: 0,
             }}
           >
-            {item.n}
+            {/* ícone do Kayke (assets/icones-kayke), só o traço */}
+            <Img src={staticFile(`icons/${item.n}.png`)} style={{ width: 60, height: 60 }} />
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
             <div style={{ fontSize: 46, fontWeight: 800, letterSpacing: -0.9, color: mixColor(INK, WHITE, hl) }}>{item.t}</div>
@@ -557,71 +561,220 @@ export const ScenePrice: React.FC<{ frame: number }> = ({ frame }) => {
           <WordIn frame={frame} at={T.s6Price} word={{ t: "39,90" }} color={WHITE} />
         </span>
       </div>
-      <Phrase
-        frame={frame}
-        start={T.s6Price + 24}
-        gap={8}
-        top={1150}
-        lines={[{ size: 80, words: [{ t: "no" }, { t: "Pix", hl: true }] }]}
-      />
+      <PixLine frame={frame} />
     </>
+  );
+};
+
+// "no Pix" com o símbolo verdadeiro do Pix (assets/logos/pix.svg do Kayke, na cor oficial #32BCAD)
+const PixLine: React.FC<{ frame: number }> = ({ frame }) => {
+  const at = T.s6Pix;
+  const logoIn = interpolate(frame - (at + 8), [0, 7], [0, 1], clamp);
+  const logoBlur = interpolate(frame - (at + 8), [0, 10], [12, 0], { ...clamp, easing: Easing.out(Easing.quad) });
+  const logoScale = interpolate(frame - (at + 8), [0, 10], [1.1, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 1150,
+        width: W,
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: 20,
+        fontFamily: FONT,
+        fontSize: 80,
+        fontWeight: 800,
+        letterSpacing: -2,
+        lineHeight: 1.12,
+      }}
+    >
+      <WordIn frame={frame} at={at} word={{ t: "no" }} />
+      <Img
+        src={staticFile("kayke/pix.svg")}
+        style={{
+          width: 70,
+          height: 70,
+          opacity: logoIn,
+          filter: blurCss(logoBlur),
+          transform: `scale(${logoScale})`,
+        }}
+      />
+      <WordIn frame={frame} at={at + 8} word={{ t: "Pix" }} />
+    </div>
   );
 };
 
 /* ============ 7. CTA ============ */
 
 export const BUBBLE: Box = { cx: 540, cy: 1190, w: 500, h: 190, r: 95 };
+const PROFILE: Box = { cx: 540, cy: 1190, w: 620, h: 180, r: 90 };
 
 export const SceneCta: React.FC<{ frame: number }> = ({ frame }) => {
   const p = sp(frame, T.t6Meet + 6, SNAPPY);
-  const press = interpolate(frame, [T.s7Click, T.s7Click + 6, T.s7Click + 18], [1, 0.93, 1], {
+  // Morphing Cursor: o balão cresce sob a mãozinha e achata ~10% no clique
+  const hover = interpolate(frame, [T.s7Click - 14, T.s7Click - 4], [1, 1.06], {
+    ...clamp,
+    easing: Easing.out(Easing.cubic),
+  });
+  const press = interpolate(frame, [T.s7Click, T.s7Click + 5, T.s7Click + 16], [1, 0.9, 1 / 1.06], {
     ...clamp,
     easing: Easing.inOut(Easing.sin),
   });
+  // Dynamic Island: o balão vira o card do Kayke.hs
+  const k = sp(frame, T.s8Morph, { damping: 19, stiffness: 150, mass: 1 });
+  const b = mixBox(BUBBLE, PROFILE, k);
+  const kitOut = interpolate(frame, [T.s8Morph, T.s8Morph + 8], [1, 0], clamp);
+  const lift = sp(frame, T.s8Morph, CALM);
+
   return (
     <>
-      <Phrase
-        frame={frame}
-        start={T.t6Open - 8}
-        gap={8}
-        top={560}
-        lineGap={6}
-        lines={[
-          { size: 130, weight: 900, words: [{ t: "Comenta" }, { t: "KIT", hl: true }] },
-          { size: 76, weight: 700, words: [{ t: "que" }, { t: "eu" }, { t: "te" }, { t: "mando" }] },
-          { size: 76, weight: 700, words: [{ t: "no" }, { t: "direct." }] },
-        ]}
-      />
       <div
         style={{
           position: "absolute",
-          left: BUBBLE.cx - BUBBLE.w / 2,
-          top: BUBBLE.cy - BUBBLE.h / 2,
-          width: BUBBLE.w,
-          height: BUBBLE.h,
-          transform: `scale(${lerp(0.82, 1, p) * press})`,
+          inset: 0,
+          transform: `translateY(${-40 * lift}px) scale(${1 - 0.08 * lift})`,
+          transformOrigin: "50% 40%",
         }}
       >
-        <div style={{ position: "absolute", left: 70, bottom: -22, width: 56, height: 56, background: BLUE, borderRadius: 10, transform: "rotate(45deg)" }} />
+        <Phrase
+          frame={frame}
+          start={T.t6Open - 8}
+          gap={8}
+          top={560}
+          lineGap={6}
+          lines={[
+            { size: 130, weight: 900, words: [{ t: "Comenta" }, { t: "KIT", hl: true }] },
+            { size: 76, weight: 700, words: [{ t: "que" }, { t: "eu" }, { t: "te" }, { t: "mando" }] },
+            { size: 76, weight: 700, words: [{ t: "no" }, { t: "direct." }] },
+          ]}
+        />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: b.cx - b.w / 2,
+          top: b.cy - b.h / 2,
+          width: b.w,
+          height: b.h,
+          transform: `scale(${lerp(0.82, 1, p) * hover * press})`,
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            left: 70,
+            bottom: -22,
+            width: 56,
+            height: 56,
+            background: BLUE,
+            borderRadius: 10,
+            transform: `rotate(45deg) scale(${1 - k})`,
+          }}
+        />
         <div
           style={{
             position: "absolute",
             inset: 0,
-            borderRadius: BUBBLE.r,
+            borderRadius: b.r,
             background: BLUE,
             boxShadow: "0 30px 70px rgba(7, 87, 217, 0.30)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
             fontFamily: FONT,
-            fontWeight: 900,
-            fontSize: 110,
-            letterSpacing: -3,
+            overflow: "hidden",
           }}
         >
-          <WordIn frame={frame} at={T.t6Meet + 14} word={{ t: "KIT" }} color={WHITE} />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontWeight: 900,
+              fontSize: 110,
+              letterSpacing: -3,
+              opacity: kitOut,
+              filter: blurCss((1 - kitOut) * 12),
+            }}
+          >
+            <WordIn frame={frame} at={T.t6Meet + 14} word={{ t: "KIT" }} color={WHITE} />
+          </div>
+          {frame >= T.s8Morph + 6 ? (
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                display: "flex",
+                alignItems: "center",
+                gap: 30,
+                paddingLeft: 26,
+              }}
+            >
+              <AvatarIn frame={frame} at={T.s8Morph + 10} />
+              <span style={{ fontSize: 70, fontWeight: 800, letterSpacing: -1.8 }}>
+                <WordIn frame={frame} at={T.s8Morph + 18} word={{ t: "Kayke.hs" }} color={WHITE} />
+              </span>
+            </div>
+          ) : null}
         </div>
       </div>
     </>
+  );
+};
+
+// Avatar oficial (assets/kayke-avatar.jpg), entra saindo do desfoque
+const AvatarIn: React.FC<{ frame: number; at: number }> = ({ frame, at }) => {
+  const l = frame - at;
+  return (
+    <Img
+      src={staticFile("kayke/kayke-avatar.jpg")}
+      style={{
+        width: 128,
+        height: 128,
+        borderRadius: 64,
+        objectFit: "cover",
+        opacity: interpolate(l, [0, 7], [0, 1], clamp),
+        filter: blurCss(interpolate(l, [0, 10], [12, 0], { ...clamp, easing: Easing.out(Easing.quad) })),
+        transform: `scale(${interpolate(l, [0, 10], [1.1, 1], { ...clamp, easing: Easing.out(Easing.cubic) })})`,
+      }}
+    />
+  );
+};
+
+/* ============ Mãozinha oficial do Kayke (assets/cursor-mao.png) ============ */
+
+const HAND_W = 100;
+const HAND_H = (HAND_W * 270) / 248;
+const TIP = { x: (96 / 248) * HAND_W, y: (6 / 270) * HAND_H }; // ponta do dedo
+
+// Só aparece para clicar: entra deslizando borrada, clica (o clique dispara a próxima ação) e sai voando.
+export const Hand: React.FC<{ frame: number; enter: number; click: number; tx: number; ty: number }> = ({
+  frame,
+  enter,
+  click,
+  tx,
+  ty,
+}) => {
+  if (frame < enter || frame > click + 30) return null;
+  const e = slideIn(frame, enter, { dx: 260, dy: 420, config: { damping: 20, stiffness: 140, mass: 1 }, maxBlur: 16 });
+  const out = flyOut(frame, click + 10, 20, { dx: 300, dy: 520 });
+  const tap = interpolate(frame, [click - 3, click, click + 8], [1, 0.9, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
+  return (
+    <Img
+      src={staticFile("kayke/cursor-mao.png")}
+      style={{
+        position: "absolute",
+        left: tx - TIP.x,
+        top: ty - TIP.y,
+        width: HAND_W,
+        height: HAND_H,
+        transformOrigin: `${TIP.x}px ${TIP.y}px`,
+        transform: `translate(${e.x + out.x}px, ${e.y + out.y}px) scale(${tap})`,
+        filter: blurCss(e.blur + out.blur) ?? "drop-shadow(0 8px 14px rgba(11, 23, 54, 0.18))",
+        opacity: e.opacity * out.opacity,
+        zIndex: 20,
+      }}
+    />
   );
 };

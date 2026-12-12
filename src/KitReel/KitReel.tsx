@@ -14,8 +14,10 @@ import {
   SceneReason,
   SceneTurn,
   SEND,
+  BUBBLE,
+  Hand,
 } from "./Scenes";
-import { BLUE, H, T, W, WHITE } from "./theme";
+import { BLUE, CONTENT_ORIGIN_Y, CONTENT_SCALE, H, T, W, WHITE } from "./theme";
 
 ensureFonts();
 
@@ -36,7 +38,8 @@ const CAM_SCALE: [number, number][] = [
   [T.t5Meet, 1.0],
   [T.t6Close, 1.06],
   [T.t6Meet, 1.0],
-  [T.total, 1.07],
+  [T.s8Morph, 1.04],
+  [T.total, 1.08],
 ];
 const CAM_Y: [number, number][] = [
   [0, 24],
@@ -73,14 +76,6 @@ const Background: React.FC<{ frame: number }> = ({ frame }) => {
             radial-gradient(circle at ${lerp(10, 25, d)}% ${lerp(92, 82, d)}%, rgba(7,87,217,0.09), rgba(7,87,217,0) 45%)`,
         }}
       />
-      <AbsoluteFill
-        style={{
-          backgroundImage: "radial-gradient(rgba(7,87,217,0.10) 2px, transparent 2.5px)",
-          backgroundSize: "54px 54px",
-          backgroundPosition: `0px ${-frame * 0.25}px`,
-          maskImage: "linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.9))",
-        }}
-      />
     </AbsoluteFill>
   );
 };
@@ -101,31 +96,24 @@ const ShrinkToSend: React.FC<{ frame: number }> = ({ frame }) => {
 };
 
 type Sfx = { at: number; file: string; vol: number };
+// Poucos efeitos, só nos momentos-chave, no quadro do movimento, no máximo 2 por transição.
 const SFX: Sfx[] = [
   { at: T.hookMorphs[0], file: "pop-elemento", vol: 0.35 }, // primeira palavra-chave
-  { at: T.hookMorphs[1], file: "tick-contador", vol: 0.35 }, // troca de palavra
-  { at: T.hookMorphs[2], file: "tick-contador", vol: 0.35 },
-  { at: T.t1 + 8, file: "whoosh-transicao", vol: 0.38 }, // "ruim" vira "direção."
   { at: T.t2Grow, file: "whoosh-circulo", vol: 0.45 }, // ponto vira círculo
-  { at: T.t2Land, file: "pop-elemento", vol: 0.35 }, // círculo vira botão
-  { at: T.s3Click, file: "clique-cursor", vol: 0.4 },
-  ...[0, 1, 2, 3].map((i) => ({ at: T.s3Cards + Math.round(i * 4.2), file: `pop-cascata-${i + 1}`, vol: 0.3 })),
-  { at: T.t3Impact - 48, file: "riser-virada", vol: 0.4 },
+  { at: T.s3Click, file: "clique-maozinha", vol: 0.45 }, // mãozinha clica em enviar
+  ...[0, 1, 2, 3].map((i) => ({ at: T.s3Cards + Math.round(i * 4.2), file: `pop-cascata-${i + 1}`, vol: 0.28 })),
+  { at: T.t3Impact - 48, file: "riser-virada", vol: 0.38 },
   { at: T.t3Impact, file: "boom-impacto", vol: 0.7 }, // cards viram o KIT
-  ...T.rotate.slice(1).map((at) => ({ at, file: "tick-contador", vol: 0.3 })), // Word Rotate
   { at: T.t4Grow, file: "whoosh-transicao", vol: 0.42 }, // KIT gigante
-  { at: T.t4Shrink, file: "swoosh-scan", vol: 0.38 }, // KIT vira cabeçalho
   ...[0, 1, 2, 3, 4, 5, 6].map((i) => ({
     at: T.s5Cards + Math.round(i * 4.2),
     file: `pop-cascata-${Math.min(i + 1, 5)}`,
-    vol: 0.28,
+    vol: 0.26,
   })),
-  { at: T.t5Close, file: "whoosh-transicao", vol: 0.42 }, // cortinas fecham
-  { at: T.t5Meet + 6, file: "pop-elemento", vol: 0.4 }, // etiqueta de preço
-  { at: T.s6Price, file: "ding-confirmacao", vol: 0.45 }, // 39,90 assenta
-  { at: T.t6Close, file: "whoosh-circulo", vol: 0.42 }, // cortinas do CTA
+  { at: T.t5Close, file: "whoosh-transicao", vol: 0.4 }, // cortinas
+  { at: T.s6Price, file: "ding-check", vol: 0.45 }, // 39,90 assenta
   { at: T.t6Meet + 6, file: "pop-pilula-cta", vol: 0.55 }, // balão KIT
-  { at: T.s7Click, file: "clique-seguir", vol: 0.55 }, // clique final, no silêncio
+  { at: T.s7Click, file: "clique-maozinha", vol: 0.55 }, // clique final, no silêncio
 ];
 
 export const KitReel: React.FC = () => {
@@ -141,6 +129,10 @@ export const KitReel: React.FC = () => {
             transformOrigin: "50% 50%",
           }}
         >
+          {/* conteúdo um pouco menor dentro do quadro (margem segura do Instagram) */}
+          <AbsoluteFill
+            style={{ transform: `scale(${CONTENT_SCALE})`, transformOrigin: `50% ${CONTENT_ORIGIN_Y}px` }}
+          >
           {inRange(T.s1) ? <SceneHook frame={frame} /> : null}
           {frame >= T.s2.from && frame < T.t2Cover ? <SceneReason frame={frame} /> : null}
           <KeyWord frame={frame} />
@@ -151,6 +143,9 @@ export const KitReel: React.FC = () => {
           {inRange(T.s6) ? <ScenePrice frame={frame} /> : null}
           {inRange(T.s7) ? <SceneCta frame={frame} /> : null}
           <ShrinkToSend frame={frame} />
+          <Hand frame={frame} enter={T.s3HandIn} click={T.s3Click} tx={SEND.cx + 6} ty={SEND.cy + 8} />
+          <Hand frame={frame} enter={T.s7HandIn} click={T.s7Click} tx={BUBBLE.cx + 70} ty={BUBBLE.cy + 20} />
+          </AbsoluteFill>
         </AbsoluteFill>
       </AbsoluteFill>
       <DualWipe frame={frame} close={T.t5Close} meet={T.t5Meet} open={T.t5Open} dir="vertical" />

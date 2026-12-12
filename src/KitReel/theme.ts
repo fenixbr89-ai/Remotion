@@ -13,47 +13,55 @@ export const WHITE = "#FFFFFF";
 
 export const FONT = "KitInter, Inter, sans-serif";
 
-// Margem segura do Instagram (px)
-export const SAFE = { top: 250, bottom: 350, side: 60 };
+// Margem segura do Instagram (px), a mais rígida entre a skill starter e a skill do Kayke
+export const SAFE = { top: 250, bottom: 420, left: 60, right: 120 };
+// Conteúdo um pouco menor dentro do quadro (receita do vídeo aprovado do Kayke); o fundo segue em tela cheia
+export const CONTENT_SCALE = 0.88;
+export const CONTENT_ORIGIN_Y = 860;
 
-// Linha do tempo (frames a 60 fps). Nenhuma cena passa de 3 s (180 frames).
+// Linha do tempo (frames a 60 fps). Evento novo a cada 0,7–1,5 s, nenhuma cena acima de 3 s.
 export const T = {
-  // 1. Gancho com Text Morph na palavra-chave
+  // 1. Gancho: Text Morph na palavra-chave
   s1: { from: 0, to: 176 },
-  hookMorphs: [44, 78, 112], // tremido -> genérico -> ruim
-  t1: 150, // "ruim" vira "direção." gigante
-  // 2. Motivo: "por falta de direção."
-  s2: { from: 150, to: 316 },
-  t2Grow: 270, // ponto final vira círculo
-  t2Cover: 292,
-  t2Land: 318, // círculo encolhe e vira botão de enviar
-  // 3. Erro genérico
-  s3: { from: 292, to: 476 },
-  s3Click: 360,
-  s3Cards: 368,
-  t3Start: 448, // cards convergem no quadrado do kit
-  t3Impact: 476,
-  // 4. Virada com Word Rotate
-  s4: { from: 476, to: 680 },
-  rotate: [512, 542, 570, 598, 626], // minha skill -> 12 prompts -> templates -> 17 sons -> tudo isso
-  // 5. Scroll Morph Hero: KIT gigante vira cabeçalho compacto
-  t4Grow: 652,
-  t4Giant: 682,
-  t4Shrink: 700,
-  s5: { from: 690, to: 912 },
-  s5Cards: 716,
-  s5Sweep: 760,
+  hookMorphs: [44, 82, 120], // tremido -> genérico -> ruim
+  t1: 154, // "ruim" vira "direção."
+  // 2. Motivo
+  s2: { from: 154, to: 252 },
+  t2Grow: 230, // ponto final vira círculo
+  t2Cover: 252,
+  t2Land: 278, // círculo encolhe e vira o botão de enviar
+  // 3. Erro genérico + mãozinha clicando em enviar
+  s3: { from: 252, to: 410 },
+  s3HandIn: 290,
+  s3Click: 320,
+  s3Cards: 326,
+  t3Start: 380,
+  t3Impact: 408,
+  // 4. Virada: Word Rotate
+  s4: { from: 408, to: 630 },
+  rotate: [442, 476, 508, 540, 572],
+  t4Grow: 598, // Scroll Morph Hero: KIT gigante
+  t4Giant: 628,
+  t4Shrink: 646,
+  // 5. Conteúdo do kit
+  s5: { from: 636, to: 862 },
+  s5Cards: 660,
+  s5Sweep: 708,
   // 6. Dual Wipe vertical revela o preço
-  t5Close: 878,
-  t5Meet: 904,
-  t5Open: 934,
-  s6: { from: 904, to: 1094 },
-  s6Price: 924,
-  // 7. Dual Wipe horizontal revela o CTA
-  t6Close: 1056,
-  t6Meet: 1082,
-  t6Open: 1112,
-  s7: { from: 1082, to: 1262 },
-  s7Click: 1196,
-  total: 1262,
+  t5Close: 836,
+  t5Meet: 862,
+  t5Open: 892,
+  s6: { from: 862, to: 990 },
+  s6Price: 890,
+  s6Pix: 914,
+  // 7. Dual Wipe horizontal revela o CTA + mãozinha clicando no balão
+  t6Close: 964,
+  t6Meet: 990,
+  t6Open: 1020,
+  s7: { from: 990, to: 1300 },
+  s7HandIn: 1080,
+  s7Click: 1110,
+  // 8. Fechamento: o balão vira o card Kayke.hs (Dynamic Island)
+  s8Morph: 1114,
+  total: 1290,
 };
