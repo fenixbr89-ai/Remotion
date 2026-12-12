@@ -51,13 +51,13 @@ const Background: React.FC<{ frame: number }> = ({ frame }) => {
     <AbsoluteFill style={{ background: WHITE }}>
       <AbsoluteFill
         style={{
-          background: `radial-gradient(circle at ${lerp(85, 70, drift)}% ${lerp(8, 18, drift)}%, rgba(31,91,255,0.13), rgba(31,91,255,0) 42%),
-            radial-gradient(circle at ${lerp(10, 25, drift)}% ${lerp(92, 82, drift)}%, rgba(31,91,255,0.10), rgba(31,91,255,0) 45%)`,
+          background: `radial-gradient(circle at ${lerp(85, 70, drift)}% ${lerp(8, 18, drift)}%, rgba(7,87,217,0.13), rgba(7,87,217,0) 42%),
+            radial-gradient(circle at ${lerp(10, 25, drift)}% ${lerp(92, 82, drift)}%, rgba(7,87,217,0.10), rgba(7,87,217,0) 45%)`,
         }}
       />
       <AbsoluteFill
         style={{
-          backgroundImage: "radial-gradient(rgba(31,91,255,0.10) 2px, transparent 2.5px)",
+          backgroundImage: "radial-gradient(rgba(7,87,217,0.10) 2px, transparent 2.5px)",
           backgroundSize: "54px 54px",
           backgroundPosition: `0px ${-frame * 0.25}px`,
           maskImage: "linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.9))",

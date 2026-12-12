@@ -257,7 +257,7 @@ export const SceneError: React.FC<{ frame: number }> = ({ frame }) => {
         radius={75}
         bg={WHITE}
         border={`2px solid ${BLUE_LINE}`}
-        shadow="0 18px 40px rgba(31, 91, 255, 0.12)"
+        shadow="0 18px 40px rgba(7, 87, 217, 0.12)"
         baseBlur={bar.blur}
         opacity={bar.opacity}
         target={KIT_CENTER}
@@ -370,7 +370,7 @@ export const KitBadge: React.FC<{ frame: number }> = ({ frame }) => {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        boxShadow: `0 ${lerp(30, 12, toHeader)}px ${lerp(60, 26, toHeader)}px rgba(31, 91, 255, 0.28)`,
+        boxShadow: `0 ${lerp(30, 12, toHeader)}px ${lerp(60, 26, toHeader)}px rgba(7, 87, 217, 0.28)`,
       }}
     >
       <span
@@ -429,13 +429,13 @@ export const SceneTurn: React.FC<{ frame: number }> = ({ frame }) => {
 /* ---------------- Cena 4: conteúdo do kit ---------------- */
 
 const ITEMS = [
-  { n: "01", t: "Skill starter", s: "Regras de direção para o Claude" },
-  { n: "02", t: "12 prompts", s: "Copiar e colar, etapa por etapa" },
-  { n: "03", t: "10 roteiros", s: "Estruturas prontas para adaptar" },
-  { n: "04", t: "10 legendas", s: "Editáveis, prontas para postar" },
-  { n: "05", t: "Exemplo comentado", s: "Um vídeo dissecado cena a cena" },
-  { n: "06", t: "Checklist", s: "Revisão antes de entregar" },
-  { n: "07", t: "17 sons originais", s: "Em WAV e MP3, prontos para sincronizar" },
+  { n: "01", t: "Skill starter", s: "Regras de direção" },
+  { n: "02", t: "12 prompts", s: "Copiar e colar" },
+  { n: "03", t: "10 roteiros", s: "Prontos para adaptar" },
+  { n: "04", t: "10 legendas", s: "Prontas para postar" },
+  { n: "05", t: "Exemplo comentado", s: "Cena a cena" },
+  { n: "06", t: "Checklist", s: "Antes de entregar" },
+  { n: "07", t: "17 sons originais", s: "WAV e MP3" },
 ];
 const LIST_TOP = 470;
 const CARD_H = 124;
@@ -497,7 +497,7 @@ export const SceneContents: React.FC<{ frame: number }> = ({ frame }) => {
             radius={30}
             bg={hl > 0 ? rgbToHex(mixColor(WHITE, BLUE, hl)) : WHITE}
             border={`2px solid ${hl > 0.5 ? BLUE : BLUE_LINE}`}
-            shadow="0 14px 34px rgba(31, 91, 255, 0.10)"
+            shadow="0 14px 34px rgba(7, 87, 217, 0.10)"
             extraScale={1 + 0.025 * hl}
             baseBlur={e.blur}
             opacity={e.opacity}
@@ -527,7 +527,7 @@ const CardBody: React.FC<{ item: (typeof ITEMS)[number]; hl: number }> = ({ item
         width: 82,
         height: 82,
         borderRadius: 22,
-        background: mixColor(BLUE_SOFT, "#4A7BFF", hl),
+        background: mixColor(BLUE_SOFT, "#3A7BE3", hl),
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -543,7 +543,7 @@ const CardBody: React.FC<{ item: (typeof ITEMS)[number]; hl: number }> = ({ item
       <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: -0.9, color: mixColor(INK, WHITE, hl) }}>
         {item.t}
       </div>
-      <div style={{ fontSize: 30, fontWeight: 500, color: mixColor(MUTED, "#DCE6FF", hl) }}>{item.s}</div>
+      <div style={{ fontSize: 30, fontWeight: 500, color: mixColor(MUTED, "#D5E3F8", hl) }}>{item.s}</div>
     </div>
   </div>
 );
@@ -597,7 +597,7 @@ export const ScenePrice: React.FC<{ frame: number }> = ({ frame }) => {
             borderRadius: Math.min(w, h) / 2,
             background: BLUE,
             transform: `scale(${pop})`,
-            boxShadow: g > 0 ? undefined : "0 30px 70px rgba(31, 91, 255, 0.30)",
+            boxShadow: g > 0 ? undefined : "0 30px 70px rgba(7, 87, 217, 0.30)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -698,7 +698,7 @@ export const SceneCta: React.FC<{ frame: number }> = ({ frame }) => {
             inset: 0,
             borderRadius: Math.min(w, h) / 2,
             background: BLUE,
-            boxShadow: s > 0.95 ? "0 30px 70px rgba(31, 91, 255, 0.30)" : undefined,
+            boxShadow: s > 0.95 ? "0 30px 70px rgba(7, 87, 217, 0.30)" : undefined,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",

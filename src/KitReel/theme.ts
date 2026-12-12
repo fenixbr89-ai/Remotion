@@ -3,9 +3,9 @@ export const W = 1080;
 export const H = 1920;
 export const FPS = 60;
 
-export const BLUE = "#1F5BFF";
-export const BLUE_SOFT = "#EAF0FF";
-export const BLUE_LINE = "#DCE6FF";
+export const BLUE = "#0757D9";
+export const BLUE_SOFT = "#E8F0FC";
+export const BLUE_LINE = "#D5E3F8";
 export const INK = "#0B1736";
 export const MUTED = "#6B7894";
 export const GRAY_LINE = "#E3E8F2";
