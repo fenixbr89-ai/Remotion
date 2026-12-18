@@ -83,23 +83,26 @@ export const W: React.FC<{
   children: React.ReactNode;
 }> = ({ t0, style, filtro, cresce = false, espaco = false, children }) => {
   const t = useT();
-  // como no vídeo roxo da skill: a palavra já tem o lugar dela na frase, sobe de baixo
-  // desfocada e transparente, fica nítida em ~0,28 s e passa um tiquinho do ponto antes de assentar
-  const x = prog(t, t0, t0 + 0.28);
-  const e = outCubic(x);
-  const sobe = 1 - outBackSuave(x);
+  // como no vídeo roxo da skill (medido quadro a quadro):
+  // - sobe de bem baixo (~1,3 linha) e chega rápido (~0,17 s), com rastro desfocado esticado na vertical;
+  // - passa um pouco acima do lugar e afunda devagar até ele (~0,7 s), então a palavra
+  //   mais nova sempre fica um tiquinho acima das anteriores (a frase fica "em degrau").
+  const x1 = prog(t, t0, t0 + 0.17);
+  const e1 = outCubic(x1);
+  const y = t < t0 + 0.17 ? 1.3 + (-0.2 - 1.3) * e1 : -0.2 * (1 - inOutSuave(prog(t, t0 + 0.17, t0 + 0.9)));
+  const nitido = outCubic(prog(t, t0, t0 + 0.22));
   const k = outCubic(prog(t, t0, t0 + 0.3));
   const n = typeof children === "string" ? children.length : 4;
-  const blur = e < 1 ? `blur(${(1 - e) * 8}px)` : "";
+  const blur = nitido < 1 ? `blur(${(1 - nitido) * 11}px)` : "";
   return (
     <span
       style={{
         display: "inline-block",
         whiteSpace: "pre",
         ...style,
-        opacity: t < t0 ? 0 : Math.min(1, e * 1.25),
+        opacity: t < t0 ? 0 : Math.min(1, 0.35 + outCubic(prog(t, t0, t0 + 0.14)) * 0.65),
         filter: [blur, filtro].filter(Boolean).join(" ") || undefined,
-        transform: `translateY(${sobe * 0.6}em)`,
+        transform: `translateY(${y}em) scaleY(${1 + 0.35 * (1 - e1)})`,
         maxWidth: cresce && k < 1 ? `${k * (n * 0.62 + (espaco ? 0.3 : 0))}em` : undefined,
       }}
     >
@@ -109,10 +112,7 @@ export const W: React.FC<{
   );
 };
 
-const outBackSuave = (x: number) => {
-  const c = 0.9;
-  return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
-};
+const inOutSuave = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 
 // frase palavra por palavra (cada palavra com o lugar reservado): [texto, momento, estilo?]
 export type Pal = [string, number, React.CSSProperties?];
