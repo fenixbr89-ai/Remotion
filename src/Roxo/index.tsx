@@ -5,7 +5,7 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 import { inOut, lerp, outCubic, prog } from "../EditorMotion/base";
 import { INTER, Tempo, useT, W } from "../EditorMotion/ui";
-import { Trilha } from "../EditorMotion/trilha";
+import { TrilhaRoxo } from "./trilha";
 import { Cena, CENAS, centro, CHEGA, Fundo, SAI, tPalavra } from "./cenas";
 
 const FPS = 30;
@@ -163,6 +163,6 @@ export const Palco: React.FC = () => {
 export const EditorMotionRoxo: React.FC = () => (
   <>
     <Palco />
-    <Trilha comEfeitos={false} />
+    <TrilhaRoxo />
   </>
 );
