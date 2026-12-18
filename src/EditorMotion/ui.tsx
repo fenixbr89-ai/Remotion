@@ -84,13 +84,13 @@ export const W: React.FC<{
 }> = ({ t0, style, filtro, cresce = false, espaco = false, children }) => {
   const t = useT();
   // como no vídeo roxo da skill (medido quadro a quadro):
-  // - sobe de bem baixo (~1,3 linha) e chega rápido (~0,17 s), com rastro desfocado esticado na vertical;
+  // - sobe de bem baixo (~1,3 linha) e chega rápido (~0,24 s), com rastro desfocado esticado na vertical;
   // - passa um pouco acima do lugar e afunda devagar até ele (~0,7 s), então a palavra
   //   mais nova sempre fica um tiquinho acima das anteriores (a frase fica "em degrau").
-  const x1 = prog(t, t0, t0 + 0.17);
+  const x1 = prog(t, t0, t0 + 0.24);
   const e1 = outCubic(x1);
-  const y = t < t0 + 0.17 ? 1.3 + (-0.2 - 1.3) * e1 : -0.2 * (1 - inOutSuave(prog(t, t0 + 0.17, t0 + 0.9)));
-  const nitido = outCubic(prog(t, t0, t0 + 0.22));
+  const y = t < t0 + 0.24 ? 1.3 + (-0.2 - 1.3) * e1 : -0.2 * (1 - inOutSuave(prog(t, t0 + 0.24, t0 + 1.0)));
+  const nitido = outCubic(prog(t, t0, t0 + 0.3));
   const k = outCubic(prog(t, t0, t0 + 0.3));
   const n = typeof children === "string" ? children.length : 4;
   const blur = nitido < 1 ? `blur(${(1 - nitido) * 11}px)` : "";
@@ -100,7 +100,7 @@ export const W: React.FC<{
         display: "inline-block",
         whiteSpace: "pre",
         ...style,
-        opacity: t < t0 ? 0 : Math.min(1, 0.35 + outCubic(prog(t, t0, t0 + 0.14)) * 0.65),
+        opacity: t < t0 ? 0 : Math.min(1, 0.3 + outCubic(prog(t, t0, t0 + 0.2)) * 0.7),
         filter: [blur, filtro].filter(Boolean).join(" ") || undefined,
         transform: `translateY(${y}em) scaleY(${1 + 0.35 * (1 - e1)})`,
         maxWidth: cresce && k < 1 ? `${k * (n * 0.62 + (espaco ? 0.3 : 0))}em` : undefined,
