@@ -1,6 +1,6 @@
 // G (cena 8): gradiente azul, palavras pequenas brancas; "isso," brilhando; escurece no fim
 import { gradiente, inOut, lerp, prog } from "../base";
-import { Cam, Fundo, INTER, Linha, Safe, Sec, useLarguras, useT, W } from "../ui";
+import { Cam, Fundo, INTER, Linha, Safe, Sec, useLarguras, useT, W, Frase } from "../ui";
 
 export const G: React.FC = () => {
   const t = useT();
@@ -9,7 +9,7 @@ export const G: React.FC = () => {
     { texto: "Quem aprende ", font: `600 36px ${INTER}`, ls: -0.035 * 36 },
     { texto: "isso,", font: `600 45px ${INTER}`, ls: -0.035 * 45 },
   ]);
-  const e = inOut(prog(t, 10.9, 11.15));
+  const e = inOut(prog(t, 10.9, 11.25));
   const tr = inOut(prog(t, 12.05, 12.2));
   let tx = 0;
   if (larg) {
@@ -19,7 +19,7 @@ export const G: React.FC = () => {
   return (
     <Sec
       style={{
-        clipPath: e < 1 ? `circle(${lerp(15, 120, e)}% at 50% 45%)` : undefined,
+        opacity: e, // o play gigante (mesma cor) já cobriu a tela; o gradiente só acende por cima
         filter: `brightness(${1 - 0.45 * prog(t, 12.45, 12.62)})`,
       }}
     >
@@ -37,7 +37,8 @@ export const G: React.FC = () => {
             <W t0={11.76} style={{ fontSize: "1.25em", textShadow: "0 0 16px rgba(160,205,255,.95),0 0 40px rgba(0,100,224,.9)" }}>isso,</W>
           </div>
           <Linha top={470} style={{ fontSize: 36, color: "#fff", fontWeight: 600 }}>
-            <W t0={12.2}>sai</W> <W t0={12.36}>do...</W>
+            <Frase p={[["sai", 12.2], ["do...", 12.36]]} />
+
           </Linha>
         </Cam>
       </Safe>

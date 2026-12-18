@@ -1,5 +1,5 @@
 // F (cenas 6 e 7): play com a palavra dentro → player com barra; mãozinha arrasta; play gira; cresce e é clicado
-import { clamp, inOut, lerp, Mao, outBack, outCubic, prog, tri } from "../base";
+import { clamp, inCubic, inOut, lerp, Mao, outCubic, prog, tri } from "../base";
 import { Cam, Fundo, INTER, Safe, Sec, useT } from "../ui";
 
 const scrub = (t: number) => inOut(prog(t, 9.55, 10.35));
@@ -17,17 +17,16 @@ export const maoF = (t: number): Mao => {
 
 export const F: React.FC = () => {
   const t = useT();
-  const en = outBack(clamp(prog(t, 8.56, 8.95))); // 1) entra girando grande com a palavra dentro
   const enc = inOut(prog(t, 9.05, 9.4)); //           2) encolhe para dentro do player
   const cresce = inOut(prog(t, 10.45, 10.95)); //     3) cresce e é clicado
-  const r = lerp(lerp(30, 120, en), 46, enc) + 260 * cresce;
-  const rot = lerp(-120, 0, outCubic(prog(t, 8.56, 9.0)));
+  const r = lerp(120, 46, enc) + 2000 * inCubic(cresce);
+  const rot = 0;
   // gira conforme a mãozinha arrasta (▶ ◀ ▲ ▼ ▶)
   const giro = [0, 180, -90, 90, 0];
   const fase = prog(t, 9.55, 10.35) * 4, fi = Math.min(3, Math.floor(fase)), fr = inOut(clamp((fase - fi) * 2.2));
   const rotScrub = t > 9.55 && t < 10.4 ? lerp(giro[fi], giro[fi + 1], fr) : 0;
   const d = tri(r);
-  const cor = cresce > 0 ? `color-mix(in srgb,#0040DC ${cresce * 100}%,#0064E0)` : enc > 0.5 ? "#0064E0" : "#0E0E0E";
+  const cor = cresce > 0 ? `color-mix(in srgb,#0A1440 ${inOut(prog(t, 10.6, 10.95)) * 100}%,#0064E0)` : `color-mix(in srgb,#0064E0 ${inOut(prog(t, 9.1, 9.3)) * 100}%,#1d1d1d)`;
   const m = outCubic(prog(t, 9.15, 9.5));
   const opUI = m * (1 - cresce);
   const sc = scrub(t);
@@ -45,15 +44,7 @@ export const F: React.FC = () => {
             {`0:${String(Math.round(sc * 20)).padStart(2, "0")}`}
           </div>
           <svg width={200} height={200} viewBox="-100 -100 200 200" style={{ position: "absolute", left: 170, top: 355, overflow: "visible", transformOrigin: "100px 100px", transform: `rotate(${rot + rotScrub}deg)` }}>
-            <defs>
-              <clipPath id="F-clip"><path d={d} /></clipPath>
-            </defs>
-            <path d={d} fill={cor} />
-            <g clipPath="url(#F-clip)">
-              <text x={lerp(60, -20, prog(t, 8.7, 9.1))} y={14} textAnchor="middle" fontFamily={INTER} fontWeight={700} fontSize={40} fill="#fff" letterSpacing={-1.5} opacity={1 - prog(t, 9.0, 9.15)}>
-                explica
-              </text>
-            </g>
+            <path d={d} fill={cor} opacity={t < 8.92 ? 0 : 1} />
           </svg>
         </Cam>
       </Safe>

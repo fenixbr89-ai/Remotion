@@ -1,5 +1,5 @@
 // E (cena 5): grafite, palavras em fila com a câmera andando; "caro" em azul neon
-import { clamp, lerp, prog } from "../base";
+import { clamp, inOut, lerp, prog, triEm } from "../base";
 import { Fundo, GLOW, INTER, Safe, Sec, useLarguras, useT, W } from "../ui";
 
 const PAL: [string, number][] = [["paga", 7.42], ["caro", 7.72], ["por", 8.04], ["motion.", 8.16]];
@@ -23,7 +23,13 @@ export const E: React.FC = () => {
     tx = 270 - lerp(centro(0), Math.max(centro(0), centro(ult) - 70), clamp(k2 * 1.2)) - 40 * k2;
   }
   return (
-    <Sec style={{ opacity: prog(t, 7.4, 7.47) }}>
+    <Sec
+      style={{
+        opacity: prog(t, 7.4, 7.47),
+        // o fundo escuro vira um play gigante que encolhe até o play do player (como na referência)
+        clipPath: t > 8.56 ? `path("${triEm(lerp(1300, 88.8, inOut(prog(t, 8.56, 8.92))), 270, 440.8)}")` : undefined,
+      }}
+    >
       <Fundo style={{ background: "#1d1d1d" }} />
       <Safe>
         <div

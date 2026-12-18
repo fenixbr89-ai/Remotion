@@ -1,36 +1,41 @@
 // K (cenas 14 a 16): gradiente claro → escuro → vivo; palavras trocam no lugar; "comprar." grande com luz vazando
-import { gradiente, inCubic, inOut, lerp, prog } from "../base";
-import { Cam, Fundo, Linha, Safe, Sec, useT, W } from "../ui";
+import { gradiente, inOut, lerp, prog } from "../base";
+import { Cam, Fundo, Linha, Safe, Sec, useT, W, Frase } from "../ui";
 
 export const K: React.FC = () => {
   const t = useT();
-  const modo = t < 20.3 ? "claro" : t < 21.1 ? "escuro" : "vivo";
+  // claro → escuro → vivo, sempre em fusão (sem troca seca)
   const luz = prog(t, 21.15, 21.6);
-  const fundo =
-    `radial-gradient(40% 30% at ${20 + 10 * Math.sin(t)}% ${20 + 6 * Math.cos(t)}%, rgba(230,240,255,${0.85 * luz}), transparent 70%),` +
-    gradiente(t, modo);
+  const luzBg = `radial-gradient(40% 30% at ${20 + 10 * Math.sin(t)}% ${20 + 6 * Math.cos(t)}%, rgba(230,240,255,${0.85 * luz}), transparent 70%)`;
   const troca = (a: number, b: number): React.CSSProperties => {
     const o = 1 - inOut(prog(t, a, b));
     return { opacity: o, filter: o < 1 ? `blur(${(1 - o) * 10}px)` : undefined };
   };
-  const sai = inCubic(prog(t, 22.1, 22.36));
+  const sai = inOut(prog(t, 22.1, 22.55));
   const linha = { color: "#fff", fontWeight: 600 } as const;
   return (
     <Sec style={{ opacity: prog(t, 18.73, 18.85), filter: sai > 0 ? `blur(${sai * 10}px)` : undefined }}>
-      <Fundo style={{ background: fundo }} />
+      <Fundo style={{ background: gradiente(t, "claro") }} />
+      <Fundo style={{ background: gradiente(t, "escuro"), opacity: inOut(prog(t, 20.1, 20.45)) }} />
+      <Fundo style={{ background: gradiente(t, "vivo"), opacity: inOut(prog(t, 20.95, 21.25)) }} />
+      <Fundo style={{ background: luzBg }} />
       <Safe>
         <Cam s={lerp(1.0, 1.1, prog(t, 18.73, 22.36))} px={270} py={480}>
           <Linha top={470} style={{ fontSize: 34, ...linha, ...troca(19.62, 19.74) }}>
-            <W t0={18.9}>é</W> <W t0={18.98}>fazer</W> <W t0={19.22}>o</W> <W t0={19.34}>cliente</W>
+            <Frase p={[["é", 18.9], ["fazer", 18.98], ["o", 19.22], ["cliente", 19.34]]} />
+
           </Linha>
           <Linha top={470} style={{ fontSize: 40, ...linha, ...troca(20.36, 20.48) }}>
-            <W t0={19.72}>entender,</W>
+            <Frase p={[["entender,", 19.72]]} />
+
           </Linha>
           <Linha top={470} style={{ fontSize: 40, ...linha, ...troca(21.05, 21.18) }}>
-            <W t0={20.46}>querer</W>
+            <Frase p={[["querer", 20.46]]} />
+
           </Linha>
           <Linha top={430} style={{ fontSize: 38, ...linha }}>
-            <W t0={20.74}>e</W>
+            <Frase p={[["e", 20.74]]} />
+
           </Linha>
           <Linha top={470} style={{ fontSize: 96, fontWeight: 700, letterSpacing: "-.045em" }}>
             <W

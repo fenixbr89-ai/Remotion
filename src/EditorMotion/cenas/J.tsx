@@ -1,6 +1,6 @@
 // J (cena 13): off-white, "Não é sobre efeito bonito" pequeno, fantasma maior passando, bolinha azul riscando
 import { AZUL, inCubic, lerp, prog } from "../base";
-import { Cam, Fundo, Linha, Safe, Sec, useT, W } from "../ui";
+import { Cam, Fundo, Linha, Safe, Sec, useT, Frase } from "../ui";
 
 export const J: React.FC = () => {
   const t = useT();
@@ -26,8 +26,8 @@ export const J: React.FC = () => {
             {t < 18.2 ? "efeito" : "bonito"}
           </Linha>
           <Linha top={468} style={{ fontSize: 34, color: "#222", fontWeight: 500 }}>
-            <W t0={17.26}>Não</W> <W t0={17.42}>é</W> <W t0={17.54}>sobre</W> <W t0={17.72} style={destaque}>efeito</W>{" "}
-            <W t0={18.1} style={destaque}>bonito</W>
+            <Frase p={[["Não", 17.26], ["é", 17.42], ["sobre", 17.54], ["efeito", 17.72, destaque], ["bonito", 18.1, destaque]]} />
+
           </Linha>
           <div
             style={{

@@ -1,6 +1,6 @@
 // B (cena 2): gradiente azul, "R$ 50" brilhando letra por letra, texto pequeno embaixo, mãozinha passeando
 import { gradiente, lerp, Mao, outCubic, prog } from "../base";
-import { Cam, Fundo, Linha, Safe, Sec, useT, W } from "../ui";
+import { Cam, Fundo, Linha, Safe, Sec, useT, Frase } from "../ui";
 
 export const maoB = (t: number): Mao => {
   const k = prog(t, 2.7, 4.0);
@@ -40,7 +40,8 @@ export const B: React.FC = () => {
             })}
           </Linha>
           <Linha top={520} style={{ fontSize: 30, color: "rgba(255,255,255,.92)", fontWeight: 500 }}>
-            <W t0={2.66}>tá</W> <W t0={2.76}>cobrando</W> <W t0={3.1}>50</W> <W t0={3.5}>reais</W>
+            <Frase p={[["tá", 2.66], ["cobrando", 2.76], ["50", 3.1], ["reais", 3.5]]} />
+
           </Linha>
         </Cam>
       </Safe>

@@ -1,6 +1,6 @@
 // A (cena 1): branco, frase montando palavra por palavra, câmera recuando; mãozinha toca
 import { AZUL, inCubic, inOut, lerp, Mao, outCubic, prog } from "../base";
-import { Cam, Fundo, Linha, Safe, Sec, useT, W } from "../ui";
+import { Cam, Fundo, Linha, Safe, Sec, useT, Frase } from "../ui";
 
 export const maoA = (t: number): Mao => {
   const en = outCubic(prog(t, 1.95, 2.35));
@@ -22,13 +22,16 @@ export const A: React.FC = () => {
       <Safe>
         <Cam s={s} px={270} py={470}>
           <Linha top={395} style={{ fontSize: 58, color: "#111", fontWeight: 700 }}>
-            <W t0={0}>Editor,</W>
+            <Frase p={[["Editor,", 0]]} />
+
           </Linha>
           <Linha top={470} style={{ fontSize: 42, color: "#111" }}>
-            <W t0={0.9}>se</W> <W t0={1.04}>você</W> <W t0={1.22}>ainda</W>
+            <Frase p={[["se", 0.9], ["você", 1.04], ["ainda", 1.22]]} />
+
           </Linha>
           <Linha top={524} style={{ fontSize: 42, color: AZUL }}>
-            <W t0={1.4}>só</W> <W t0={1.64}>corta</W> <W t0={2.06}>vídeo</W>
+            <Frase p={[["só", 1.4], ["corta", 1.64], ["vídeo", 2.06]]} />
+
           </Linha>
         </Cam>
       </Safe>

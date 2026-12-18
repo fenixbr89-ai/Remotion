@@ -60,14 +60,18 @@ export const tri = (r: number, rad = 0.22) => {
   return d + "Z";
 };
 
+// triângulo de play deslocado para (cx, cy) — usado como recorte (clip-path)
+export const triEm = (r: number, cx: number, cy: number) =>
+  tri(r).replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g, (_, x, y) => `${(+x + cx).toFixed(1)} ${(+y + cy).toFixed(1)}`);
+
 // mãozinha: posição no palco (fora da área segura), opacidade e clique 0..1
 export type Mao = { x: number; y: number; op: number; clique: number };
 
 // trechos do vídeo: [id, início, fim] (se sobrepõem um pouco para as emendas)
 export const SECS: [string, number, number][] = [
   ["A", 0, 2.62], ["B", 2.56, 4.05], ["C", 4.0, 6.0], ["D", 5.93, 7.46],
-  ["E", 7.4, 8.62], ["F", 8.56, 11.0], ["G", 10.9, 12.66], ["H", 12.6, 14.76],
-  ["I", 14.7, 17.42], ["J", 17.22, 18.8], ["K", 18.73, 22.36], ["M", 22.28, 25.0],
+  ["E", 7.4, 8.96], ["F", 8.56, 11.0], ["G", 10.9, 12.66], ["H", 12.6, 14.76],
+  ["I", 14.7, 17.42], ["J", 17.22, 18.8], ["K", 18.73, 22.6], ["M", 22.28, 25.0],
 ];
 
 export const FPS = 30;

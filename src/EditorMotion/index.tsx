@@ -66,7 +66,7 @@ export const Palco: React.FC = () => {
             const C = CENAS[id];
             const de = Math.round(a * FPS);
             return (
-              <Sequence key={id} from={de} durationInFrames={Math.round(b * FPS) - de + (i === SECS.length - 1 ? 1 : 0)} name={NOMES[id]} style={{ zIndex: i + 1 }}>
+              <Sequence key={id} from={de} durationInFrames={Math.round(b * FPS) - de + (i === SECS.length - 1 ? 1 : 0)} name={NOMES[id]} style={{ zIndex: id === "E" ? 7 : i + 1 }}>
                 {visivel(t, i) ? <C /> : null}
               </Sequence>
             );

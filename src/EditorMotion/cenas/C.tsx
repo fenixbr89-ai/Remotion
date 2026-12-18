@@ -1,6 +1,6 @@
 // C (cena 3): preto, valores azuis desfocados flutuando, frase branca no meio
 import { lerp, outCubic, prog } from "../base";
-import { Cam, Fundo, GLOW, INTER, Linha, Safe, Sec, useT, W } from "../ui";
+import { Cam, Fundo, GLOW, INTER, Linha, Safe, Sec, useT, Frase } from "../ui";
 
 const NUMS: [string, number, number, number, number][] = [
   ["R$ 2.000", 330, 300, 54, 3], ["R$ 900", 40, 380, 40, 4], ["R$ 1.500", 300, 430, 70, 2.5],
@@ -33,8 +33,8 @@ export const C: React.FC = () => {
             );
           })}
           <Linha top={460} style={{ fontSize: 40, color: "#fff", fontWeight: 600 }}>
-            <W t0={4.02}>num</W> <W t0={4.22}>trabalho</W> <W t0={4.6}>que</W> <W t0={4.76}>vale</W>{" "}
-            <W t0={4.92} style={{ color: "#fff", fontWeight: 700, textShadow: GLOW }}>R$ 2.000</W>
+            <Frase p={[["num", 4.02], ["trabalho", 4.22], ["que", 4.6], ["vale", 4.76], ["R$ 2.000", 4.92, { color: "#fff", fontWeight: 700, textShadow: GLOW }]]} />
+
           </Linha>
         </Cam>
       </Safe>

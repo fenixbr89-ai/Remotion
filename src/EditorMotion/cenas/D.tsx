@@ -1,6 +1,6 @@
 // D (cena 4): off-white com cantos azuis, órbitas girando em volta de "software"
 import { lerp, outCubic, prog } from "../base";
-import { Cam, Fundo, Linha, Safe, Sec, useT, W } from "../ui";
+import { Cam, Fundo, Linha, Safe, Sec, useT, Frase } from "../ui";
 
 export const D: React.FC = () => {
   const t = useT();
@@ -30,7 +30,8 @@ export const D: React.FC = () => {
             </g>
           </svg>
           <Linha top={448} style={{ fontSize: 24, color: "#222", fontWeight: 500 }}>
-            <W t0={6.02}>Empresa</W> <W t0={6.5}>de</W> <W t0={6.62}>app</W> <W t0={6.9}>e</W>
+            <Frase p={[["Empresa", 6.02], ["de", 6.5], ["app", 6.62], ["e", 6.9]]} />
+
           </Linha>
           <Linha top={478} style={{ fontSize: 62, color: "#111", fontWeight: 700 }}>
             {"software".split("").map((c, i) => {

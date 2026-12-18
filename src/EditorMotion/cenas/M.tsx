@@ -19,8 +19,9 @@ export const M: React.FC = () => {
   const ce = outCubic(prog(t, 22.35, 22.85));
   const v = prog(t, 23.25, 23.42);
   return (
-    <Sec style={{ opacity: prog(t, 22.28, 22.45) }}>
-      <Fundo style={{ background: gradiente(t, t < 23.8 ? "vivo" : "escuro") }} />
+    <Sec style={{ opacity: inOut(prog(t, 22.26, 22.56)) }}>
+      <Fundo style={{ background: gradiente(t, "vivo") }} />
+      <Fundo style={{ background: gradiente(t, "escuro"), opacity: inOut(prog(t, 23.55, 24.1)) }} />
       <Safe>
         <Cam s={lerp(1.0, 1.06, prog(t, 22.28, 25))} px={270} py={500}>
           <div
