@@ -53,6 +53,25 @@ const LinhaP: React.FC<{ p: Pal[]; ato: Ato; style?: React.CSSProperties }> = ({
   </div>
 );
 
+// vidro do iPhone: fosco, transparente, borda clara e brilho em cima
+const vidro = (fundo: "claro" | "escuro"): React.CSSProperties => ({
+  background: fundo === "claro" ? "rgba(255,255,255,.36)" : "rgba(255,255,255,.09)",
+  backdropFilter: "blur(26px) saturate(180%)",
+  WebkitBackdropFilter: "blur(26px) saturate(180%)",
+  border: `1px solid ${fundo === "claro" ? "rgba(255,255,255,.8)" : "rgba(255,255,255,.22)"}`,
+  boxShadow: fundo === "claro"
+    ? "0 18px 44px rgba(60,35,140,.16), inset 0 1px 0 rgba(255,255,255,.95)"
+    : "0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.28)",
+});
+// luzes roxas atrás do vidro (é o que o vidro deixa ver desfocado)
+const Luzes: React.FC<{ pontos: [number, number, number, string][]; opacity?: number }> = ({ pontos, opacity = 1 }) => (
+  <>
+    {pontos.map(([x, y, r, cor], i) => (
+      <div key={i} style={{ position: "absolute", left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: "50%", background: `radial-gradient(circle, ${cor}, transparent 70%)`, opacity }} />
+    ))}
+  </>
+);
+
 // camada do palco inteiro, com transformação e filtro
 const Camada: React.FC<{ style?: React.CSSProperties; children?: React.ReactNode }> = ({ style, children }) => (
   <div style={{ position: "absolute", left: 0, top: 0, width: 540, height: 960, ...style }}>{children}</div>
@@ -305,7 +324,8 @@ const C7: React.FC = () => {
     <Camada style={{ transform: `translateY(${-780 * (1 - en)}px)` + cam(t, 9.64, 11.0) + ` translate(270px,${CY}px) scale(${afasta}) translate(-270px,${-CY}px)`, filter: by > 0.3 ? "url(#c7)" : undefined }}>
       <DirBlur id="c7" x={0} y={by} />
       <div style={{ position: "absolute", left: 0, top: 0, width: 540, height: 960, transformOrigin: `270px ${CY}px`, transform: `translate(${-150 * k + 8 * prog(t, 11.55, 12.3)}px,${-318 * k}px) scale(${s})`, opacity: 1 - sumir, filter: sumir > 0 ? `blur(${sumir * 10}px)` : k > 0.7 ? "blur(1.5px)" : undefined }}>
-        <div style={{ position: "absolute", left: 30, width: 480, top: CY - 190, height: 350, borderRadius: 44, background: "#fff", opacity: card, boxShadow: `0 30px 70px rgba(30,20,60,${0.22 * card})` }} />
+        <Luzes opacity={card} pontos={[[130, CY - 150, 190, "rgba(122,90,254,.55)"], [430, CY + 110, 170, "rgba(170,140,255,.5)"]]} />
+        <div style={{ position: "absolute", left: 30, width: 480, top: CY - 190, height: 350, borderRadius: 44, ...vidro("claro"), opacity: card }} />
         <Bloco cy={CY - 40}>
           <LinhaG ato="claro" p={[["em", 9.68], ["20", 9.9, true]]} />
           <LinhaG ato="claro" p={[["segundos.", 10.22]]} />
@@ -394,6 +414,14 @@ const Cartoes: React.FC = () => {
         <LinhaG ato="claro" p={[["e", 13.58], ["começa", 13.96], ["a", 14.16]]} />
         <LinhaG ato="claro" p={[["fechar", 14.36], ["com", 14.64]]} />
       </Bloco>
+      <Luzes
+        opacity={prog(t, 14.2, 14.6) * (1 - junta(0))}
+        pontos={[
+          [140 + 14 * Math.sin(t * 0.9), BASE - 40, 200, "rgba(122,90,254,.5)"],
+          [420 - 12 * Math.sin(t * 0.8), BASE - 200, 180, "rgba(175,145,255,.45)"],
+          [300, BASE + 110, 150, "rgba(122,90,254,.35)"],
+        ]}
+      />
       {CARTOES.map((c, i) => {
         if (i === 0 && t < 13.6) return null;
         if (i > 0 && t < c.entra) return null;
@@ -401,25 +429,31 @@ const Cartoes: React.FC = () => {
         const n = nivel(i);
         const j = junta(i);
         const resp = i === 0 && pAbre === 0 ? 1 + 0.04 * Math.sin((t - 13.74) * 7) : 1;
-        const w = i === 0 ? lerp(150 * resp, 450, pAbre) : 450;
-        const h = i === 0 ? lerp(58, 120, pAbre) : 120;
+        const w = i === 0 ? lerp(150 * resp, 460, pAbre) : 460;
+        const h = i === 0 ? lerp(58, 128, pAbre) : 128;
         const cy0 = i === 0 ? lerp(Y9G, BASE, pDesce) : lerp(BASE + 170, BASE, chega);
-        const cy = lerp(cy0 - 132 * n, CY, j);
-        const sc = lerp((1 - 0.08 * n) * (i === 0 ? pNasce : lerp(0.92, 1, Math.min(1, chega))), 0.1, j);
-        const branco = i === 0 ? Math.min(1, pAbre * 1.4) : 1;
-        const ck = outBack(prog(t, c.check, c.check + 0.25));
+        const cy = lerp(cy0 - 140 * n, CY, j);
+        const sc = lerp((1 - 0.07 * n) * (i === 0 ? pNasce : lerp(0.92, 1, Math.min(1, chega))), 0.1, j);
+        const vid = i === 0 ? Math.min(1, pAbre * 1.4) : 1;
+        const ck = outCubic(prog(t, c.check + 0.04, c.check + 0.28));
+        const pop = 1 + 0.12 * Math.sin(Math.PI * prog(t, c.check, c.check + 0.25));
         return (
-          <div key={i} style={{ position: "absolute", left: 270 - w / 2, top: cy - h / 2, width: w, height: h, borderRadius: Math.min(h / 2, 30 + 30 * (1 - branco)), transform: `scale(${sc})`, opacity: (1 - 0.28 * Math.min(n, 2)) * (i === 0 ? Math.min(1, prog(t, 13.6, 13.7) * 1.2) : Math.min(1, chega * 2)), filter: i > 0 && chega < 1 ? `blur(${(1 - Math.min(1, chega)) * 8}px)` : undefined, zIndex: 10 + i }}>
-            <div style={{ position: "absolute", inset: 0, borderRadius: "inherit", background: "#fff", opacity: branco, boxShadow: "0 22px 50px rgba(40,25,90,.16)" }} />
-            <div style={{ position: "absolute", inset: 0, borderRadius: "inherit", background: ROXO, opacity: Math.max(1 - branco, j), boxShadow: branco < 1 ? `0 10px 30px rgba(122,90,254,.45)` : undefined }} />
-            <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", padding: "0 34px", gap: 18, fontFamily: INTER, opacity: (i === 0 ? prog(t, 14.7, 14.8) : 1) * (1 - j * 2) }}>
-              <div style={{ flex: 1, fontSize: 52, fontWeight: 700, letterSpacing: "-.04em", color: "#141119", whiteSpace: "nowrap" }}>
-                {c.nome.map(([txt, t0], k) => (
-                  <W key={k} t0={t0} espaco={k > 0} style={{ color: txt === "e" ? "#141119" : ROXO }}>{txt}</W>
-                ))}
+          <div key={i} style={{ position: "absolute", left: 270 - w / 2, top: cy - h / 2, width: w, height: h, borderRadius: Math.min(h / 2, 32 + 26 * (1 - vid)), ...vidro("claro"), transform: `scale(${sc})`, opacity: (1 - 0.22 * Math.min(n, 2)) * (i === 0 ? Math.min(1, prog(t, 13.6, 13.7) * 1.2) : Math.min(1, chega * 2)), filter: i > 0 && chega < 1 ? `blur(${(1 - Math.min(1, chega)) * 8}px)` : undefined, zIndex: 10 + i }}>
+            <div style={{ position: "absolute", inset: -1, borderRadius: "inherit", background: ROXO, opacity: Math.max(1 - vid, j), boxShadow: vid < 1 ? `0 10px 30px rgba(122,90,254,.45)` : undefined }} />
+            <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", padding: "0 22px", gap: 18, fontFamily: INTER, opacity: (i === 0 ? prog(t, 14.62, 14.78) : 1) * (1 - j * 2) }}>
+              <div style={{ width: 70, height: 70, flex: "none", borderRadius: 18, background: "linear-gradient(145deg,#9B82FF,#6A48F5)", boxShadow: "0 6px 16px rgba(106,72,245,.35), inset 0 1px 0 rgba(255,255,255,.45)", display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${pop})` }}>
+                <svg width={38} height={38} viewBox="0 0 30 30"><path d="M7 15.5l5.2 5L23 9.5" fill="none" stroke="#fff" strokeWidth={3.8} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={30} strokeDashoffset={30 * (1 - ck)} /></svg>
               </div>
-              <div style={{ width: 54, height: 54, borderRadius: 27, background: ROXO, transform: `scale(${ck})`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width={30} height={30} viewBox="0 0 30 30"><path d="M7 15.5l5.2 5L23 9.5" fill="none" stroke="#fff" strokeWidth={4.2} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={30} strokeDashoffset={30 * (1 - outCubic(prog(t, c.check + 0.08, c.check + 0.3)))} /></svg>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 19, fontWeight: 600, color: "rgba(20,17,25,.55)", letterSpacing: "-.01em", marginBottom: 2 }}>
+                  <span>Novo cliente</span>
+                  <span>agora</span>
+                </div>
+                <div style={{ fontSize: 46, fontWeight: 700, letterSpacing: "-.04em", lineHeight: 1.05, color: "#141119", whiteSpace: "nowrap" }}>
+                  {c.nome.map(([txt, t0], k) => (
+                    <W key={k} t0={t0} espaco={k > 0} style={{ color: txt === "e" ? "#141119" : ROXO }}>{txt}</W>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -494,14 +528,14 @@ const FundoRoxo: React.FC = () => {
     <div
       style={{
         position: "absolute", left: x, top: y, width: w, height: h, borderRadius: lerp(0, BOTAO.h / 2, vb), zIndex: 30,
-        background: `color-mix(in srgb,#ECE9F3 ${v * 100}%,${ROXO})`, overflow: "hidden",
+        background: `color-mix(in srgb,rgba(255,255,255,.2) ${v * 100}%,${ROXO})`, border: v > 0 ? `1px solid rgba(255,255,255,${0.35 * v})` : undefined, overflow: "hidden",
         transform: `scale(${1 - 0.08 * clique})`, boxShadow: vb > 0 ? `0 10px 30px rgba(122,90,254,${0.35 * vb})` : undefined,
       }}
     >
       {vb < 1 && <Brilho cor="rgba(255,255,255,.22)" forca={1 - vb} />}
       <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: INTER, fontWeight: 700, fontSize: 26, letterSpacing: "-.02em" }}>
         <span style={{ color: "#fff", opacity: prog(t, 22.98, 23.15) * (1 - v) }}>Seguir</span>
-        <span style={{ position: "absolute", color: "#141119", opacity: v }}>Seguindo</span>
+        <span style={{ position: "absolute", color: "#fff", opacity: v }}>Seguindo</span>
       </div>
     </div>
   );
@@ -516,13 +550,16 @@ const Perfil: React.FC = () => {
   const cl = Math.sin(Math.PI * prog(t, 23.94, 24.14));
   return (
     <>
-      <div style={{ position: "absolute", left: 32, top: 376, width: 476, height: 224, borderRadius: 46, background: "#fff", zIndex: 20, transformOrigin: `${BOTAO.x + BOTAO.w / 2 - 32}px ${BOTAO.y + BOTAO.h / 2 - 376}px`, transform: `scale(${lerp(0.55, 1, e) * (1 + 0.025 * prog(t, 23.25, 25.5))})`, opacity: Math.min(1, e * 1.5), filter: e < 1 ? `blur(${(1 - e) * 12}px)` : undefined, boxShadow: "0 30px 80px rgba(0,0,0,.55),0 0 80px rgba(122,90,254,.3)" }}>
+      <div style={{ position: "absolute", inset: 0, zIndex: 19, opacity: e }}>
+        <Luzes pontos={[[120, 400, 200, "rgba(122,90,254,.7)"], [440, 600, 190, "rgba(150,110,255,.55)"]]} />
+      </div>
+      <div style={{ position: "absolute", left: 32, top: 376, width: 476, height: 224, borderRadius: 46, ...vidro("escuro"), zIndex: 20, transformOrigin: `${BOTAO.x + BOTAO.w / 2 - 32}px ${BOTAO.y + BOTAO.h / 2 - 376}px`, transform: `scale(${lerp(0.55, 1, e) * (1 + 0.025 * prog(t, 23.25, 25.5))})`, opacity: Math.min(1, e * 1.5), filter: e < 1 ? `blur(${(1 - e) * 12}px)` : undefined }}>
         <div style={{ position: "absolute", left: 30, top: 42, width: 140, height: 140, borderRadius: "50%", overflow: "hidden", background: "#ddd" }}>
           <Img src={staticFile("privado/kayke-foto.jpg")} style={{ position: "absolute", width: 250, left: -54, top: -44 }} />
         </div>
-        <div style={{ position: "absolute", left: 200, top: 46, fontFamily: INTER, fontWeight: 700, fontSize: 42, letterSpacing: "-.035em", color: "#141119" }}>Kayke.hs</div>
+        <div style={{ position: "absolute", left: 200, top: 46, fontFamily: INTER, fontWeight: 700, fontSize: 42, letterSpacing: "-.035em", color: "#fff" }}>Kayke.hs</div>
       </div>
-      <svg viewBox="0 0 64 64" style={{ position: "absolute", zIndex: 40, width: 78, height: 78, left: BOTAO.x + BOTAO.w / 2 - 22, top: BOTAO.y + BOTAO.h / 2 - 8, opacity: en * (1 - sa), transform: `translate(${(1 - en) * 120 + sa * 160}px,${(1 - en) * 240 + sa * 280}px) scale(${1 - 0.14 * cl})` }}>
+      <svg viewBox="0 0 64 64" style={{ position: "absolute", zIndex: 40, width: 78, height: 78, left: BOTAO.x + BOTAO.w - 48, top: BOTAO.y + BOTAO.h - 22, opacity: en * (1 - sa), transform: `translate(${(1 - en) * 120 + sa * 160}px,${(1 - en) * 240 + sa * 280}px) scale(${1 - 0.14 * cl})` }}>
         <path d="M25 5c3 0 5 2 5 5v17l2-1c3-1 5 0 6 2l1 1c3-1 5 0 6 2l1 1c3-1 6 1 6 4v12c0 9-6 15-15 15h-5c-5 0-9-2-12-6L10 38c-2-3-1-6 2-7 2-1 5 0 7 2l1 2V10c0-3 2-5 5-5z" fill="#fff" stroke="#000" strokeWidth={3} strokeLinejoin="round" />
       </svg>
     </>
