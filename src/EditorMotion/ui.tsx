@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { continueRender, delayRender, staticFile } from "remotion";
-import { camT, lerp, outCubic, prog } from "./base";
+import { camT, outCubic, prog } from "./base";
 
 // Inter (licença OFL) servida de public/fonts, sem depender da internet na hora de renderizar
 export const INTER = "Inter";
@@ -72,8 +72,8 @@ export const Linha: React.FC<{ top: number; style?: React.CSSProperties; childre
 
 export const GLOW = "0 0 18px rgba(0,100,224,.9),0 0 42px rgba(0,100,224,.7)";
 
-// palavra (como na referência): aparece já no tamanho final, meio apagada e um pouco abaixo,
-// sobe e acende em ~0,2 s. Com "cresce", ela ocupa espaço aos poucos e a frase se recentraliza suave.
+// palavra: entra como no vídeo roxo da skill (sobe de baixo, desfocada → nítida).
+// Com "cresce", ela ocupa espaço aos poucos (usado só quando a fileira precisa empurrar algo).
 export const W: React.FC<{
   t0: number;
   style?: React.CSSProperties;
@@ -83,18 +83,23 @@ export const W: React.FC<{
   children: React.ReactNode;
 }> = ({ t0, style, filtro, cresce = false, espaco = false, children }) => {
   const t = useT();
-  const x = outCubic(prog(t, t0, t0 + 0.2));
+  // como no vídeo roxo da skill: a palavra já tem o lugar dela na frase, sobe de baixo
+  // desfocada e transparente, fica nítida em ~0,28 s e passa um tiquinho do ponto antes de assentar
+  const x = prog(t, t0, t0 + 0.28);
+  const e = outCubic(x);
+  const sobe = 1 - outBackSuave(x);
   const k = outCubic(prog(t, t0, t0 + 0.3));
   const n = typeof children === "string" ? children.length : 4;
+  const blur = e < 1 ? `blur(${(1 - e) * 8}px)` : "";
   return (
     <span
       style={{
         display: "inline-block",
         whiteSpace: "pre",
         ...style,
-        opacity: t < t0 ? 0 : lerp(0.35, 1, x),
-        filter: filtro,
-        transform: `translateY(${(1 - x) * 14}px)`,
+        opacity: t < t0 ? 0 : Math.min(1, e * 1.25),
+        filter: [blur, filtro].filter(Boolean).join(" ") || undefined,
+        transform: `translateY(${sobe * 0.6}em)`,
         maxWidth: cresce && k < 1 ? `${k * (n * 0.62 + (espaco ? 0.3 : 0))}em` : undefined,
       }}
     >
@@ -104,12 +109,17 @@ export const W: React.FC<{
   );
 };
 
-// frase que cresce palavra por palavra: [texto, momento, estilo?]
+const outBackSuave = (x: number) => {
+  const c = 0.9;
+  return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
+};
+
+// frase palavra por palavra (cada palavra com o lugar reservado): [texto, momento, estilo?]
 export type Pal = [string, number, React.CSSProperties?];
 export const Frase: React.FC<{ p: Pal[]; filtro?: (i: number) => string | undefined }> = ({ p, filtro }) => (
   <>
     {p.map(([txt, t0, st], i) => (
-      <W key={i} t0={t0} style={st} cresce espaco={i > 0} filtro={filtro?.(i)}>
+      <W key={i} t0={t0} style={st} espaco={i > 0} filtro={filtro?.(i)}>
         {txt}
       </W>
     ))}
